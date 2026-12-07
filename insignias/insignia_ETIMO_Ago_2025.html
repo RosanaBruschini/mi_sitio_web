@@ -22,180 +22,40 @@
             border: 4px solid #2E8B57;
             box-shadow: 0 0 15px rgba(0, 0, 0, 0.06);
         }
-        .header {
-            position: relative;
-            height: 100px;
-            margin-bottom: 20px;
-        }
-        .logo {
-            height: 100px;
-            position: absolute;
-            left: 10px;
-            top: 0;
-        }
-        .header-titulo {
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 22px;
-            font-weight: 700;
-            color: #287a48;
-            text-align: center;
-            width: 100%;
-        }
-        .qr {
-            position: absolute;
-            top: 0;
-            right: 10px;
-            text-align: center;
-        }
-        .qr img {
-            width: 100px;
-            height: 100px;
-        }
-        .bloque {
-            margin-top: 20px;
-            padding: 20px;
-            border-radius: 8px;
-            border: 2px solid #D8EEDB;
-            background: #F9FFF9;
-        }
-        .bloque h2 {
-            margin: 0 0 12px 0;
-            color: #124d2d;
-            font-size: 20px;
-            text-transform: uppercase;
-            font-weight: 700;
-        }
-        .fila {
-            display: flex;
-            justify-content: space-between;
-            padding: 8px 0;
-            font-size: 16px;
-        }
-        .etiqueta {
-            font-weight: 600;
-            color: #124d2d;
-        }
-        .valor {
-            font-weight: 500;
-            color: #1a1a1a;
-        }
-        .equivalencia {
-            font-size: 16px;
-            color: #2e7d32;
-            margin: 12px 0;
-            font-weight: 500;
-            text-align: center;
-            background: #f8fff8;
-            padding: 12px;
-            border-radius: 8px;
-            border-left: 4px solid #2E8B57;
-        }
-        .btn-descargar {
-            margin: 20px auto 10px auto;
-            display: block;
-            background: #1F7A3E;
-            color: white;
-            border: none;
-            padding: 12px 22px;
-            font-size: 16px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: 0.3s;
-        }
-        .btn-descargar:hover {
-            background: #155b2a;
-        }
-        .metricas {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            margin-top: 15px;
-        }
-        .metrica {
-            background: #f0f8f0;
-            padding: 10px;
-            border-radius: 6px;
-            text-align: center;
-            border: 1px solid #d0e8d0;
-        }
-        .ods-box {
-            margin-top: 15px;
-            padding: 15px;
-            border-radius: 8px;
-            border: 1px solid #D8EEDB;
-            background: #F3FFF3;
-        }
-        .ods-box h3 {
-            color: #0f5e30;
-            margin: 0 0 10px 0;
-            font-size: 16px;
-            text-align: center;
-        }
-        .ods-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 10px;
-        }
-        .ods-container span {
-            display: inline-block;
-            padding: 6px 12px;
-            background: #1F7A3E;
-            color: white;
-            border-radius: 4px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: help;
-            transition: transform 0.2s;
-        }
-        .ods-container span:hover {
-            transform: scale(1.1);
-            background: #155b2a;
-        }
+        .header { position: relative; height: 100px; margin-bottom: 20px; }
+        .logo { height: 100px; position: absolute; left: 10px; top: 0; }
+        .header-titulo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 22px; font-weight: 700; color: #287a48; text-align: center; width: 100%; }
+        .qr { position: absolute; top: 0; right: 10px; text-align: center; }
+        .qr img { width: 100px; height: 100px; }
+        .bloque { margin-top: 20px; padding: 20px; border-radius: 8px; border: 2px solid #D8EEDB; background: #F9FFF9; }
+        .bloque h2 { margin: 0 0 12px 0; color: #124d2d; font-size: 20px; text-transform: uppercase; font-weight: 700; }
+        .fila { display: flex; justify-content: space-between; padding: 8px 0; font-size: 16px; }
+        .etiqueta { font-weight: 600; color: #124d2d; }
+        .valor { font-weight: 500; color: #1a1a1a; }
+        .equivalencia { font-size: 16px; color: #2e7d32; margin: 12px 0; font-weight: 500; text-align: center; background: #f8fff8; padding: 12px; border-radius: 8px; border-left: 4px solid #2E8B57; }
+        .btn-descargar { margin: 20px auto 10px auto; display: block; background: #1F7A3E; color: white; border: none; padding: 12px 22px; font-size: 16px; border-radius: 6px; cursor: pointer; font-weight: 600; transition: 0.3s; }
+        .btn-descargar:hover { background: #155b2a; }
+        .metricas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 15px; }
+        .metrica { background: #f0f8f0; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d0e8d0; }
+        .ods-box { margin-top: 15px; padding: 15px; border-radius: 8px; border: 1px solid #D8EEDB; background: #F3FFF3; }
+        .ods-box h3 { color: #0f5e30; margin: 0 0 10px 0; font-size: 16px; text-align: center; }
+        .ods-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
+        .ods-container span { display: inline-block; padding: 6px 12px; background: #1F7A3E; color: white; border-radius: 4px; font-size: 14px; font-weight: bold; cursor: help; transition: transform 0.2s; }
+        .ods-container span:hover { transform: scale(1.1); background: #155b2a; }
         @media (max-width: 768px) {
-            .contenedor {
-                margin: 15px;
-                padding: 20px;
-            }
-            .header {
-                height: auto;
-                position: relative;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-            }
-            .logo {
-                position: static;
-                height: 80px;
-                margin-bottom: 10px;
-            }
-            .header-titulo {
-                position: static;
-                transform: none;
-                font-size: 18px;
-                margin-bottom: 10px;
-            }
-            .qr {
-                position: static;
-                margin: 10px auto;
-            }
-            .metricas {
-                grid-template-columns: 1fr;
-            }
+            .contenedor { margin: 15px; padding: 20px; }
+            .header { height: auto; position: relative; display: flex; flex-direction: column; align-items: center; }
+            .logo { position: static; height: 80px; margin-bottom: 10px; }
+            .header-titulo { position: static; transform: none; font-size: 18px; margin-bottom: 10px; }
+            .qr { position: static; margin: 10px auto; }
+            .metricas { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 <div class="contenedor">
     <div class="header">
-        <img class="logo"
-             src="https://res.cloudinary.com/ddubafael/image/upload/v1768315140/logo_institucional_final_tranp._impacta_verde_ec55yo.png"
-             alt="Impacta Verde">
+        <img class="logo" src="https://res.cloudinary.com/ddubafael/image/upload/v1768315140/logo_institucional_final_tranp._impacta_verde_ec55yo.png" alt="Impacta Verde">
         <div class="header-titulo">Insignia de Sostenibilidad Mensual</div>
         <div class="qr">
             <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaCAIAAAC5ZBI0AAAIiklEQVR4nO3dwZHkRBBAUZZYQ/AEwzhjGJ7gSXPlQCgIaotM/XnvPt0aaeZHHbJU3z6fz08A7/fz9AUA/BhyBkTIGRAhZ0CEnAERcgZEyBkQIWdAhJwBEXIGRMgZECFnQIScARFyBkTIGRAhZ0CEnAERcgZEyBkQIWdAhJwBEXIGRMgZECFnQIScARFyBkTIGRAhZ0CEnAERcgZEyBkQIWdAhJwBEXIGRMgZECFnQIScARFyBkTIGRDxfeqLf/nt16mvvuTP3//4zz/7fDdOPvnEvauaevpT1/z8vf4XfhSrMyBCzoAIOQMi5AyIkDMgQs6ACDkDIuQMiJAzIGJsV8CzqaniZyfT2/cmv+998sks+8kTnJrdP/mNpp7ClJ07GazOgAg5AyLkDIiQMyBCzoAIOQMi5AyIkDMgQs6AiKW7Ap69cQL7ZKb83lvqp0xN2O/c13Hijf8L91idARFyBkTIGRAhZ0CEnAERcgZEyBkQIWdAhJwBEa/cFfBG9yb7p96Of/LJz6bm0e/dDf4fVmdAhJwBEXIGRMgZECFnQIScARFyBkTIGRAhZ0CEXQH/k3sT9id7Bu797LN7ZyM8e77mqbvBj2J1BkTIGRAhZ0CEnAERcgZEyBkQIWdAhJwBEXIGRLxyV8AbJ7CnZsrvffLJbzS1k+HeNU/ZeVVTrM6ACDkDIuQMiJAzIELOgAg5AyLkDIiQMyBCzoCIpbsC7r0t/qu5txvhjW/W752rwN9ZnQERcgZEyBkQIWdAhJwBEXIGRMgZECFnQIScARFjuwK+2jvO783f7zT1+57M7k954/PdyeoMiJAzIELOgAg5AyLkDIiQMyBCzoAIOQMi5AyIGNsV8Mb57Dde87N7b8c/ce+t/FO/0dQpBDtPP7jH6gyIkDMgQs6ACDkDIuQMiJAzIELOgAg5AyLkDIj49vl8pq/hH9ybSN75yVMT2Dsnv6f2Gzyb2kEx9fRPTP3lWJ0BEXIGRMgZECFnQIScARFyBkTIGRAhZ0CEnAERwbMCpub+p0zdyRMnT+He/P1Xm/vfuVPlhNUZECFnQIScARFyBkTIGRAhZ0CEnAERcgZEyBkQsfSsgK9m5/z9id6ZDDt3m+w8N2OK1RkQIWdAhJwBEXIGRMgZECFnQIScARFyBkTIGRAxdlbAlDfO30+9Hf/Z1NT41Nz/s3t38vmT3/gE77E6AyLkDIiQMyBCzoAIOQMi5AyIkDMgQs6ACDkDIpaeFTA1273zzes778bU/op733vP1CkEJ96438DqDIiQMyBCzoAIOQMi5AyIkDMgQs6ACDkDIuQMiPhyZwU8e+MM/bPe++Df+Bvd29ex88SGKVZnQIScARFyBkTIGRAhZ0CEnAERcgZEyBkQIWdAxNhZATvfNL/zvew7TzCY+t437q/4an91U6zOgAg5AyLkDIiQMyBCzoAIOQMi5AyIkDMgQs6AiLFdATu98ayAnd97j/0Gf9fbT3LC6gyIkDMgQs6ACDkDIuQMiJAzIELOgAg5AyLkDIhYelbA1Gz3zkn3Zzvf93/vZ09MTclPPd83XvMJqzMgQs6ACDkDIuQMiJAzIELOgAg5AyLkDIiQMyDi+/QF/BdTs8473yW/c+L8xL2rOvnLObmqqZ0b9zgrAOAiOQMi5AyIkDMgQs6ACDkDIuQMiJAzIELOgIixswKe7XxL/dQb7k/sPP1g51WdeOPpFjuf0QmrMyBCzoAIOQMi5AyIkDMgQs6ACDkDIuQMiJAzIOKVuwKevfG97FOnAeyckn92b5Z953v37Rn496zOgAg5AyLkDIiQMyBCzoAIOQMi5AyIkDMgQs6AiLFdAW+cwN45Cf2sN1O+c2/GG+/Vzt0IJ6zOgAg5AyLkDIiQMyBCzoAIOQMi5AyIkDMgQs6AiO/TF/DPpqaK782FT82y75y/PzH1jHbO/U/Zec1WZ0CEnAERcgZEyBkQIWdAhJwBEXIGRMgZECFnQMTSXQHPdp4zsPN7p+bRd+5GOPnkr3bqws65/2dWZ0CEnAERcgZEyBkQIWdAhJwBEXIGRMgZECFnQMS3z+cz8sVTs873TL2H/tnOu3Fi55T8G89VOLFzR4HVGRAhZ0CEnAERcgZEyBkQIWdAhJwBEXIGRMgZEDF2VsDOt9TvdDKBfW+vwvPP7pySf/bGv8k33ud7rM6ACDkDIuQMiJAzIELOgAg5AyLkDIiQMyBCzoCIsV0BvWnmqZnykzs59f77qb0KO9/3/8ZzM3buvbE6AyLkDIiQMyBCzoAIOQMi5AyIkDMgQs6ACDkDIsZ2BTzbOXN8b/5+5/fuvObenoGdf+337uQ9VmdAhJwBEXIGRMgZECFnQIScARFyBkTIGRAhZ0DE0l0Bz944n/3GN/rv9MY9A1PPaOr8iilWZ0CEnAERcgZEyBkQIWdAhJwBEXIGRMgZECFnQMQrdwX03Huj/87dCDt3Mkw9han7vHOy/4TVGRAhZ0CEnAERcgZEyBkQIWdAhJwBEXIGRMgZEGFXwAr3prd3vuF+6kyGqZME7n3ys3vPd+eOAqszIELOgAg5AyLkDIiQMyBCzoAIOQMi5AyIkDMg4pW7AnZOJO80Nfk9dRrAvV0Q9+7G1J6BZ2/8L7M6AyLkDIiQMyBCzoAIOQMi5AyIkDMgQs6ACDkDIpbuCpiaKZ8yNYE99Xb8KSe/77M3/sXu3I1wwuoMiJAzIELOgAg5AyLkDIiQMyBCzoAIOQMi5AyI+Pb5fKavAeAHsDoDIuQMiJAzIELOgAg5AyLkDIiQMyBCzoAIOQMi5AyIkDMgQs6ACDkDIuQMiJAzIELOgAg5AyLkDIiQMyBCzoAIOQMi5AyIkDMgQs6ACDkDIuQMiJAzIELOgAg5AyLkDIiQMyBCzoAIOQMi5AyIkDMgQs6ACDkDIuQMiJAzIOIvI9wEwLQmU58AAAAASUVORK5CYII=" alt="Código QR">
@@ -215,7 +75,7 @@
             </div>
         <div class="fila"><span class="etiqueta">Puntaje mensual:</span> <span class="valor" style="font-weight: bold; color: #1F7A3E; font-size: 18px;">28.0%</span></div>
 
-                <div class="equivalencia">
+        <div class="equivalencia">
             <strong>Impacto equivalente a:</strong><br>
             <span style="font-size: 20px; font-weight: bold;">🌳 (Iniciando)</span>
         </div>
@@ -244,6 +104,7 @@
             </div>
         </div>
 
+        
         
 
         <div class="ods-box">
