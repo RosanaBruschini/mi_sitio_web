@@ -100,7 +100,7 @@
         .fila-doble { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
         .fila-triple { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
         .fila-cuadruple { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
-
+        
         .boton-enviar {
             background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-medio));
             color: white; border: none; padding: 18px 30px; border-radius: 10px;
@@ -109,20 +109,20 @@
         }
         .boton-enviar:hover { transform: translateY(-2px); box-shadow: 0 7px 14px rgba(31, 122, 62, 0.2); }
         .boton-enviar:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
-
+        
         .mensaje { padding: 16px; border-radius: 10px; margin-bottom: 25px; text-align: center; font-weight: 500; display: none; animation: fadeIn 0.5s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
         .mensaje-exito { background-color: var(--verde-claro); color: #155724; border: 2px solid #c3e6cb; }
         .mensaje-error { background-color: #f8d7da; color: #721c24; border: 2px solid #f5c6cb; }
         .mensaje-carga { background-color: #d1ecf1; color: #0c5460; border: 2px solid #bee5eb; }
-
+        
         .unidad { font-size: 12px; color: #6c757d; font-weight: normal; margin-left: 3px; }
         .checkbox-container { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
         .checkbox-container input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; }
         .seleccion-sectores { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 25px; padding: 20px; background: #f8f9fa; border-radius: 10px; border: 2px solid #e0e0e0; }
         .seleccion-sectores .checkbox-container { margin: 0; }
         .nota-campo { font-size: 12px; color: #666; font-style: italic; margin-top: 5px; display: block; }
-
+        
         @media (max-width: 768px) {
             .contenedor-principal { margin: 20px auto; border-radius: 15px; }
             .encabezado { padding: 30px 20px; }
@@ -199,7 +199,7 @@
                         <div class="checkbox-container"><input type="checkbox" id="sectorLogistica" name="sectorLogistica"><label for="sectorLogistica" style="margin: 0; font-weight: normal;">🚚 Logística / Transporte</label></div>
                         <div class="checkbox-container"><input type="checkbox" id="sectorRetail" name="sectorRetail"><label for="sectorRetail" style="margin: 0; font-weight: normal;">🛍️ Retail / Comercio</label></div>
                         <div class="checkbox-container"><input type="checkbox" id="sectorBodega" name="sectorBodega"><label for="sectorBodega" style="margin: 0; font-weight: normal;">🍷 Bodega / Viñedo</label></div>
-                        <div class="checkbox-container"><input type="checkbox" id="sectorAgro" name="sectorAgro"><label for="sectorAgro" style="margin: 0; font-weight: normal;">🌾 Agro / Forestal</label></div> <!-- 🔥 NUEVO -->
+                        <div class="checkbox-container"><input type="checkbox" id="sectorAgro" name="sectorAgro"><label for="sectorAgro" style="margin: 0; font-weight: normal;">🌾 Agro / Forestal</label></div>
                     </div>
                 </div>
 
@@ -245,10 +245,18 @@
                         <div class="grupo-formulario"><label for="horas_voluntariado">Horas de voluntariado <span class="unidad">(horas)</span></label><input type="number" id="horas_voluntariado" name="Horas_Voluntariado" step="0.5" min="0" value="0"></div>
                     </div>
 
+                    <!-- 🔥 NUEVA FILA PARA IA CON DESCRIPCIONES AMPLIADAS -->
                     <div class="fila-doble">
                         <div class="grupo-formulario">
                             <label for="nivel_ia">Nivel de Adopción de IA</label>
-                            <select id="nivel_ia" name="Nivel_IA"><option value="0">0 - Sin uso de IA</option><option value="25">1 - Básico</option><option value="50">2 - Operativo</option><option value="75">3 - Avanzado</option><option value="100">4 - Estratégico</option></select>
+                            <select id="nivel_ia" name="Nivel_IA">
+                                <option value="0">0% - Sin uso de IA</option>
+                                <option value="25">25% - Básico (Tareas sueltas: textos, imágenes, ChatGPT)</option>
+                                <option value="50">50% - Operativo (La IA hace el 30%-50% del trabajo en 1 o 2 áreas)</option>
+                                <option value="75">75% - Avanzado (Integrada de forma transversal en casi toda la empresa)</option>
+                                <option value="100">100% - Dependencia Total (Uso masivo en todos los procesos. Alerta: alto consumo)</option>
+                            </select>
+                            <span class="nota-campo">El sistema premia el uso estratégico (hasta 50%) para evitar el consumo excesivo de energía.</span>
                         </div>
                         <div class="grupo-formulario">
                             <label>Gobernanza y Ética de IA</label>
