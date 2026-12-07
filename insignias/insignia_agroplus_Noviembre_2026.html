@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insignia Mensual - agroplus</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50,5 C60,20 80,30 85,50 C90,70 75,85 50,95 C25,85 10,70 15,50 C20,30 40,20 50,5Z' fill='%232e7d32'/></svg>">
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f7f4;
+            color: #1d1d1d;
+        }
+        .contenedor {
+            max-width: 700px;
+            margin: 30px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            border: 4px solid #166534;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.06);
+        }
+        .header { position: relative; height: 100px; margin-bottom: 20px; }
+        .logo { height: 100px; position: absolute; left: 10px; top: 0; }
+        .header-titulo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 22px; font-weight: 700; color: #287a48; text-align: center; width: 100%; }
+        .qr { position: absolute; top: 0; right: 10px; text-align: center; }
+        .qr img { width: 100px; height: 100px; }
+        .bloque { margin-top: 20px; padding: 20px; border-radius: 8px; border: 2px solid #D8EEDB; background: #F9FFF9; }
+        .bloque h2 { margin: 0 0 12px 0; color: #124d2d; font-size: 20px; text-transform: uppercase; font-weight: 700; }
+        .fila { display: flex; justify-content: space-between; padding: 8px 0; font-size: 16px; }
+        .etiqueta { font-weight: 600; color: #124d2d; }
+        .valor { font-weight: 500; color: #1a1a1a; }
+        .equivalencia { font-size: 16px; color: #2e7d32; margin: 12px 0; font-weight: 500; text-align: center; background: #f8fff8; padding: 12px; border-radius: 8px; border-left: 4px solid #166534; }
+        .btn-descargar { margin: 20px auto 10px auto; display: block; background: #1F7A3E; color: white; border: none; padding: 12px 22px; font-size: 16px; border-radius: 6px; cursor: pointer; font-weight: 600; transition: 0.3s; }
+        .btn-descargar:hover { background: #155b2a; }
+        .metricas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 15px; }
+        .metrica { background: #f0f8f0; padding: 10px; border-radius: 6px; text-align: center; border: 1px solid #d0e8d0; }
+        .ods-box { margin-top: 15px; padding: 15px; border-radius: 8px; border: 1px solid #D8EEDB; background: #F3FFF3; }
+        .ods-box h3 { color: #0f5e30; margin: 0 0 10px 0; font-size: 16px; text-align: center; }
+        .ods-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
+        .ods-container span { display: inline-block; padding: 6px 12px; background: #1F7A3E; color: white; border-radius: 4px; font-size: 14px; font-weight: bold; cursor: help; transition: transform 0.2s; }
+        .ods-container span:hover { transform: scale(1.1); background: #155b2a; }
+        @media (max-width: 768px) {
+            .contenedor { margin: 15px; padding: 20px; }
+            .header { height: auto; position: relative; display: flex; flex-direction: column; align-items: center; }
+            .logo { position: static; height: 80px; margin-bottom: 10px; }
+            .header-titulo { position: static; transform: none; font-size: 18px; margin-bottom: 10px; }
+            .qr { position: static; margin: 10px auto; }
+            .metricas { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="contenedor">
+    <div class="header">
+        <img class="logo" src="https://res.cloudinary.com/ddubafael/image/upload/v1768315140/logo_institucional_final_tranp._impacta_verde_ec55yo.png" alt="Impacta Verde">
+        <div class="header-titulo">Insignia de Sostenibilidad Mensual</div>
+        <div class="qr">
+            <img src="data:image/png;base64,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" alt="Código QR">
+            <div style="font-size:12px; color:#444; margin-top:5px;">Verificación</div>
+        </div>
+    </div>
+    <div class="bloque">
+        <h2>🌿 Inicial</h2>
+        <div class="fila"><span class="etiqueta">Empresa:</span> <span class="valor">agroplus</span></div>
+        <div class="fila"><span class="etiqueta">Período:</span> <span class="valor">Noviembre 2026</span></div>
+        
+            <div class="fila" style="background:#F0FDF4; padding: 10px; border-radius: 8px; margin: 10px 0; border-left: 5px solid #166534;">
+                <span class="etiqueta">🏷️ Sector:</span>
+                <span class="valor" style="font-weight: 700; color: #166534;">
+                    🌾 Agro / Forestal
+                </span>
+            </div>
+        <div class="fila"><span class="etiqueta">Puntaje mensual:</span> <span class="valor" style="font-weight: bold; color: #1F7A3E; font-size: 18px;">56.4%</span></div>
+
+        <div class="equivalencia">
+            <strong>Impacto equivalente a:</strong><br>
+            <span style="font-size: 20px; font-weight: bold;">🌳 (Iniciando)</span>
+        </div>
+
+        <div class="metricas">
+            
+            <div class="metrica">
+                <div style="font-size:14px; color:#124d2d; font-weight:600;">CO₂e evitado</div>
+                <div style="font-size:16px; font-weight:bold; color:#1F7A3E;">385.33 kg</div>
+            </div>
+            <div class="metrica">
+                <div style="font-size:14px; color:#124d2d; font-weight:600;">Material recuperado</div>
+                <div style="font-size:16px; font-weight:bold; color:#1F7A3E;">102.0 kg</div>
+            </div>
+            <div class="metrica">
+                <div style="font-size:14px; color:#124d2d; font-weight:600;">Residuos evitados</div>
+                <div style="font-size:16px; font-weight:bold; color:#1F7A3E;">62.5 kg</div>
+            </div>
+            <div class="metrica">
+                <div style="font-size:14px; color:#124d2d; font-weight:600;">Impacto social</div>
+                <div style="font-size:16px; font-weight:bold; color:#1F7A3E;">70.8 %</div>
+            </div>
+            <div class="metrica" style="background: #fdf6ec; border: 2px solid #D35400; border-radius: 8px; padding: 12px;">
+                <div style="font-size:14px; color:#D35400; font-weight:700;">Valorización de residuos</div>
+                <div style="font-size:18px; font-weight:bold; color:#D35400;">125.800 ARS</div>
+            </div>
+        </div>
+
+        
+        <div style="margin-top: 20px; padding: 15px; border-radius: 10px; border: 2px solid #2874A6; background: linear-gradient(135deg, #EBF5FB, #FFFFFF);">
+            <h3 style="color: #2874A6; margin: 0; font-size: 16px; text-align: center; font-weight: 700;">
+                🤖 USO ÉTICO DE IA: 50% <span style="font-size: 13px; font-weight: 400;">(🟢 Óptimo)</span>
+            </h3>
+        </div>
+        
+        <div style="margin-top: 20px; padding: 15px; border-radius: 10px; border: 2px solid #166534; background: linear-gradient(135deg, #F0FDF4, #FFFFFF);">
+            <h3 style="color: #166534; margin: 0 0 12px 0; font-size: 16px; text-align: center; font-weight: 700;">
+                🌳 Captura de Carbono (Agro)
+            </h3>
+            <div class="fila">
+                <span class="etiqueta">Hectáreas implantadas:</span>
+                <span class="valor" style="color: #166534; font-weight: 700;">10.0 ha</span>
+            </div>
+            <div class="fila">
+                <span class="etiqueta">CO₂ capturado:</span>
+                <span class="valor" style="color: #166534; font-weight: 700;">50,000 kg</span>
+            </div>
+        </div>
+
+        <div class="ods-box">
+            <h3>🌍 Contribuye a los Objetivos de Desarrollo Sostenible (ODS)</h3>
+            <div class="ods-container">
+                <span title="Fin de la pobreza">1</span><span title="Hambre cero">2</span><span title="Salud y bienestar">3</span><span title="Educación de calidad">4</span><span title="Igualdad de género">5</span><span title="Energía asequible y no contaminante">7</span><span title="Trabajo decente y crecimiento económico">8</span><span title="Industria, innovación e infraestructura">9</span><span title="Reducción de las desigualdades">10</span><span title="Ciudades y comunidades sostenibles">11</span><span title="Producción y consumo responsables">12</span><span title="Acción por el clima">13</span><span title="Vida de ecosistemas terrestres">15</span><span title="Paz, justicia e instituciones sólidas">16</span><span title="Alianzas para lograr los objetivos">17</span>
+            </div>
+            <p style="text-align:center; font-size:12px; color:#666; margin-top:8px; font-style:italic;">
+                Pasa el cursor sobre cada número para ver el ODS
+            </p>
+        </div>
+    </div>
+</div>
+<button id="descargar" class="btn-descargar">Descargar PNG de la Insignia</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+document.getElementById("descargar").addEventListener("click", function() {
+    const contenedor = document.querySelector(".contenedor");
+    const boton = this;
+    const textoOriginal = boton.textContent;
+    boton.textContent = "Generando imagen...";
+    boton.disabled = true;
+    setTimeout(() => {
+        html2canvas(contenedor, {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: "#ffffff"
+        }).then(canvas => {
+            const link = document.createElement("a");
+            link.download = "insignia-agroplus-Noviembre-2026.png";
+            link.href = canvas.toDataURL("image/png");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }).finally(() => {
+            boton.textContent = textoOriginal;
+            boton.disabled = false;
+        });
+    }, 100);
+});
+</script>
+</body>
+</html>
