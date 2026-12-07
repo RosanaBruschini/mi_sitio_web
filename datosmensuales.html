@@ -97,134 +97,37 @@
             outline: none;
             background: white;
         }
-        .fila-doble {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-        .fila-triple {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-        }
-        .fila-cuadruple {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 15px;
-        }
+        .fila-doble { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .fila-triple { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .fila-cuadruple { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+
         .boton-enviar {
             background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-medio));
-            color: white;
-            border: none;
-            padding: 18px 30px;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            width: 100%;
-            margin-top: 40px;
-            transition: all 0.3s ease;
+            color: white; border: none; padding: 18px 30px; border-radius: 10px;
+            font-size: 16px; font-weight: 600; cursor: pointer; width: 100%;
+            margin-top: 40px; transition: all 0.3s ease;
         }
-        .boton-enviar:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 7px 14px rgba(31, 122, 62, 0.2);
-        }
-        .boton-enviar:disabled {
-            opacity: 0.7;
-            cursor: not-allowed;
-            transform: none;
-        }
-        .mensaje {
-            padding: 16px;
-            border-radius: 10px;
-            margin-bottom: 25px;
-            text-align: center;
-            font-weight: 500;
-            display: none;
-            animation: fadeIn 0.5s ease;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .mensaje-exito {
-            background-color: var(--verde-claro);
-            color: #155724;
-            border: 2px solid #c3e6cb;
-        }
-        .mensaje-error {
-            background-color: #f8d7da;
-            color: #721c24;
-            border: 2px solid #f5c6cb;
-        }
-        .mensaje-carga {
-            background-color: #d1ecf1;
-            color: #0c5460;
-            border: 2px solid #bee5eb;
-        }
-        .unidad {
-            font-size: 12px;
-            color: #6c757d;
-            font-weight: normal;
-            margin-left: 3px;
-        }
-        .checkbox-container {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-top: 10px;
-        }
-        .checkbox-container input[type="checkbox"] {
-            width: 20px;
-            height: 20px;
-            cursor: pointer;
-        }
-        .seleccion-sectores {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-            margin-bottom: 25px;
-            padding: 20px;
-            background: #f8f9fa;
-            border-radius: 10px;
-            border: 2px solid #e0e0e0;
-        }
-        .seleccion-sectores .checkbox-container {
-            margin: 0;
-        }
-        .nota-campo {
-            font-size: 12px;
-            color: #666;
-            font-style: italic;
-            margin-top: 5px;
-            display: block;
-        }
-        .opcion-doble {
-            display: flex;
-            gap: 15px;
-            align-items: center;
-        }
-        .opcion-doble > div {
-            flex: 1;
-        }
+        .boton-enviar:hover { transform: translateY(-2px); box-shadow: 0 7px 14px rgba(31, 122, 62, 0.2); }
+        .boton-enviar:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+        .mensaje { padding: 16px; border-radius: 10px; margin-bottom: 25px; text-align: center; font-weight: 500; display: none; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        .mensaje-exito { background-color: var(--verde-claro); color: #155724; border: 2px solid #c3e6cb; }
+        .mensaje-error { background-color: #f8d7da; color: #721c24; border: 2px solid #f5c6cb; }
+        .mensaje-carga { background-color: #d1ecf1; color: #0c5460; border: 2px solid #bee5eb; }
+
+        .unidad { font-size: 12px; color: #6c757d; font-weight: normal; margin-left: 3px; }
+        .checkbox-container { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+        .checkbox-container input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; }
+        .seleccion-sectores { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 25px; padding: 20px; background: #f8f9fa; border-radius: 10px; border: 2px solid #e0e0e0; }
+        .seleccion-sectores .checkbox-container { margin: 0; }
+        .nota-campo { font-size: 12px; color: #666; font-style: italic; margin-top: 5px; display: block; }
+
         @media (max-width: 768px) {
-            .contenedor-principal {
-                margin: 20px auto;
-                border-radius: 15px;
-            }
-            .encabezado {
-                padding: 30px 20px;
-            }
-            .contenido-formulario {
-                padding: 25px;
-            }
-            .fila-doble, .fila-triple, .fila-cuadruple, .seleccion-sectores {
-                grid-template-columns: 1fr;
-                gap: 15px;
-            }
-            .opcion-doble {
-                flex-direction: column;
-            }
+            .contenedor-principal { margin: 20px auto; border-radius: 15px; }
+            .encabezado { padding: 30px 20px; }
+            .contenido-formulario { padding: 25px; }
+            .fila-doble, .fila-triple, .fila-cuadruple, .seleccion-sectores { grid-template-columns: 1fr; gap: 15px; }
         }
     </style>
 </head>
@@ -242,530 +145,231 @@
             <div id="mensajeCarga" class="mensaje mensaje-carga"></div>
 
             <form id="formularioDatos">
-                <!-- ✅ CAMPOS OCULTOS CORREGIDOS -->
                 <input type="hidden" id="idEmpresaHidden" name="ID_Empresa">
                 <input type="hidden" id="nombreEmpresaHidden" name="Empresa">
                 <input type="hidden" id="fechaCarga" name="Fecha_carga">
-
-                <!-- ✅ CAMPOS OCULTOS PARA CÁLCULOS AUTOMÁTICOS (NO VISIBLES PARA CLIENTE) -->
                 <input type="hidden" id="participacion_reuso_porcentaje_hidden" name="Participacion_Reuso_%">
                 <input type="hidden" id="desperdicio_por_plato_hidden" name="Desperdicio_por_Plato_g">
                 <input type="hidden" id="porcentaje_envios_sostenibles_hidden" name="Porcentaje_Envios_Sostenibles_%">
 
                 <!-- SECCIÓN 1: EMPRESA Y PERÍODO -->
                 <div class="seccion">
-                    <div class="seccion-titulo">
-                        <span>🏢</span> Empresa y Período
-                    </div>
-
+                    <div class="seccion-titulo"><span>🏢</span> Empresa y Período</div>
                     <div class="grupo-formulario">
                         <label for="empresaSelect" class="campo-obligatorio">Seleccionar Empresa</label>
                         <select id="empresaSelect" required>
                             <option value="">Seleccionar empresa...</option>
                         </select>
-                        <small style="color: #666; font-size: 12px; margin-top: 5px; display: block;">
-                            Solo se muestran empresas registradas previamente
-                        </small>
+                        <small style="color: #666; font-size: 12px; margin-top: 5px; display: block;">Solo se muestran empresas registradas previamente</small>
                     </div>
-
                     <div class="fila-doble">
                         <div class="grupo-formulario">
                             <label for="mes" class="campo-obligatorio">Mes</label>
                             <select id="mes" name="Mes" required>
                                 <option value="">Seleccionar mes...</option>
-                                <option value="Enero">Enero</option>
-                                <option value="Febrero">Febrero</option>
-                                <option value="Marzo">Marzo</option>
-                                <option value="Abril">Abril</option>
-                                <option value="Mayo">Mayo</option>
-                                <option value="Junio">Junio</option>
-                                <option value="Julio">Julio</option>
-                                <option value="Agosto">Agosto</option>
-                                <option value="Septiembre">Septiembre</option>
-                                <option value="Octubre">Octubre</option>
-                                <option value="Noviembre">Noviembre</option>
-                                <option value="Diciembre">Diciembre</option>
+                                <option value="Enero">Enero</option><option value="Febrero">Febrero</option>
+                                <option value="Marzo">Marzo</option><option value="Abril">Abril</option>
+                                <option value="Mayo">Mayo</option><option value="Junio">Junio</option>
+                                <option value="Julio">Julio</option><option value="Agosto">Agosto</option>
+                                <option value="Septiembre">Septiembre</option><option value="Octubre">Octubre</option>
+                                <option value="Noviembre">Noviembre</option><option value="Diciembre">Diciembre</option>
                             </select>
                         </div>
-
                         <div class="grupo-formulario">
                             <label for="anio" class="campo-obligatorio">Año</label>
                             <select id="anio" name="Año" required>
                                 <option value="">Seleccionar año...</option>
-                                <option value="2023">2023</option>
-                                <option value="2024">2024</option>
-                                <option value="2025">2025</option>
-                                <option value="2026" selected>2026</option>
+                                <option value="2023">2023</option><option value="2024">2024</option>
+                                <option value="2025">2025</option><option value="2026" selected>2026</option>
                             </select>
                         </div>
                     </div>
-
                     <div class="grupo-formulario">
                         <label>Fecha de carga automática</label>
-                        <input type="text" id="fechaCargaVisible" value="16/11/2026" readonly
-                               style="background-color: #e9ecef; font-weight: bold;">
+                        <input type="text" id="fechaCargaVisible" value="07/12/2026" readonly style="background-color: #e9ecef; font-weight: bold;">
                     </div>
                 </div>
 
-                <!-- SECCIÓN 2: SELECCIÓN DE SECTORES A COMPLETAR -->
+                <!-- SECCIÓN 2: SELECCIÓN DE SECTORES -->
                 <div class="seccion" id="seccionSeleccionSectores">
-                    <div class="seccion-titulo">
-                        <span>📋</span> Seleccionar Sectores a Completar
-                    </div>
+                    <div class="seccion-titulo"><span>📋</span> Seleccionar Sectores a Completar</div>
                     <div class="seleccion-sectores">
-                        <div class="checkbox-container">
-                            <input type="checkbox" id="sectorHotel" name="sectorHotel">
-                            <label for="sectorHotel" style="margin: 0; font-weight: normal;">🏨 Hotel / Hospedaje</label>
-                        </div>
-                        <div class="checkbox-container">
-                            <input type="checkbox" id="sectorRestaurante" name="sectorRestaurante">
-                            <label for="sectorRestaurante" style="margin: 0; font-weight: normal;">🍽️ Restaurante / Gastronomía</label>
-                        </div>
-                        <div class="checkbox-container">
-                            <input type="checkbox" id="sectorLogistica" name="sectorLogistica">
-                            <label for="sectorLogistica" style="margin: 0; font-weight: normal;">🚚 Logística / Transporte</label>
-                        </div>
-                        <div class="checkbox-container">
-                            <input type="checkbox" id="sectorRetail" name="sectorRetail">
-                            <label for="sectorRetail" style="margin: 0; font-weight: normal;">🛍️ Retail / Comercio</label>
-                        </div>
-                        <!-- 🔥 NUEVO: Checkbox de Bodega -->
-                        <div class="checkbox-container">
-                            <input type="checkbox" id="sectorBodega" name="sectorBodega">
-                            <label for="sectorBodega" style="margin: 0; font-weight: normal;">🍷 Bodega / Viñedo</label>
-                        </div>
+                        <div class="checkbox-container"><input type="checkbox" id="sectorHotel" name="sectorHotel"><label for="sectorHotel" style="margin: 0; font-weight: normal;">🏨 Hotel / Hospedaje</label></div>
+                        <div class="checkbox-container"><input type="checkbox" id="sectorRestaurante" name="sectorRestaurante"><label for="sectorRestaurante" style="margin: 0; font-weight: normal;">🍽️ Restaurante / Gastronomía</label></div>
+                        <div class="checkbox-container"><input type="checkbox" id="sectorLogistica" name="sectorLogistica"><label for="sectorLogistica" style="margin: 0; font-weight: normal;">🚚 Logística / Transporte</label></div>
+                        <div class="checkbox-container"><input type="checkbox" id="sectorRetail" name="sectorRetail"><label for="sectorRetail" style="margin: 0; font-weight: normal;">🛍️ Retail / Comercio</label></div>
+                        <div class="checkbox-container"><input type="checkbox" id="sectorBodega" name="sectorBodega"><label for="sectorBodega" style="margin: 0; font-weight: normal;">🍷 Bodega / Viñedo</label></div>
+                        <div class="checkbox-container"><input type="checkbox" id="sectorAgro" name="sectorAgro"><label for="sectorAgro" style="margin: 0; font-weight: normal;">🌾 Agro / Forestal</label></div> <!-- 🔥 NUEVO -->
                     </div>
-                    <small style="color: #666; font-size: 12px; display: block; margin-top: 10px;">
-                        Marca los sectores que apliquen a tu empresa. Puedes seleccionar varios si tu negocio incluye diferentes actividades.
-                    </small>
                 </div>
 
-                <!-- SECCIÓN 3: IMPACTO AMBIENTAL (GENERAL - SIEMPRE VISIBLE) -->
+                <!-- SECCIÓN 3: IMPACTO AMBIENTAL -->
                 <div class="seccion">
-                    <div class="seccion-titulo">
-                        <span>🌿</span> Impacto Ambiental - General
-                    </div>
-
+                    <div class="seccion-titulo"><span>🌿</span> Impacto Ambiental - General</div>
                     <div class="fila-triple">
-                        <div class="grupo-formulario">
-                            <label for="energia_kwh">Energía total <span class="unidad">(kWh)</span></label>
-                            <input type="number" id="energia_kwh" name="Energia_kWh" step="0.01" min="0" value="0">
-                        </div>
-
-                        <div class="grupo-formulario">
-                            <label for="energia_fotovoltaica_kwh">Energía fotovoltaica <span class="unidad">(kWh)</span></label>
-                            <input type="number" id="energia_fotovoltaica_kwh" name="Energia_Fotovoltaica_kWh" step="0.01" min="0" value="0">
-                            <span class="nota-campo">Energía generada por paneles solares</span>
-                        </div>
-
-                        <div class="grupo-formulario">
-                            <label for="combustible_estacionario_l">Combustible estacionario <span class="unidad">(litros)</span></label>
-                            <input type="number" id="combustible_estacionario_l" name="Combustible_Estacionario_L" step="0.01" min="0" value="0">
-                            <span class="nota-campo">Para uso estacionario (calderas, generadores, cocinas, vehículos operativos fijos, etc.)</span>
-                        </div>
+                        <div class="grupo-formulario"><label for="energia_kwh">Energía total <span class="unidad">(kWh)</span></label><input type="number" id="energia_kwh" name="Energia_kWh" step="0.01" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="energia_fotovoltaica_kwh">Energía fotovoltaica <span class="unidad">(kWh)</span></label><input type="number" id="energia_fotovoltaica_kwh" name="Energia_Fotovoltaica_kWh" step="0.01" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="combustible_estacionario_l">Combustible estacionario <span class="unidad">(litros)</span></label><input type="number" id="combustible_estacionario_l" name="Combustible_Estacionario_L" step="0.01" min="0" value="0"></div>
                     </div>
-
                     <div class="fila-cuadruple">
-                        <div class="grupo-formulario">
-                            <label for="papel_kg">Papel <span class="unidad">(kg)</span></label>
-                            <input type="number" id="papel_kg" name="Papel_kg" step="0.01" min="0" value="0">
-                        </div>
-
-                        <div class="grupo-formulario">
-                            <label for="agua_m3">Agua (Huella hídrica) <span class="unidad">(m³)</span></label>
-                            <input type="number" id="agua_m3" name="Agua_m3" step="0.01" min="0" value="0">
-                            <span class="nota-campo">Consumo total de agua directo</span>
-                        </div>
-
-                        <div class="grupo-formulario">
-                            <label for="borra_humeda_kg">Borra húmeda <span class="unidad">(kg)</span></label>
-                            <input type="number" id="borra_humeda_kg" name="Borra_humeda_kg" step="0.01" min="0" value="0">
-                        </div>
-
-                        <div class="grupo-formulario">
-                            <label for="borra_seca_kg">Borra seca <span class="unidad">(kg)</span></label>
-                            <input type="number" id="borra_seca_kg" name="Borra_seca_kg" step="0.01" min="0" value="0">
-                        </div>
+                        <div class="grupo-formulario"><label for="papel_kg">Papel <span class="unidad">(kg)</span></label><input type="number" id="papel_kg" name="Papel_kg" step="0.01" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="agua_m3">Agua (Huella hídrica) <span class="unidad">(m³)</span></label><input type="number" id="agua_m3" name="Agua_m3" step="0.01" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="borra_humeda_kg">Borra húmeda <span class="unidad">(kg)</span></label><input type="number" id="borra_humeda_kg" name="Borra_humeda_kg" step="0.01" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="borra_seca_kg">Borra seca <span class="unidad">(kg)</span></label><input type="number" id="borra_seca_kg" name="Borra_seca_kg" step="0.01" min="0" value="0"></div>
                     </div>
-
                     <div class="fila-cuadruple">
-                        <div class="grupo-formulario">
-                            <label for="tela_reutilizada_kg">Tela reutilizada <span class="unidad">(kg)</span></label>
-                            <input type="number" id="tela_reutilizada_kg" name="Tela_reutilizada_kg" step="0.01" min="0" value="0">
-                        </div>
-
-                        <div class="grupo-formulario">
-                            <label for="tecnologia_recuperada_kg">Tecnología recuperada <span class="unidad">(kg)</span></label>
-                            <input type="number" id="tecnologia_recuperada_kg" name="Tecnologia_recuperada_kg" step="0.01" min="0" value="0">
-                        </div>
-
-                        <div class="grupo-formulario">
-                            <label for="plastico_reutilizado_kg">Plástico reutilizado <span class="unidad">(kg)</span></label>
-                            <input type="number" id="plastico_reutilizado_kg" name="Plastico_reutilizado_kg" step="0.01" min="0" value="0">
-                            <span class="nota-campo">Botellas, envases operativos recuperados</span>
-                        </div>
-
-                        <div class="grupo-formulario">
-                            <label for="materiales_biodegradables_kg">Materiales biodegradables/compostables <span class="unidad">(kg)</span></label>
-                            <input type="number" id="materiales_biodegradables_kg" name="Materiales_biodegradables_kg" step="0.01" min="0" value="0">
-                            <span class="nota-campo">Incluye: almidón, PLA, PHA, celulosa y otros bioplásticos certificados compostables</span>
-                        </div>
+                        <div class="grupo-formulario"><label for="tela_reutilizada_kg">Tela reutilizada <span class="unidad">(kg)</span></label><input type="number" id="tela_reutilizada_kg" name="Tela_reutilizada_kg" step="0.01" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="tecnologia_recuperada_kg">Tecnología recuperada <span class="unidad">(kg)</span></label><input type="number" id="tecnologia_recuperada_kg" name="Tecnologia_recuperada_kg" step="0.01" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="plastico_reutilizado_kg">Plástico reutilizado <span class="unidad">(kg)</span></label><input type="number" id="plastico_reutilizado_kg" name="Plastico_reutilizado_kg" step="0.01" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="materiales_biodegradables_kg">Materiales biodegradables <span class="unidad">(kg)</span></label><input type="number" id="materiales_biodegradables_kg" name="Materiales_biodegradables_kg" step="0.01" min="0" value="0"></div>
                     </div>
-
                     <div class="fila-cuadruple">
-                        <div class="grupo-formulario">
-                            <label for="vidrio_reciclado_kg">Vidrio reciclado <span class="unidad">(kg)</span></label>
-                            <input type="number" id="vidrio_reciclado_kg" name="Vidrio_Reciclado_kg" step="0.01" min="0" value="0">
-                        </div>
-
-                        <div class="grupo-formulario">
-                            <label for="residuo_organico_kg">Residuo orgánico <span class="unidad">(kg)</span></label>
-                            <input type="number" id="residuo_organico_kg" name="Residuo_Organico_kg" step="0.01" min="0" value="0">
-                        </div>
-
-                        <div class="grupo-formulario">
-                            <label for="residuo_reciclable_kg">Residuo reciclable <span class="unidad">(kg)</span></label>
-                            <input type="number" id="residuo_reciclable_kg" name="Residuo_Reciclable_kg" step="0.01" min="0" value="0">
-                        </div>
-
-                        <div class="grupo-formulario">
-                            <label for="residuo_no_reciclable_kg">Residuo no reciclable <span class="unidad">(kg)</span></label>
-                            <input type="number" id="residuo_no_reciclable_kg" name="Residuo_No_Reciclable_kg" step="0.01" min="0" value="0">
-                        </div>
+                        <div class="grupo-formulario"><label for="vidrio_reciclado_kg">Vidrio reciclado <span class="unidad">(kg)</span></label><input type="number" id="vidrio_reciclado_kg" name="Vidrio_Reciclado_kg" step="0.01" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="residuo_organico_kg">Residuo orgánico <span class="unidad">(kg)</span></label><input type="number" id="residuo_organico_kg" name="Residuo_Organico_kg" step="0.01" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="residuo_reciclable_kg">Residuo reciclable <span class="unidad">(kg)</span></label><input type="number" id="residuo_reciclable_kg" name="Residuo_Reciclable_kg" step="0.01" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="residuo_no_reciclable_kg">Residuo no reciclable <span class="unidad">(kg)</span></label><input type="number" id="residuo_no_reciclable_kg" name="Residuo_No_Reciclable_kg" step="0.01" min="0" value="0"></div>
                     </div>
-
                     <div class="fila-cuadruple">
                         <div class="grupo-formulario">
                             <label for="uniforme_circular">% de uniformes circulares</label>
-                            <select id="uniforme_circular" name="Uniforme_circular_%">
-                                <option value="0">Seleccionar %...</option>
-                                <option value="10">0-20% (Muy bajo)</option>
-                                <option value="30">21-40% (Bajo)</option>
-                                <option value="50">41-60% (Moderado)</option>
-                                <option value="70">61-80% (Alto)</option>
-                                <option value="90">81-100% (Muy alto)</option>
-                            </select>
-                            <span class="nota-campo">Porcentaje de uniformes hechos con materiales reciclados</span>
+                            <select id="uniforme_circular" name="Uniforme_circular_%"><option value="0">Seleccionar %...</option><option value="10">0-20%</option><option value="30">21-40%</option><option value="50">41-60%</option><option value="70">61-80%</option><option value="90">81-100%</option></select>
                         </div>
                         <div class="grupo-formulario">
                             <label for="procesos_optimizados">Nivel de optimización de procesos</label>
-                            <select id="procesos_optimizados" name="Procesos_optimizados_%">
-                                <option value="0">Seleccionar nivel...</option>
-                                <option value="20">1 - Muy básicos (procesos manuales, sin documentar)</option>
-                                <option value="40">2 - Básicos (algunos procesos documentados)</option>
-                                <option value="60">3 - Intermedios (procesos definidos y seguimiento parcial)</option>
-                                <option value="80">4 - Avanzados (procesos optimizados con métricas)</option>
-                                <option value="100">5 - Excelentes (procesos automatizados, mejora continua)</option>
-                            </select>
+                            <select id="procesos_optimizados" name="Procesos_optimizados_%"><option value="0">Seleccionar nivel...</option><option value="20">1 - Muy básicos</option><option value="40">2 - Básicos</option><option value="60">3 - Intermedios</option><option value="80">4 - Avanzados</option><option value="100">5 - Excelentes</option></select>
                         </div>
                         <div class="grupo-formulario">
                             <label for="digitalizacion">Nivel de digitalización</label>
-                            <select id="digitalizacion" name="Digitalizacion_%">
-                                <option value="0">Seleccionar nivel...</option>
-                                <option value="20">1 - Muy baja (papel, comunicación básica)</option>
-                                <option value="40">2 - Baja (email, algunas herramientas digitales)</option>
-                                <option value="60">3 - Media (sistemas básicos, redes sociales)</option>
-                                <option value="80">4 - Alta (software especializado, automatización parcial)</option>
-                                <option value="100">5 - Muy alta (plataformas integradas, automatización total)</option>
-                            </select>
+                            <select id="digitalizacion" name="Digitalizacion_%"><option value="0">Seleccionar nivel...</option><option value="20">1 - Muy baja</option><option value="40">2 - Baja</option><option value="60">3 - Media</option><option value="80">4 - Alta</option><option value="100">5 - Muy alta</option></select>
                         </div>
-                                                <div class="grupo-formulario">
-                            <label for="horas_voluntariado">Horas de voluntariado <span class="unidad">(horas)</span></label>
-                            <input type="number" id="horas_voluntariado" name="Horas_Voluntariado" step="0.5" min="0" value="0">
-                            <span class="nota-campo">Horas dedicadas a voluntariado ambiental</span>
-                        </div>
+                        <div class="grupo-formulario"><label for="horas_voluntariado">Horas de voluntariado <span class="unidad">(horas)</span></label><input type="number" id="horas_voluntariado" name="Horas_Voluntariado" step="0.5" min="0" value="0"></div>
                     </div>
 
-                    <!-- 🔥 NUEVA FILA PARA IA -->
                     <div class="fila-doble">
                         <div class="grupo-formulario">
                             <label for="nivel_ia">Nivel de Adopción de IA</label>
-                            <select id="nivel_ia" name="Nivel_IA">
-                                <option value="0">0 - Sin uso de IA</option>
-                                <option value="25">1 - Básico (Chatbots, generar textos/imágenes)</option>
-                                <option value="50">2 - Operativo (Análisis de datos, predicción)</option>
-                                <option value="75">3 - Avanzado (Automatización, mantenimiento predictivo)</option>
-                                <option value="100">4 - Estratégico (IA integrada en el negocio)</option>
-                            </select>
+                            <select id="nivel_ia" name="Nivel_IA"><option value="0">0 - Sin uso de IA</option><option value="25">1 - Básico</option><option value="50">2 - Operativo</option><option value="75">3 - Avanzado</option><option value="100">4 - Estratégico</option></select>
                         </div>
                         <div class="grupo-formulario">
                             <label>Gobernanza y Ética de IA</label>
-                            <div class="checkbox-container">
-                                <input type="checkbox" id="politica_ia" name="Politica_IA">
-                                <label for="politica_ia" style="margin: 0; font-weight: normal;">Sí, contamos con política de uso ético de IA</label>
-                            </div>
+                            <div class="checkbox-container"><input type="checkbox" id="politica_ia" name="Politica_IA"><label for="politica_ia" style="margin: 0; font-weight: normal;">Sí, contamos con política de uso ético de IA</label></div>
+                        </div>
+                    </div>
+
+                    <!-- 🔥 NUEVA SECCIÓN: CAPTURA DE CARBONO (AGRO) -->
+                    <div class="fila-triple" style="margin-top: 20px; padding: 15px; background: #f0fdf4; border: 2px solid #bbf7d0; border-radius: 10px;">
+                        <div class="grupo-formulario">
+                            <label for="hectareas_implantadas">Hectáreas Implantadas <span class="unidad">(ha)</span></label>
+                            <input type="number" id="hectareas_implantadas" name="Hectareas_Implantadas" step="0.01" min="0" value="0">
+                        </div>
+                        <div class="grupo-formulario">
+                            <label for="arboles_activos">Árboles Activos</label>
+                            <input type="number" id="arboles_activos" name="Arboles_Activos" min="0" value="0">
+                        </div>
+                        <div class="grupo-formulario">
+                            <label for="tipo_cultivo">Tipo de Monte / Cultivo</label>
+                            <select id="tipo_cultivo" name="Tipo_de_Cultivo">
+                                <option value="No aplica">No aplica</option>
+                                <option value="Frutal / Perenne">Frutal / Perenne (Vid, Pistacho)</option>
+                                <option value="Forestal Nativo">Forestal Nativo</option>
+                                <option value="Forestal Exótico">Forestal Exótico (Pino, Eucalipto)</option>
+                                <option value="Cultivo Anual">Cultivo Anual (Soja, Maíz)</option>
+                            </select>
                         </div>
                     </div>
                 </div>
 
-                <!-- SECCIÓN 4: IMPACTO SOCIAL (GENERAL - SIEMPRE VISIBLE) -->
-
-                <!-- SECCIÓN 4: IMPACTO SOCIAL (GENERAL - SIEMPRE VISIBLE) -->
+                <!-- SECCIÓN 4: IMPACTO SOCIAL -->
                 <div class="seccion">
-                    <div class="seccion-titulo">
-                        <span>👥</span> Impacto Social - General
-                    </div>
-
+                    <div class="seccion-titulo"><span>👥</span> Impacto Social - General</div>
                     <div class="fila-cuadruple">
-                        <div class="grupo-formulario">
-                            <label for="cantidad_empleados_total" class="campo-obligatorio">Total empleados</label>
-                            <input type="number" id="cantidad_empleados_total" name="Cantidad_Empleados_Total"
-                                   min="1" required value="1">
-                        </div>
-
-                        <div class="grupo-formulario">
-                            <label for="cantidad_empleados_locales">Empleados locales</label>
-                            <input type="number" id="cantidad_empleados_locales" name="Cantidad_Empleados_Locales"
-                                   min="0" value="0">
-                        </div>
-
-                        <div class="grupo-formulario">
-                            <label for="cantidad_mujeres">Empleadas mujeres</label>
-                            <input type="number" id="cantidad_mujeres" name="Cantidad_Mujeres" min="0" value="0">
-                        </div>
-                        
-                        <div class="grupo-formulario">
-                            <label for="cantidad_personas_discapacitadas">Personas con discapacidad</label>
-                            <input type="number" id="cantidad_personas_discapacitadas"
-                                   name="Cantidad_Personas_Discapacitadas" min="0" value="0">
-                        </div>
+                        <div class="grupo-formulario"><label for="cantidad_empleados_total" class="campo-obligatorio">Total empleados</label><input type="number" id="cantidad_empleados_total" name="Cantidad_Empleados_Total" min="1" required value="1"></div>
+                        <div class="grupo-formulario"><label for="cantidad_empleados_locales">Empleados locales</label><input type="number" id="cantidad_empleados_locales" name="Cantidad_Empleados_Locales" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="cantidad_mujeres">Empleadas mujeres</label><input type="number" id="cantidad_mujeres" name="Cantidad_Mujeres" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="cantidad_personas_discapacitadas">Personas con discapacidad</label><input type="number" id="cantidad_personas_discapacitadas" name="Cantidad_Personas_Discapacitadas" min="0" value="0"></div>
                     </div>
-
                     <div class="fila-cuadruple">
-                        <div class="grupo-formulario">
-                            <label for="capacitacion_horas">Capacitación general <span class="unidad">(horas)</span></label>
-                            <input type="number" id="capacitacion_horas" name="Capacitacion_horas" step="0.1" min="0" value="0">
-                        </div>
-
-                        <!-- 🔥 NUEVO GRI 403: Capacitación en Seguridad -->
-                        <div class="grupo-formulario">
-                            <label for="capacitacion_seguridad_horas">Capacitación en Seguridad <span class="unidad">(horas)</span></label>
-                            <input type="number" id="capacitacion_seguridad_horas" name="Capacitacion_Seguridad_horas" step="0.1" min="0" value="0">
-                        </div>
-
-                        <!-- 🔥 NUEVO GRI 405: Diversidad etaria -->
-                        <div class="grupo-formulario">
-                            <label for="empleados_jovenes">Empleados menores de 30 años</label>
-                            <input type="number" id="empleados_jovenes" name="Empleados_Menores_30" min="0" value="0">
-                        </div>
-                        
-                        <div class="grupo-formulario">
-                            <label for="empleados_mayores">Empleados mayores de 50 años</label>
-                            <input type="number" id="empleados_mayores" name="Empleados_Mayores_50" min="0" value="0">
-                        </div>
+                        <div class="grupo-formulario"><label for="capacitacion_horas">Capacitación general <span class="unidad">(horas)</span></label><input type="number" id="capacitacion_horas" name="Capacitacion_horas" step="0.1" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="capacitacion_seguridad_horas">Capacitación en Seguridad <span class="unidad">(horas)</span></label><input type="number" id="capacitacion_seguridad_horas" name="Capacitacion_Seguridad_horas" step="0.1" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="empleados_jovenes">Empleados < 30 años</label><input type="number" id="empleados_jovenes" name="Empleados_Menores_30" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="empleados_mayores">Empleados > 50 años</label><input type="number" id="empleados_mayores" name="Empleados_Mayores_50" min="0" value="0"></div>
                     </div>
-
                     <div class="fila-doble">
                         <div class="grupo-formulario">
                             <label>Política de inclusión</label>
-                            <div class="checkbox-container">
-                                <input type="checkbox" id="politica_inclusion" name="Politica_inclusion">
-                                <label for="politica_inclusion" style="margin: 0; font-weight: normal;">Sí, la empresa cuenta con política de inclusión</label>
-                            </div>
+                            <div class="checkbox-container"><input type="checkbox" id="politica_inclusion" name="Politica_inclusion"><label for="politica_inclusion" style="margin: 0; font-weight: normal;">Sí, la empresa cuenta con política de inclusión</label></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- SECCIÓN 5: HOTEL (OCULTA POR DEFECTO) -->
+                <!-- SECCIÓN 5: HOTEL -->
                 <div class="seccion seccion-oculta" id="seccionHotel">
-                    <div class="seccion-titulo">
-                        <span>🏨</span> Hotel / Hospedaje - Indicadores Específicos
+                    <div class="seccion-titulo"><span>🏨</span> Hotel / Hospedaje</div>
+                    <div class="fila-cuadruple">
+                        <div class="grupo-formulario"><label for="total_habitaciones">Total de habitaciones</label><input type="number" id="total_habitaciones" name="Total_Habitaciones" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="huespedes_totales">Huéspedes totales</label><input type="number" id="huespedes_totales" name="Huespedes_Totales" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="noches_vendidas">Noches vendidas</label><input type="number" id="noches_vendidas" name="Noches_Vendidas" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="habitaciones_ocupadas">Habitaciones ocupadas</label><input type="number" id="habitaciones_ocupadas" name="Habitaciones_Ocupadas" min="0" value="0"></div>
                     </div>
-
+                    <div class="fila-cuadruple">
+                        <div class="grupo-formulario"><label for="toallas_reutilizadas">Toallas reutilizadas</label><input type="number" id="toallas_reutilizadas" name="Toallas_Reutilizadas" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="sabanas_reutilizadas">Sábanas reutilizadas</label><input type="number" id="sabanas_reutilizadas" name="Sabanas_Reutilizadas" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="participacion_reuso_personas">Participación reúso</label><input type="number" id="participacion_reuso_personas" name="Participacion_Reuso_Personas" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="inversion_conservacion_usd">Inversión conservación (USD)</label><input type="number" id="inversion_conservacion_usd" name="Inversion_Conservacion_USD" step="0.01" min="0" value="0"></div>
+                    </div>
                     <div class="fila-cuadruple">
                         <div class="grupo-formulario">
-                            <label for="total_habitaciones">Total de habitaciones</label>
-                            <input type="number" id="total_habitaciones" name="Total_Habitaciones" min="0" value="0">
+                            <label for="proveedores_locales_regenerativos">% Proveedores locales</label>
+                            <select id="proveedores_locales_regenerativos" name="Proveedores_Locales_Regenerativos_%"><option value="0">0%</option><option value="25">Menos del 50%</option><option value="50">50%</option><option value="75">Más del 50%</option><option value="100">100%</option></select>
                         </div>
-
                         <div class="grupo-formulario">
-                            <label for="huespedes_totales">Huéspedes totales</label>
-                            <input type="number" id="huespedes_totales" name="Huespedes_Totales" min="0" value="0">
+                            <label for="satisfaccion_sostenibilidad">Satisfacción huésped</label>
+                            <select id="satisfaccion_sostenibilidad" name="Satisfaccion_Sostenibilidad"><option value="">Seleccionar...</option><option value="20">1 Estrella</option><option value="40">2 Estrellas</option><option value="60">3 Estrellas</option><option value="80">4 Estrellas</option><option value="100">5 Estrellas</option></select>
                         </div>
-
-                        <div class="grupo-formulario">
-                            <label for="noches_vendidas">Noches vendidas</label>
-                            <input type="number" id="noches_vendidas" name="Noches_Vendidas" min="0" value="0">
-                        </div>
-
-                        <div class="grupo-formulario">
-                            <label for="habitaciones_ocupadas">Habitaciones ocupadas</label>
-                            <input type="number" id="habitaciones_ocupadas" name="Habitaciones_Ocupadas" min="0" value="0">
-                        </div>
-                    </div>
-
-                    <div class="fila-cuadruple">
-                        <div class="grupo-formulario">
-                            <label for="toallas_reutilizadas">Toallas reutilizadas <span class="unidad">(cantidad)</span></label>
-                            <input type="number" id="toallas_reutilizadas" name="Toallas_Reutilizadas" min="0" value="0">
-                            <span class="nota-campo">Número de toallas reutilizadas (no lavadas)</span>
-                        </div>
-
-                        <div class="grupo-formulario">
-                            <label for="sabanas_reutilizadas">Sábanas reutilizadas <span class="unidad">(cantidad)</span></label>
-                            <input type="number" id="sabanas_reutilizadas" name="Sabanas_Reutilizadas" min="0" value="0">
-                            <span class="nota-campo">Número de sábanas reutilizadas (no lavadas)</span>
-                        </div>
-
-                        <div class="grupo-formulario">
-                            <label for="participacion_reuso_personas">Participación programa reúso <span class="unidad">(personas)</span></label>
-                            <input type="number" id="participacion_reuso_personas" name="Participacion_Reuso_Personas" min="0" value="0">
-                            <span class="nota-campo">N° de huéspedes que participan del programa</span>
-                        </div>
-
-                        <div class="grupo-formulario">
-                            <label for="inversion_conservacion_usd">Inversión en conservación <span class="unidad">(USD)</span></label>
-                            <input type="number" id="inversion_conservacion_usd" name="Inversion_Conservacion_USD" step="0.01" min="0" value="0">
-                            <span class="nota-campo">Inversión monetaria en proyectos</span>
-                        </div>
-                    </div>
-
-                    <div class="fila-cuadruple">
-                        <div class="grupo-formulario">
-                            <label for="proveedores_locales_regenerativos">% Proveedores locales regenerativos</label>
-                            <select id="proveedores_locales_regenerativos" name="Proveedores_Locales_Regenerativos_%">
-                                <option value="0">Seleccionar %...</option>
-                                <option value="25">Menos del 50%</option>
-                                <option value="50">50% (Mitad)</option>
-                                <option value="75">Más del 50%</option>
-                                <option value="100">100% (Todos)</option>
-                            </select>
-                            <span class="nota-campo">Proveedores con prácticas regenerativas. <strong>Este dato solo debe completarse una vez (hotel o restaurante).</strong></span>
-                        </div>
-
-                        <div class="grupo-formulario">
-                            <label for="satisfaccion_sostenibilidad">Satisfacción huésped sostenibilidad</label>
-                            <select id="satisfaccion_sostenibilidad" name="Satisfaccion_Sostenibilidad">
-                                <option value="">Seleccionar nivel...</option>
-                                <option value="20">★☆☆☆☆ (Muy baja)</option>
-                                <option value="40">★★☆☆☆ (Baja)</option>
-                                <option value="60">★★★☆☆ (Media)</option>
-                                <option value="80">★★★★☆ (Alta)</option>
-                                <option value="100">★★★★★ (Muy alta)</option>
-                            </select>
-                            <span class="nota-campo">Encuesta de satisfacción sobre prácticas sostenibles</span>
-                        </div>
-                        <div class="grupo-formulario"></div>
-                        <div class="grupo-formulario"></div>
                     </div>
                 </div>
 
-                <!-- SECCIÓN 6: RESTAURANTE (OCULTA POR DEFECTO) -->
+                <!-- SECCIÓN 6: RESTAURANTE -->
                 <div class="seccion seccion-oculta" id="seccionRestaurante">
-                    <div class="seccion-titulo">
-                        <span>🍽️</span> Restaurante / Gastronomía
-                    </div>
-
+                    <div class="seccion-titulo"><span>🍽️</span> Restaurante / Gastronomía</div>
                     <div class="fila-cuadruple">
+                        <div class="grupo-formulario"><label for="platos_servidos">Platos servidos</label><input type="number" id="platos_servidos" name="Platos_Servidos" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="desperdicio_alimentos_kg">Desperdicio alimentos (kg)</label><input type="number" id="desperdicio_alimentos_kg" name="Desperdicio_Alimentos_kg" step="0.01" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="aceite_usado_litros">Aceite usado (litros)</label><input type="number" id="aceite_usado_litros" name="Aceite_Usado_Litros" step="0.01" min="0" value="0"></div>
                         <div class="grupo-formulario">
-                            <label for="platos_servidos">Platos servidos</label>
-                            <input type="number" id="platos_servidos" name="Platos_Servidos" min="0" value="0">
-                        </div>
-
-                        <div class="grupo-formulario">
-                            <label for="desperdicio_alimentos_kg">Desperdicio de alimentos <span class="unidad">(kg)</span></label>
-                            <input type="number" id="desperdicio_alimentos_kg" name="Desperdicio_Alimentos_kg" step="0.01" min="0" value="0">
-                        </div>
-
-                        <div class="grupo-formulario">
-                            <label for="aceite_usado_litros">Aceite usado reciclado <span class="unidad">(litros)</span></label>
-                            <input type="number" id="aceite_usado_litros" name="Aceite_Usado_Litros" step="0.01" min="0" value="0">
-                            <span class="nota-campo">Cantidad de aceite reciclado/reutilizado</span>
-                        </div>
-
-                        <div class="grupo-formulario">
-                            <label for="proveedores_locales_regenerativos_rest">% Proveedores locales regenerativos</label>
-                            <select id="proveedores_locales_regenerativos_rest" name="Proveedores_Locales_Regenerativos_%_Rest">
-                                <option value="0">Seleccionar %...</option>
-                                <option value="25">Menos del 50%</option>
-                                <option value="50">50% (Mitad)</option>
-                                <option value="75">Más del 50%</option>
-                                <option value="100">100% (Todos)</option>
-                            </select>
-                            <span class="nota-campo">Proveedores con prácticas regenerativas. <strong>Este dato solo debe completarse una vez (hotel o restaurante).</strong></span>
+                            <label for="proveedores_locales_regenerativos_rest">% Proveedores locales</label>
+                            <select id="proveedores_locales_regenerativos_rest" name="Proveedores_Locales_Regenerativos_%_Rest"><option value="0">0%</option><option value="25">Menos del 50%</option><option value="50">50%</option><option value="75">Más del 50%</option><option value="100">100%</option></select>
                         </div>
                     </div>
                 </div>
 
-                <!-- SECCIÓN 7: LOGÍSTICA (OCULTA POR DEFECTO) -->
+                <!-- SECCIÓN 7: LOGÍSTICA -->
                 <div class="seccion seccion-oculta" id="seccionLogistica">
-                    <div class="seccion-titulo">
-                        <span>🚚</span> Logística / Transporte
-                    </div>
-
+                    <div class="seccion-titulo"><span>🚚</span> Logística / Transporte</div>
                     <div class="fila-cuadruple">
-                        <div class="grupo-formulario">
-                            <label for="combustible_transporte_l">Combustible transporte <span class="unidad">(litros)</span></label>
-                            <input type="number" id="combustible_transporte_l" name="Combustible_Transporte_L" step="0.01" min="0" value="0">
-                            <span class="nota-campo">Combustible específico para vehículos de transporte</span>
-                        </div>
-
-                        <div class="grupo-formulario">
-                            <label for="envios_bicicleta_cantidad">Envíos en bicicleta</label>
-                            <input type="number" id="envios_bicicleta_cantidad" name="Envios_Bicicleta_Cantidad" min="0" value="0">
-                        </div>
-
-                        <div class="grupo-formulario">
-                            <label for="km_bicicleta_total">Kilómetros en bicicleta <span class="unidad">(km)</span></label>
-                            <input type="number" id="km_bicicleta_total" name="Km_Bicicleta_Total" step="0.1" min="0" value="0">
-                        </div>
-
-                        <div class="grupo-formulario">
-                            <label for="envios_vehiculo_cantidad">Envíos en vehículo</label>
-                            <input type="number" id="envios_vehiculo_cantidad" name="Envios_Vehiculo_Cantidad" min="0" value="0">
-                        </div>
+                        <div class="grupo-formulario"><label for="combustible_transporte_l">Combustible transporte (L)</label><input type="number" id="combustible_transporte_l" name="Combustible_Transporte_L" step="0.01" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="envios_bicicleta_cantidad">Envíos bicicleta</label><input type="number" id="envios_bicicleta_cantidad" name="Envios_Bicicleta_Cantidad" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="km_bicicleta_total">Km bicicleta</label><input type="number" id="km_bicicleta_total" name="Km_Bicicleta_Total" step="0.1" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="envios_vehiculo_cantidad">Envíos vehículo</label><input type="number" id="envios_vehiculo_cantidad" name="Envios_Vehiculo_Cantidad" min="0" value="0"></div>
                     </div>
-
-                    <div class="grupo-formulario">
-                        <label for="km_vehiculo_total">Kilómetros en vehículo <span class="unidad">(km)</span></label>
-                        <input type="number" id="km_vehiculo_total" name="Km_Vehiculo_Total" step="0.1" min="0" value="0">
-                    </div>
+                    <div class="grupo-formulario"><label for="km_vehiculo_total">Kilómetros vehículo</label><input type="number" id="km_vehiculo_total" name="Km_Vehiculo_Total" step="0.1" min="0" value="0"></div>
                 </div>
 
-                <!-- 🔥 SECCIÓN NUEVA: BODEGA / VIÑEDO (OCULTA POR DEFECTO) -->
+                <!-- SECCIÓN 8: BODEGA -->
                 <div class="seccion seccion-oculta" id="seccionBodega">
-                    <div class="seccion-titulo">
-                        <span>🍷</span> Bodega / Viñedo - Indicadores Específicos
-                    </div>
-
+                    <div class="seccion-titulo"><span>🍷</span> Bodega / Viñedo</div>
                     <div class="fila-triple">
-                        <div class="grupo-formulario">
-                            <label for="orujo_kg">Orujo y Borras <span class="unidad">(kg)</span></label>
-                            <input type="number" id="orujo_kg" name="Orujo_kg" step="0.01" min="0" value="0">
-                            <span class="nota-campo">Restos de uva prensada, pieles y semillas</span>
-                        </div>
-
-                        <div class="grupo-formulario">
-                            <label for="sarmientos_kg">Sarmientos <span class="unidad">(kg)</span></label>
-                            <input type="number" id="sarmientos_kg" name="Sarmientos_kg" step="0.01" min="0" value="0">
-                            <span class="nota-campo">Restos de poda del viñedo</span>
-                        </div>
-
-                        <div class="grupo-formulario">
-                            <label for="agroquimicos_kg">Agroquímicos <span class="unidad">(kg / L)</span></label>
-                            <input type="number" id="agroquimicos_kg" name="Agroquimicos_kg" step="0.01" min="0" value="0">
-                            <span class="nota-campo">Fertilizantes o pesticidas utilizados</span>
-                        </div>
+                        <div class="grupo-formulario"><label for="orujo_kg">Orujo y Borras (kg)</label><input type="number" id="orujo_kg" name="Orujo_kg" step="0.01" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="sarmientos_kg">Sarmientos (kg)</label><input type="number" id="sarmientos_kg" name="Sarmientos_kg" step="0.01" min="0" value="0"></div>
+                        <div class="grupo-formulario"><label for="agroquimicos_kg">Agroquímicos (kg/L)</label><input type="number" id="agroquimicos_kg" name="Agroquimicos_kg" step="0.01" min="0" value="0"></div>
                     </div>
                 </div>
 
-                <!-- SECCIÓN 8: INFORMACIÓN ADICIONAL -->
+                <!-- SECCIÓN 9: INFORMACIÓN ADICIONAL -->
                 <div class="seccion">
-                    <div class="seccion-titulo">
-                        <span>📝</span> Información Adicional
-                    </div>
-
-                    <div class="grupo-formulario">
-                        <label for="comentarios">Comentarios u observaciones</label>
-                        <textarea id="comentarios" name="Comentarios" rows="4"
-                                  placeholder="Comentarios adicionales sobre los datos reportados, mejoras implementadas, etc."></textarea>
-                    </div>
-
-                    <div class="grupo-formulario">
-                        <label for="link_evidencia">Link de evidencia/documentación</label>
-                        <input type="url" id="link_evidencia" name="Link_Evidencia"
-                               placeholder="https://drive.google.com/... o link a documento">
-                    </div>
+                    <div class="seccion-titulo"><span>📝</span> Información Adicional</div>
+                    <div class="grupo-formulario"><label for="comentarios">Comentarios</label><textarea id="comentarios" name="Comentarios" rows="3"></textarea></div>
+                    <div class="grupo-formulario"><label for="link_evidencia">Link de evidencia</label><input type="url" id="link_evidencia" name="Link_Evidencia" placeholder="https://..."></div>
                 </div>
 
                 <button type="submit" class="boton-enviar" id="botonEnviar">
@@ -773,18 +377,6 @@
                     <span id="iconoCarga" style="display: none;">⏳</span>
                 </button>
             </form>
-
-            <div style="text-align: center; margin-top: 40px; padding-top: 25px; border-top: 1px solid #eee;">
-                <p style="color: #666; font-size: 14px; margin-bottom: 10px;">
-                    📧 ¿Necesitas ayuda?
-                    <a href="mailto:hola@impactaverde.com.ar" style="color: var(--verde-oscuro); font-weight: bold;">
-                        Contacta con nuestro equipo: hola@impactaverde.com.ar
-                    </a>
-                </p>
-                <p style="color: #888; font-size: 12px;">
-                    © 2026 Impacta Verde - Sistema de Medición de Impacto Ambiental
-                </p>
-            </div>
         </div>
     </div>
 
@@ -797,19 +389,11 @@
             const dia = String(ahora.getDate()).padStart(2, '0');
             const mes = String(ahora.getMonth() + 1).padStart(2, '0');
             const anio = ahora.getFullYear();
-            const fechaFormateada = `${dia}/${mes}/${anio}`;
-
-            document.getElementById('fechaCarga').value = fechaFormateada;
-            document.getElementById('fechaCargaVisible').value = fechaFormateada;
-
-            const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
-                          'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-            const mesActual = meses[ahora.getMonth()];
-            const anioActual = ahora.getFullYear();
-
-            document.getElementById('mes').value = mesActual;
-            document.getElementById('anio').value = anioActual;
-
+            document.getElementById('fechaCarga').value = `${dia}/${mes}/${anio}`;
+            document.getElementById('fechaCargaVisible').value = `${dia}/${mes}/${anio}`;
+            const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+            document.getElementById('mes').value = meses[ahora.getMonth()];
+            document.getElementById('anio').value = anio;
             await cargarEmpresas();
             configurarListenersSectores();
             configurarCalculosAutomaticos();
@@ -819,10 +403,8 @@
             try {
                 const response = await fetch(URL_REGISTRO);
                 const empresas = await response.json();
-
                 const selectEmpresa = document.getElementById('empresaSelect');
                 selectEmpresa.innerHTML = '<option value="">Seleccionar empresa...</option>';
-
                 empresas.forEach(empresa => {
                     if (empresa.Empresa && empresa.ID_Empresa) {
                         const option = document.createElement('option');
@@ -834,193 +416,104 @@
                         selectEmpresa.appendChild(option);
                     }
                 });
-
                 selectEmpresa.addEventListener('change', function() {
                     const selectedOption = this.options[this.selectedIndex];
                     if (selectedOption.dataset.id) {
                         document.getElementById('idEmpresaHidden').value = selectedOption.dataset.id;
                         document.getElementById('nombreEmpresaHidden').value = selectedOption.dataset.nombre;
-                        const rubro = selectedOption.dataset.rubro;
-                        detectarYPreseleccionarSector(rubro);
+                        detectarYPreseleccionarSector(selectedOption.dataset.rubro);
                     }
                 });
-
-            } catch (error) {
-                console.error('Error cargando empresas:', error);
-                mostrarMensaje('Error', '⚠️ No se pudieron cargar las empresas. Verifica tu conexión.');
-            }
+            } catch (error) { console.error(error); }
         }
 
         function configurarListenersSectores() {
-            document.getElementById('sectorHotel').addEventListener('change', function() {
-                document.getElementById('seccionHotel').classList.toggle('seccion-oculta', !this.checked);
-                if (this.checked) calcularIndicadoresHotel();
+            ['Hotel', 'Restaurante', 'Logistica', 'Bodega'].forEach(sec => {
+                const chk = document.getElementById('sector' + sec);
+                if(chk) chk.addEventListener('change', function() {
+                    document.getElementById('seccion' + sec).classList.toggle('seccion-oculta', !this.checked);
+                    if (this.checked && sec === 'Hotel') calcularIndicadoresHotel();
+                    if (this.checked && sec === 'Restaurante') calcularIndicadoresRestaurante();
+                    if (this.checked && sec === 'Logistica') calcularIndicadoresLogistica();
+                });
             });
-
-            document.getElementById('sectorRestaurante').addEventListener('change', function() {
-                document.getElementById('seccionRestaurante').classList.toggle('seccion-oculta', !this.checked);
-                if (this.checked) calcularIndicadoresRestaurante();
-            });
-
-            document.getElementById('sectorLogistica').addEventListener('change', function() {
-                document.getElementById('seccionLogistica').classList.toggle('seccion-oculta', !this.checked);
-                if (this.checked) calcularIndicadoresLogistica();
-            });
-
             document.getElementById('sectorRetail').addEventListener('change', function() {
-                if (this.checked) {
-                    mostrarMensaje('Exito', '📝 Nota: La sección Retail estará disponible próximamente');
-                    this.checked = false;
-                }
-            });
-
-            // 🔥 NUEVO: Listener de Bodega
-            document.getElementById('sectorBodega').addEventListener('change', function() {
-                document.getElementById('seccionBodega').classList.toggle('seccion-oculta', !this.checked);
+                if (this.checked) { mostrarMensaje('Exito', '📝 Nota: Retail próximamente'); this.checked = false; }
             });
         }
 
         function configurarCalculosAutomaticos() {
-            const camposHotel = ['huespedes_totales', 'participacion_reuso_personas'];
-            camposHotel.forEach(campoId => {
-                const campo = document.getElementById(campoId);
-                if (campo) campo.addEventListener('input', calcularIndicadoresHotel);
+            ['huespedes_totales', 'participacion_reuso_personas'].forEach(id => {
+                if(document.getElementById(id)) document.getElementById(id).addEventListener('input', calcularIndicadoresHotel);
             });
-
-            const camposRestaurante = ['platos_servidos', 'desperdicio_alimentos_kg'];
-            camposRestaurante.forEach(campoId => {
-                const campo = document.getElementById(campoId);
-                if (campo) campo.addEventListener('input', calcularIndicadoresRestaurante);
+            ['platos_servidos', 'desperdicio_alimentos_kg'].forEach(id => {
+                if(document.getElementById(id)) document.getElementById(id).addEventListener('input', calcularIndicadoresRestaurante);
             });
-
-            const camposLogistica = ['envios_bicicleta_cantidad', 'envios_vehiculo_cantidad'];
-            camposLogistica.forEach(campoId => {
-                const campo = document.getElementById(campoId);
-                if (campo) campo.addEventListener('input', calcularIndicadoresLogistica);
+            ['envios_bicicleta_cantidad', 'envios_vehiculo_cantidad'].forEach(id => {
+                if(document.getElementById(id)) document.getElementById(id).addEventListener('input', calcularIndicadoresLogistica);
             });
         }
 
         function calcularIndicadoresHotel() {
             const huespedes = parseInt(document.getElementById('huespedes_totales').value) || 0;
             const participantes = parseInt(document.getElementById('participacion_reuso_personas').value) || 0;
-            let participacionPorcentaje = 0;
-            if (huespedes > 0) participacionPorcentaje = (participantes / huespedes) * 100;
-            document.getElementById('participacion_reuso_porcentaje_hidden').value = participacionPorcentaje.toFixed(1);
+            let p = huespedes > 0 ? (participantes / huespedes) * 100 : 0;
+            document.getElementById('participacion_reuso_porcentaje_hidden').value = p.toFixed(1);
         }
-
         function calcularIndicadoresRestaurante() {
             const platos = parseInt(document.getElementById('platos_servidos').value) || 0;
-            const desperdicio = parseFloat(document.getElementById('desperdicio_alimentos_kg').value) || 0;
-            let desperdicioPorPlato = 0;
-            if (platos > 0) desperdicioPorPlato = (desperdicio * 1000) / platos;
-            document.getElementById('desperdicio_por_plato_hidden').value = desperdicioPorPlato.toFixed(1);
+            const desp = parseFloat(document.getElementById('desperdicio_alimentos_kg').value) || 0;
+            let p = platos > 0 ? (desp * 1000) / platos : 0;
+            document.getElementById('desperdicio_por_plato_hidden').value = p.toFixed(1);
         }
-
         function calcularIndicadoresLogistica() {
-            const enviosBici = parseInt(document.getElementById('envios_bicicleta_cantidad').value) || 0;
-            const enviosVehiculo = parseInt(document.getElementById('envios_vehiculo_cantidad').value) || 0;
-            const totalEnvios = enviosBici + enviosVehiculo;
-            let porcentajeSostenible = 0;
-            if (totalEnvios > 0) porcentajeSostenible = (enviosBici / totalEnvios) * 100;
-            document.getElementById('porcentaje_envios_sostenibles_hidden').value = porcentajeSostenible.toFixed(1);
+            const bici = parseInt(document.getElementById('envios_bicicleta_cantidad').value) || 0;
+            const veh = parseInt(document.getElementById('envios_vehiculo_cantidad').value) || 0;
+            let p = (bici + veh) > 0 ? (bici / (bici + veh)) * 100 : 0;
+            document.getElementById('porcentaje_envios_sostenibles_hidden').value = p.toFixed(1);
         }
 
         function detectarYPreseleccionarSector(rubro) {
-            document.getElementById('sectorHotel').checked = false;
-            document.getElementById('sectorRestaurante').checked = false;
-            document.getElementById('sectorLogistica').checked = false;
-            document.getElementById('sectorRetail').checked = false;
-            document.getElementById('sectorBodega').checked = false;
-
-            document.getElementById('seccionHotel').classList.add('seccion-oculta');
-            document.getElementById('seccionRestaurante').classList.add('seccion-oculta');
-            document.getElementById('seccionLogistica').classList.add('seccion-oculta');
-            document.getElementById('seccionBodega').classList.add('seccion-oculta');
-
-            const rubroLower = rubro.toLowerCase();
-
-            if (rubroLower.includes('hotel') || rubroLower.includes('hospedaje')) {
-                document.getElementById('sectorHotel').checked = true;
-                document.getElementById('seccionHotel').classList.remove('seccion-oculta');
-            }
-
-            if (rubroLower.includes('restaurante') || rubroLower.includes('gastronomía') || rubroLower.includes('gastronomia')) {
-                document.getElementById('sectorRestaurante').checked = true;
-                document.getElementById('seccionRestaurante').classList.remove('seccion-oculta');
-            }
-
-            if (rubroLower.includes('logística') || rubroLower.includes('logistica') || rubroLower.includes('transporte')) {
-                document.getElementById('sectorLogistica').checked = true;
-                document.getElementById('seccionLogistica').classList.remove('seccion-oculta');
-            }
-
-            if (rubroLower.includes('retail') || rubroLower.includes('comercio')) {
-                document.getElementById('sectorRetail').checked = true;
-            }
-
-            // 🔥 NUEVO: Detección de Bodega
-            if (rubroLower.includes('bodega') || rubroLower.includes('vitivinicola') || rubroLower.includes('vitivinícola') || rubroLower.includes('vino')) {
-                document.getElementById('sectorBodega').checked = true;
-                document.getElementById('seccionBodega').classList.remove('seccion-oculta');
-            }
-
-            if (rubro) mostrarMensaje('Exito', `✅ Sector principal detectado: ${rubro}. Puedes agregar más sectores si aplican.`);
+            ['Hotel', 'Restaurante', 'Logistica', 'Retail', 'Bodega'].forEach(sec => {
+                if(document.getElementById('sector' + sec)) {
+                    document.getElementById('sector' + sec).checked = false;
+                    if(document.getElementById('seccion' + sec)) document.getElementById('seccion' + sec).classList.add('seccion-oculta');
+                }
+            });
+            const r = rubro.toLowerCase();
+            if (r.includes('hotel') || r.includes('hospedaje')) { document.getElementById('sectorHotel').checked = true; document.getElementById('seccionHotel').classList.remove('seccion-oculta'); }
+            if (r.includes('restaurante') || r.includes('gastronom')) { document.getElementById('sectorRestaurante').checked = true; document.getElementById('seccionRestaurante').classList.remove('seccion-oculta'); }
+            if (r.includes('logística') || r.includes('logistica') || r.includes('transporte')) { document.getElementById('sectorLogistica').checked = true; document.getElementById('seccionLogistica').classList.remove('seccion-oculta'); }
+            if (r.includes('retail') || r.includes('comercio')) { document.getElementById('sectorRetail').checked = true; }
+            if (r.includes('bodega') || r.includes('vitivinicola') || r.includes('vino')) { document.getElementById('sectorBodega').checked = true; document.getElementById('seccionBodega').classList.remove('seccion-oculta'); }
+            if (rubro) mostrarMensaje('Exito', `✅ Sector: ${rubro}`);
         }
 
         function mostrarMensaje(tipo, texto) {
-            const mensajes = document.querySelectorAll('.mensaje');
-            mensajes.forEach(msg => msg.style.display = 'none');
-            const mensaje = document.getElementById('mensaje' + tipo);
-            mensaje.innerHTML = texto;
-            mensaje.style.display = 'block';
-            if (tipo === 'Exito') setTimeout(() => {
-                mensaje.style.display = 'none';
-            }, 5000);
+            document.querySelectorAll('.mensaje').forEach(m => m.style.display = 'none');
+            const m = document.getElementById('mensaje' + tipo);
+            if (m) { m.innerHTML = texto; m.style.display = 'block'; if(tipo==='Exito') setTimeout(()=>m.style.display='none',5000); }
         }
 
         function validarFormulario() {
-            const empresa = document.getElementById('empresaSelect').value;
-            const mes = document.getElementById('mes').value;
-            const anio = document.getElementById('anio').value;
-            const cantidadEmpleados = document.getElementById('cantidad_empleados_total').value;
-
-            if (!empresa) {
-                mostrarMensaje('Error', '❌ Debe seleccionar una empresa');
-                return false;
-            }
-            if (!mes || !anio || !cantidadEmpleados) {
-                mostrarMensaje('Error', '❌ Completa todos los campos obligatorios (*)');
-                return false;
-            }
-            if (parseInt(cantidadEmpleados) < 1) {
-                mostrarMensaje('Error', '❌ El total de empleados debe ser al menos 1');
-                return false;
-            }
+            if (!document.getElementById('empresaSelect').value) { mostrarMensaje('Error', '❌ Selecciona una empresa'); return false; }
+            if (!document.getElementById('mes').value || !document.getElementById('anio').value || !document.getElementById('cantidad_empleados_total').value) { mostrarMensaje('Error', '❌ Completa campos obligatorios'); return false; }
             return true;
         }
 
         document.getElementById('formularioDatos').addEventListener('submit', async function(evento) {
             evento.preventDefault();
             if (!validarFormulario()) return;
-
-            mostrarMensaje('Carga', '⏳ Enviando datos mensuales...');
+            mostrarMensaje('Carga', '⏳ Enviando...');
             const boton = document.getElementById('botonEnviar');
-            const textoBoton = document.getElementById('textoBoton');
-            const iconoCarga = document.getElementById('iconoCarga');
-
             boton.disabled = true;
-            textoBoton.textContent = 'Enviando...';
-            iconoCarga.style.display = 'inline';
 
-                        const datosParaEnviar = {
-                // Datos generales y empresa
+            const datosParaEnviar = {
                 'ID_Empresa': document.getElementById('idEmpresaHidden').value,
                 'Empresa': document.getElementById('nombreEmpresaHidden').value,
                 'Mes': document.getElementById('mes').value,
                 'Año': document.getElementById('anio').value,
                 'Fecha_carga': document.getElementById('fechaCarga').value,
-
-                // Impacto Ambiental General
                 'Energia_kWh': parseFloat(document.getElementById('energia_kwh').value) || 0,
                 'Energia_Fotovoltaica_kWh': parseFloat(document.getElementById('energia_fotovoltaica_kwh').value) || 0,
                 'Combustible_Estacionario_L': parseFloat(document.getElementById('combustible_estacionario_l').value) || 0,
@@ -1039,26 +532,21 @@
                 'Uniforme_circular_%': parseInt(document.getElementById('uniforme_circular').value) || 0,
                 'Procesos_optimizados_%': parseFloat(document.getElementById('procesos_optimizados').value) || 0,
                 'Digitalizacion_%': parseFloat(document.getElementById('digitalizacion').value) || 0,
-                
-                // 🔥 NUEVO: ADOPCIÓN Y ÉTICA DE IA
                 'Nivel_IA': parseInt(document.getElementById('nivel_ia').value) || 0,
                 'Politica_IA': document.getElementById('politica_ia').checked ? 'Sí' : 'No',
-
-                // Impacto Social General
+                'Hectareas_Implantadas': parseFloat(document.getElementById('hectareas_implantadas').value) || 0, // 🔥 NUEVO
+                'Arboles_Activos': parseInt(document.getElementById('arboles_activos').value) || 0, // 🔥 NUEVO
+                'Tipo_de_Cultivo': document.getElementById('tipo_cultivo').value || 'No aplica', // 🔥 NUEVO
                 'Cantidad_Empleados_Total': parseInt(document.getElementById('cantidad_empleados_total').value) || 1,
                 'Cantidad_Empleados_Locales': parseInt(document.getElementById('cantidad_empleados_locales').value) || 0,
                 'Cantidad_Mujeres': parseInt(document.getElementById('cantidad_mujeres').value) || 0,
                 'Cantidad_Personas_Discapacitadas': parseInt(document.getElementById('cantidad_personas_discapacitadas').value) || 0,
                 'Capacitacion_horas': parseFloat(document.getElementById('capacitacion_horas').value) || 0,
-                'Horas_Voluntariado': parseFloat(document.getElementById('horas_voluntariado').value) || 0,
-                'Politica_inclusion': document.getElementById('politica_inclusion').checked ? 'Sí' : 'No',
-
-                // 🔥 NUEVOS CAMPOS GRI SOCIALES
                 'Capacitacion_Seguridad_horas': parseFloat(document.getElementById('capacitacion_seguridad_horas').value) || 0,
                 'Empleados_Menores_30': parseInt(document.getElementById('empleados_jovenes').value) || 0,
                 'Empleados_Mayores_50': parseInt(document.getElementById('empleados_mayores').value) || 0,
-
-                // Hotel (solo si la sección está visible)
+                'Horas_Voluntariado': parseFloat(document.getElementById('horas_voluntariado').value) || 0,
+                'Politica_inclusion': document.getElementById('politica_inclusion').checked ? 'Sí' : 'No',
                 'Total_Habitaciones': document.getElementById('seccionHotel').classList.contains('seccion-oculta') ? 0 : parseInt(document.getElementById('total_habitaciones').value) || 0,
                 'Huespedes_Totales': document.getElementById('seccionHotel').classList.contains('seccion-oculta') ? 0 : parseInt(document.getElementById('huespedes_totales').value) || 0,
                 'Noches_Vendidas': document.getElementById('seccionHotel').classList.contains('seccion-oculta') ? 0 : parseInt(document.getElementById('noches_vendidas').value) || 0,
@@ -1070,33 +558,24 @@
                 'Participacion_Reuso_%': document.getElementById('seccionHotel').classList.contains('seccion-oculta') ? 0 : parseFloat(document.getElementById('participacion_reuso_porcentaje_hidden').value) || 0,
                 'Proveedores_Locales_Regenerativos_%': document.getElementById('seccionHotel').classList.contains('seccion-oculta') ? 0 : parseInt(document.getElementById('proveedores_locales_regenerativos').value) || 0,
                 'Satisfaccion_Sostenibilidad': document.getElementById('seccionHotel').classList.contains('seccion-oculta') ? '' : document.getElementById('satisfaccion_sostenibilidad').value || '',
-
-                // Restaurante (solo si la sección está visible)
                 'Platos_Servidos': document.getElementById('seccionRestaurante').classList.contains('seccion-oculta') ? 0 : parseInt(document.getElementById('platos_servidos').value) || 0,
                 'Desperdicio_Alimentos_kg': document.getElementById('seccionRestaurante').classList.contains('seccion-oculta') ? 0 : parseFloat(document.getElementById('desperdicio_alimentos_kg').value) || 0,
                 'Desperdicio_por_Plato_g': document.getElementById('seccionRestaurante').classList.contains('seccion-oculta') ? 0 : parseFloat(document.getElementById('desperdicio_por_plato_hidden').value) || 0,
                 'Aceite_Usado_Litros': document.getElementById('seccionRestaurante').classList.contains('seccion-oculta') ? 0 : parseFloat(document.getElementById('aceite_usado_litros').value) || 0,
-
-                // Logística (solo si la sección está visible)
                 'Combustible_Transporte_L': document.getElementById('seccionLogistica').classList.contains('seccion-oculta') ? 0 : parseFloat(document.getElementById('combustible_transporte_l').value) || 0,
                 'Envios_Bicicleta_Cantidad': document.getElementById('seccionLogistica').classList.contains('seccion-oculta') ? 0 : parseInt(document.getElementById('envios_bicicleta_cantidad').value) || 0,
                 'Km_Bicicleta_Total': document.getElementById('seccionLogistica').classList.contains('seccion-oculta') ? 0 : parseFloat(document.getElementById('km_bicicleta_total').value) || 0,
                 'Envios_Vehiculo_Cantidad': document.getElementById('seccionLogistica').classList.contains('seccion-oculta') ? 0 : parseInt(document.getElementById('envios_vehiculo_cantidad').value) || 0,
                 'Km_Vehiculo_Total': document.getElementById('seccionLogistica').classList.contains('seccion-oculta') ? 0 : parseFloat(document.getElementById('km_vehiculo_total').value) || 0,
                 'Porcentaje_Envios_Sostenibles_%': document.getElementById('seccionLogistica').classList.contains('seccion-oculta') ? 0 : parseFloat(document.getElementById('porcentaje_envios_sostenibles_hidden').value) || 0,
-
-                // 🔥 NUEVO: Bodega / Viñedo
                 'Orujo_kg': document.getElementById('seccionBodega').classList.contains('seccion-oculta') ? 0 : parseFloat(document.getElementById('orujo_kg').value) || 0,
                 'Sarmientos_kg': document.getElementById('seccionBodega').classList.contains('seccion-oculta') ? 0 : parseFloat(document.getElementById('sarmientos_kg').value) || 0,
                 'Agroquimicos_kg': document.getElementById('seccionBodega').classList.contains('seccion-oculta') ? 0 : parseFloat(document.getElementById('agroquimicos_kg').value) || 0,
-
-                // Información adicional
                 'Comentarios': document.getElementById('comentarios').value.trim() || '',
                 'Link_Evidencia': document.getElementById('link_evidencia').value.trim() || ''
             };
 
-            if (document.getElementById('seccionRestaurante').classList.contains('seccion-oculta') === false &&
-                document.getElementById('seccionHotel').classList.contains('seccion-oculta') === true) {
+            if (!document.getElementById('seccionRestaurante').classList.contains('seccion-oculta') && document.getElementById('seccionHotel').classList.contains('seccion-oculta')) {
                 datosParaEnviar['Proveedores_Locales_Regenerativos_%'] = parseInt(document.getElementById('proveedores_locales_regenerativos_rest').value) || 0;
             }
 
@@ -1106,30 +585,9 @@
                     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                     body: JSON.stringify(datosParaEnviar)
                 });
-
                 if (respuesta.ok) {
-                    mostrarMensaje('Exito', '✅ ¡Datos mensuales enviados correctamente!');
-
-                    // 🔥 LISTA DE LIMPIEZA CORREGIDA (con IA, Bodega y GRI)
-                    const camposReset = ['energia_kwh', 'combustible_estacionario_l', 'papel_kg', 'borra_humeda_kg',
-                                       'borra_seca_kg', 'tela_reutilizada_kg', 'tecnologia_recuperada_kg',
-                                       'plastico_reutilizado_kg', 'materiales_biodegradables_kg',
-                                       'cantidad_empleados_total', 'cantidad_empleados_locales', 'cantidad_mujeres',
-                                       'cantidad_personas_discapacitadas', 'capacitacion_horas',
-                                       'capacitacion_seguridad_horas', 'empleados_jovenes', 'empleados_mayores',
-                                       'procesos_optimizados', 'digitalizacion', 'residuo_organico_kg',
-                                       'residuo_reciclable_kg', 'residuo_no_reciclable_kg',
-                                       'comentarios', 'link_evidencia', 'agua_m3', 'politica_inclusion',
-                                       'vidrio_reciclado_kg', 'total_habitaciones', 'huespedes_totales', 'noches_vendidas',
-                                       'habitaciones_ocupadas', 'energia_fotovoltaica_kwh',
-                                       'toallas_reutilizadas', 'sabanas_reutilizadas', 'uniforme_circular',
-                                       'inversion_conservacion_usd', 'horas_voluntariado', 'participacion_reuso_personas',
-                                       'proveedores_locales_regenerativos', 'proveedores_locales_regenerativos_rest', 'satisfaccion_sostenibilidad',
-                                       'platos_servidos', 'desperdicio_alimentos_kg', 'aceite_usado_litros',
-                                       'combustible_transporte_l', 'envios_bicicleta_cantidad', 'km_bicicleta_total',
-                                       'envios_vehiculo_cantidad', 'km_vehiculo_total',
-                                       'nivel_ia', 'politica_ia', 
-                                       'orujo_kg', 'sarmientos_kg', 'agroquimicos_kg'];
+                    mostrarMensaje('Exito', '✅ ¡Datos enviados correctamente!');
+                    const camposReset = ['energia_kwh', 'combustible_estacionario_l', 'papel_kg', 'borra_humeda_kg', 'borra_seca_kg', 'tela_reutilizada_kg', 'tecnologia_recuperada_kg', 'plastico_reutilizado_kg', 'materiales_biodegradables_kg', 'cantidad_empleados_total', 'cantidad_empleados_locales', 'cantidad_mujeres', 'cantidad_personas_discapacitadas', 'capacitacion_horas', 'capacitacion_seguridad_horas', 'empleados_jovenes', 'empleados_mayores', 'procesos_optimizados', 'digitalizacion', 'residuo_organico_kg', 'residuo_reciclable_kg', 'residuo_no_reciclable_kg', 'comentarios', 'link_evidencia', 'agua_m3', 'politica_inclusion', 'vidrio_reciclado_kg', 'total_habitaciones', 'huespedes_totales', 'noches_vendidas', 'habitaciones_ocupadas', 'energia_fotovoltaica_kwh', 'toallas_reutilizadas', 'sabanas_reutilizadas', 'uniforme_circular', 'inversion_conservacion_usd', 'horas_voluntariado', 'participacion_reuso_personas', 'proveedores_locales_regenerativos', 'proveedores_locales_regenerativos_rest', 'satisfaccion_sostenibilidad', 'platos_servidos', 'desperdicio_alimentos_kg', 'aceite_usado_litros', 'combustible_transporte_l', 'envios_bicicleta_cantidad', 'km_bicicleta_total', 'envios_vehiculo_cantidad', 'km_vehiculo_total', 'nivel_ia', 'politica_ia', 'orujo_kg', 'sarmientos_kg', 'agroquimicos_kg', 'hectareas_implantadas', 'arboles_activos', 'tipo_cultivo']; // 🔥 NUEVOS
 
                     camposReset.forEach(campoId => {
                         const elemento = document.getElementById(campoId);
@@ -1139,39 +597,28 @@
                             else elemento.value = campoId === 'cantidad_empleados_total' ? '1' : '0';
                         }
                     });
-
                     document.getElementById('participacion_reuso_porcentaje_hidden').value = '0';
                     document.getElementById('desperdicio_por_plato_hidden').value = '0';
                     document.getElementById('porcentaje_envios_sostenibles_hidden').value = '0';
-
-                    document.getElementById('sectorHotel').checked = false;
-                    document.getElementById('sectorRestaurante').checked = false;
-                    document.getElementById('sectorLogistica').checked = false;
-                    document.getElementById('sectorRetail').checked = false;
-                    document.getElementById('sectorBodega').checked = false;
-
-                    document.getElementById('seccionHotel').classList.add('seccion-oculta');
-                    document.getElementById('seccionRestaurante').classList.add('seccion-oculta');
-                    document.getElementById('seccionLogistica').classList.add('seccion-oculta');
-                    document.getElementById('seccionBodega').classList.add('seccion-oculta');
-
+                    ['Hotel', 'Restaurante', 'Logistica', 'Retail', 'Bodega', 'Agro'].forEach(sec => {
+                        if(document.getElementById('sector' + sec)) {
+                            document.getElementById('sector' + sec).checked = false;
+                            if(document.getElementById('seccion' + sec)) document.getElementById('seccion' + sec).classList.add('seccion-oculta');
+                        }
+                    });
                     const ahora = new Date();
-                    const dia = String(ahora.getDate()).padStart(2, '0');
-                    const mesNum = String(ahora.getMonth() + 1).padStart(2, '0');
-                    const anioNum = ahora.getFullYear();
-                    const nuevaFecha = `${dia}/${mesNum}/${anioNum}`;
+                    const nuevaFecha = `${String(ahora.getDate()).padStart(2, '0')}/${String(ahora.getMonth() + 1).padStart(2, '0')}/${ahora.getFullYear()}`;
                     document.getElementById('fechaCarga').value = nuevaFecha;
                     document.getElementById('fechaCargaVisible').value = nuevaFecha;
-
                 } else {
-                    throw new Error('Error en la respuesta del servidor');
+                    throw new Error('Error en la respuesta');
                 }
             } catch (error) {
-                mostrarMensaje('Error', '❌ Error al enviar los datos. Por favor, verifica tu conexión.');
+                mostrarMensaje('Error', '❌ Error al enviar datos.');
             } finally {
                 boton.disabled = false;
-                textoBoton.textContent = '📊 Enviar Datos Mensuales';
-                iconoCarga.style.display = 'none';
+                document.getElementById('textoBoton').textContent = '📊 Enviar Datos Mensuales';
+                document.getElementById('iconoCarga').style.display = 'none';
             }
         });
     </script>
