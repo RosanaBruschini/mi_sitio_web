@@ -200,6 +200,7 @@
                         <div class="checkbox-container"><input type="checkbox" id="sectorRetail" name="sectorRetail"><label for="sectorRetail" style="margin: 0; font-weight: normal;">🛍️ Retail / Comercio</label></div>
                         <div class="checkbox-container"><input type="checkbox" id="sectorBodega" name="sectorBodega"><label for="sectorBodega" style="margin: 0; font-weight: normal;">🍷 Bodega / Viñedo</label></div>
                         <div class="checkbox-container"><input type="checkbox" id="sectorAgro" name="sectorAgro"><label for="sectorAgro" style="margin: 0; font-weight: normal;">🌾 Agro / Forestal</label></div>
+                        <div class="checkbox-container"><input type="checkbox" id="sectorConstruccion" name="sectorConstruccion"><label for="sectorConstruccion" style="margin: 0; font-weight: normal;">🏗️ Construcción / Inmobiliario</label></div>
                     </div>
                 </div>
 
@@ -245,7 +246,6 @@
                         <div class="grupo-formulario"><label for="horas_voluntariado">Horas de voluntariado <span class="unidad">(horas)</span></label><input type="number" id="horas_voluntariado" name="Horas_Voluntariado" step="0.5" min="0" value="0"></div>
                     </div>
 
-                    <!-- 🔥 NUEVA FILA PARA IA CON DESCRIPCIONES AMPLIADAS -->
                     <div class="fila-doble">
                         <div class="grupo-formulario">
                             <label for="nivel_ia">Nivel de Adopción de IA</label>
@@ -448,6 +448,14 @@
             document.getElementById('sectorRetail').addEventListener('change', function() {
                 if (this.checked) { mostrarMensaje('Exito', '📝 Nota: Retail próximamente'); this.checked = false; }
             });
+            const chkConstruccion = document.getElementById('sectorConstruccion');
+            if (chkConstruccion) {
+                chkConstruccion.addEventListener('change', function() {
+                    if (this.checked) {
+                        mostrarMensaje('Exito', '📝 Nota: El sector Construcción utiliza las métricas generales de residuos y sociales.');
+                    }
+                });
+            }
         }
 
         function configurarCalculosAutomaticos() {
@@ -482,7 +490,7 @@
         }
 
         function detectarYPreseleccionarSector(rubro) {
-            ['Hotel', 'Restaurante', 'Logistica', 'Retail', 'Bodega'].forEach(sec => {
+            ['Hotel', 'Restaurante', 'Logistica', 'Retail', 'Bodega', 'Construccion', 'Agro'].forEach(sec => {
                 if(document.getElementById('sector' + sec)) {
                     document.getElementById('sector' + sec).checked = false;
                     if(document.getElementById('seccion' + sec)) document.getElementById('seccion' + sec).classList.add('seccion-oculta');
@@ -494,6 +502,8 @@
             if (r.includes('logística') || r.includes('logistica') || r.includes('transporte')) { document.getElementById('sectorLogistica').checked = true; document.getElementById('seccionLogistica').classList.remove('seccion-oculta'); }
             if (r.includes('retail') || r.includes('comercio')) { document.getElementById('sectorRetail').checked = true; }
             if (r.includes('bodega') || r.includes('vitivinicola') || r.includes('vino')) { document.getElementById('sectorBodega').checked = true; document.getElementById('seccionBodega').classList.remove('seccion-oculta'); }
+            if (r.includes('construccion') || r.includes('construcción') || r.includes('inmobiliario')) { if(document.getElementById('sectorConstruccion')) document.getElementById('sectorConstruccion').checked = true; }
+            if (r.includes('agro') || r.includes('forestal') || r.includes('campo')) { if(document.getElementById('sectorAgro')) document.getElementById('sectorAgro').checked = true; }
             if (rubro) mostrarMensaje('Exito', `✅ Sector: ${rubro}`);
         }
 
@@ -542,9 +552,9 @@
                 'Digitalizacion_%': parseFloat(document.getElementById('digitalizacion').value) || 0,
                 'Nivel_IA': parseInt(document.getElementById('nivel_ia').value) || 0,
                 'Politica_IA': document.getElementById('politica_ia').checked ? 'Sí' : 'No',
-                'Hectareas_Implantadas': parseFloat(document.getElementById('hectareas_implantadas').value) || 0, // 🔥 NUEVO
-                'Arboles_Activos': parseInt(document.getElementById('arboles_activos').value) || 0, // 🔥 NUEVO
-                'Tipo_de_Cultivo': document.getElementById('tipo_cultivo').value || 'No aplica', // 🔥 NUEVO
+                'Hectareas_Implantadas': parseFloat(document.getElementById('hectareas_implantadas').value) || 0,
+                'Arboles_Activos': parseInt(document.getElementById('arboles_activos').value) || 0,
+                'Tipo_de_Cultivo': document.getElementById('tipo_cultivo').value || 'No aplica',
                 'Cantidad_Empleados_Total': parseInt(document.getElementById('cantidad_empleados_total').value) || 1,
                 'Cantidad_Empleados_Locales': parseInt(document.getElementById('cantidad_empleados_locales').value) || 0,
                 'Cantidad_Mujeres': parseInt(document.getElementById('cantidad_mujeres').value) || 0,
@@ -595,7 +605,7 @@
                 });
                 if (respuesta.ok) {
                     mostrarMensaje('Exito', '✅ ¡Datos enviados correctamente!');
-                    const camposReset = ['energia_kwh', 'combustible_estacionario_l', 'papel_kg', 'borra_humeda_kg', 'borra_seca_kg', 'tela_reutilizada_kg', 'tecnologia_recuperada_kg', 'plastico_reutilizado_kg', 'materiales_biodegradables_kg', 'cantidad_empleados_total', 'cantidad_empleados_locales', 'cantidad_mujeres', 'cantidad_personas_discapacitadas', 'capacitacion_horas', 'capacitacion_seguridad_horas', 'empleados_jovenes', 'empleados_mayores', 'procesos_optimizados', 'digitalizacion', 'residuo_organico_kg', 'residuo_reciclable_kg', 'residuo_no_reciclable_kg', 'comentarios', 'link_evidencia', 'agua_m3', 'politica_inclusion', 'vidrio_reciclado_kg', 'total_habitaciones', 'huespedes_totales', 'noches_vendidas', 'habitaciones_ocupadas', 'energia_fotovoltaica_kwh', 'toallas_reutilizadas', 'sabanas_reutilizadas', 'uniforme_circular', 'inversion_conservacion_usd', 'horas_voluntariado', 'participacion_reuso_personas', 'proveedores_locales_regenerativos', 'proveedores_locales_regenerativos_rest', 'satisfaccion_sostenibilidad', 'platos_servidos', 'desperdicio_alimentos_kg', 'aceite_usado_litros', 'combustible_transporte_l', 'envios_bicicleta_cantidad', 'km_bicicleta_total', 'envios_vehiculo_cantidad', 'km_vehiculo_total', 'nivel_ia', 'politica_ia', 'orujo_kg', 'sarmientos_kg', 'agroquimicos_kg', 'hectareas_implantadas', 'arboles_activos', 'tipo_cultivo']; // 🔥 NUEVOS
+                    const camposReset = ['energia_kwh', 'combustible_estacionario_l', 'papel_kg', 'borra_humeda_kg', 'borra_seca_kg', 'tela_reutilizada_kg', 'tecnologia_recuperada_kg', 'plastico_reutilizado_kg', 'materiales_biodegradables_kg', 'cantidad_empleados_total', 'cantidad_empleados_locales', 'cantidad_mujeres', 'cantidad_personas_discapacitadas', 'capacitacion_horas', 'capacitacion_seguridad_horas', 'empleados_jovenes', 'empleados_mayores', 'procesos_optimizados', 'digitalizacion', 'residuo_organico_kg', 'residuo_reciclable_kg', 'residuo_no_reciclable_kg', 'comentarios', 'link_evidencia', 'agua_m3', 'politica_inclusion', 'vidrio_reciclado_kg', 'total_habitaciones', 'huespedes_totales', 'noches_vendidas', 'habitaciones_ocupadas', 'energia_fotovoltaica_kwh', 'toallas_reutilizadas', 'sabanas_reutilizadas', 'uniforme_circular', 'inversion_conservacion_usd', 'horas_voluntariado', 'participacion_reuso_personas', 'proveedores_locales_regenerativos', 'proveedores_locales_regenerativos_rest', 'satisfaccion_sostenibilidad', 'platos_servidos', 'desperdicio_alimentos_kg', 'aceite_usado_litros', 'combustible_transporte_l', 'envios_bicicleta_cantidad', 'km_bicicleta_total', 'envios_vehiculo_cantidad', 'km_vehiculo_total', 'nivel_ia', 'politica_ia', 'orujo_kg', 'sarmientos_kg', 'agroquimicos_kg', 'hectareas_implantadas', 'arboles_activos', 'tipo_cultivo'];
 
                     camposReset.forEach(campoId => {
                         const elemento = document.getElementById(campoId);
@@ -608,7 +618,7 @@
                     document.getElementById('participacion_reuso_porcentaje_hidden').value = '0';
                     document.getElementById('desperdicio_por_plato_hidden').value = '0';
                     document.getElementById('porcentaje_envios_sostenibles_hidden').value = '0';
-                    ['Hotel', 'Restaurante', 'Logistica', 'Retail', 'Bodega', 'Agro'].forEach(sec => {
+                    ['Hotel', 'Restaurante', 'Logistica', 'Retail', 'Bodega', 'Agro', 'Construccion'].forEach(sec => {
                         if(document.getElementById('sector' + sec)) {
                             document.getElementById('sector' + sec).checked = false;
                             if(document.getElementById('seccion' + sec)) document.getElementById('seccion' + sec).classList.add('seccion-oculta');
