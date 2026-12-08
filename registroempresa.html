@@ -160,13 +160,14 @@
             <div id="mensajeCarga" class="mensaje mensaje-carga"></div>
 
             <form id="formularioRegistro">
+                <!-- CAMPO OCULTO PARA ID - GENERADO AUTOMÁTICAMENTE -->
                 <input type="hidden" id="idEmpresa" name="ID_Empresa" value="">
 
                 <div class="grupo-formulario">
-                    <label class="campo-obligatorio">Fecha de Alta</label>
-                    <input type="text" id="fechaAlta" name="Fecha_alta" value="08/12/2026" readonly
-                           style="background-color: #e9ecef; font-weight: bold;">
-                </div>
+    <label class="campo-obligatorio">Fecha de Alta</label>
+    <input type="text" id="fechaAlta" name="Fecha_alta" value="08/12/2026" readonly
+           style="background-color: #e9ecef; font-weight: bold;">
+</div>
 
                 <div class="grupo-formulario">
                     <label for="nombreEmpresa" class="campo-obligatorio">Nombre de la Empresa</label>
@@ -174,7 +175,7 @@
                            placeholder="Ejemplo: Mi Empresa S.A.">
                 </div>
 
-                <div class="fila-doble">
+                                <div class="fila-doble">
                     <div class="grupo-formulario">
                         <label for="rubro" class="campo-obligatorio">Sector Principal</label>
                         <select id="rubro" name="Rubro" required>
@@ -192,7 +193,6 @@
                             <option value="Salud">Salud / Bienestar</option>
                             <option value="Educación">Educación</option>
                             <option value="Vitivinícola">🍷 Vitivinícola / Bodega</option>
-                            <option value="Agro">🌾 Agro / Forestal</option> <!-- 🔥 NUEVO -->
                             <option value="Otro">Otro</option>
                         </select>
                     </div>
@@ -301,28 +301,43 @@
 
         async function generarIDNumerico() {
             try {
+                // Obtener todas las empresas registradas
                 const response = await fetch(URL_REGISTRO);
                 const empresas = await response.json();
+
+                // Encontrar el ID más alto
                 let maxID = 0;
                 empresas.forEach(empresa => {
                     if (empresa.ID_Empresa) {
+                        // Intentar convertir a número
                         const idNum = parseInt(empresa.ID_Empresa);
-                        if (!isNaN(idNum) && idNum > maxID) maxID = idNum;
+                        if (!isNaN(idNum) && idNum > maxID) {
+                            maxID = idNum;
+                        }
                     }
                 });
+
+                // Devolver el siguiente ID (máximo + 1)
                 return (maxID + 1).toString();
             } catch (error) {
+                console.error('Error obteniendo ID:', error);
+                // Si falla, usar timestamp como respaldo
                 return Date.now().toString();
             }
         }
 
         document.addEventListener('DOMContentLoaded', async function() {
             document.getElementById('pais').value = 'Argentina';
+
+            // Actualizar fecha
             const ahora = new Date();
             const dia = String(ahora.getDate()).padStart(2, '0');
             const mes = String(ahora.getMonth() + 1).padStart(2, '0');
             const anio = ahora.getFullYear();
-            document.getElementById('fechaAlta').value = `${dia}/${mes}/${anio}`;
+            const fechaFormateada = `${dia}/${mes}/${anio}`;
+            document.getElementById('fechaAlta').value = fechaFormateada;
+
+            // Generar ID automáticamente
             const nuevoID = await generarIDNumerico();
             document.getElementById('idEmpresa').value = nuevoID;
         });
@@ -330,19 +345,30 @@
         function mostrarMensaje(tipo, texto) {
             const mensajes = document.querySelectorAll('.mensaje');
             mensajes.forEach(msg => msg.style.display = 'none');
+
             const mensaje = document.getElementById('mensaje' + tipo);
             mensaje.innerHTML = texto;
             mensaje.style.display = 'block';
-            if (tipo === 'Exito') setTimeout(() => { mensaje.style.display = 'none'; }, 5000);
+
+            if (tipo === 'Exito') {
+                setTimeout(() => {
+                    mensaje.style.display = 'none';
+                }, 5000);
+            }
         }
 
         document.getElementById('formularioRegistro').addEventListener('submit', async function(evento) {
             evento.preventDefault();
+
             mostrarMensaje('Carga', '⏳ Registrando empresa en el sistema...');
+
             const boton = document.getElementById('botonEnviar');
             const textoBoton = document.getElementById('textoBoton');
             const iconoCarga = document.getElementById('iconoCarga');
-            boton.disabled = true; textoBoton.textContent = 'Registrando...'; iconoCarga.style.display = 'inline';
+
+            boton.disabled = true;
+            textoBoton.textContent = 'Registrando...';
+            iconoCarga.style.display = 'inline';
 
             const datosParaEnviar = {
                 'ID_Empresa': document.getElementById('idEmpresa').value,
@@ -365,28 +391,47 @@
             try {
                 const respuesta = await fetch(URL_REGISTRO, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
                     body: JSON.stringify(datosParaEnviar)
                 });
 
                 if (respuesta.ok) {
+                    // ✅ SOLO ESTE MENSAJE - SIN MOSTRAR ID AL USUARIO
                     mostrarMensaje('Exito', '✅ ¡Empresa registrada exitosamente!');
+
+                    // Resetear formulario
                     this.reset();
                     document.getElementById('pais').value = 'Argentina';
+
+                    // Generar nuevo ID para próxima empresa
                     const nuevoID = await generarIDNumerico();
                     document.getElementById('idEmpresa').value = nuevoID;
+
+                    // Actualizar fecha
                     const ahora = new Date();
                     const dia = String(ahora.getDate()).padStart(2, '0');
                     const mes = String(ahora.getMonth() + 1).padStart(2, '0');
                     const anio = ahora.getFullYear();
-                    document.getElementById('fechaAlta').value = `${dia}/${mes}/${anio}`;
+                    const fechaFormateada = `${dia}/${mes}/${anio}`;
+                    document.getElementById('fechaAlta').value = fechaFormateada;
+
                 } else {
+                    const errorTexto = await respuesta.text();
+                    console.error('Error respuesta:', errorTexto);
                     throw new Error(`Error del servidor: ${respuesta.status}`);
                 }
+
             } catch (error) {
+                console.error('Error completo:', error);
                 mostrarMensaje('Error', '❌ Error al registrar. Por favor, intenta nuevamente.');
+
             } finally {
-                boton.disabled = false; textoBoton.textContent = '🌿 Registrar Empresa'; iconoCarga.style.display = 'none';
+                boton.disabled = false;
+                textoBoton.textContent = '🌿 Registrar Empresa';
+                iconoCarga.style.display = 'none';
             }
         });
     </script>
