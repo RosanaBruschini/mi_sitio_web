@@ -483,6 +483,12 @@
                     </div>
                 </div>
                 
+
+                <!-- 🔥 TERCERA FILA: AGRO (Insertalo acá) -->
+                
+            </div> <!-- ESTE ES EL DIV QUE CIERRA TODOS LOS GRÁFICOS -->
+
+            <script>
             </div>
 
             <script>
@@ -557,7 +563,13 @@
                     crearGrafico('chartAgua', 'Consumo de agua (m³)', [60.0, 30.0, 12.0, 12.0], '#2196F3', null, 'line');
                 }
 
-                // 4. Dona de Material Recuperado
+                // 🔥 4. Gráfico de Agro
+                var tieneAgro = false;
+                if (tieneAgro && document.getElementById('chartAgro')) {
+                    crearGrafico('chartAgro', 'Captura de CO₂ (Toneladas)', [0.0, 0.0, 0.0, 0.0], '#166534', null, 'line');
+                }
+
+                // 5. Dona de Material Recuperado
                 const canvasDona = document.getElementById('chartDonaMaterial');
                 if (canvasDona) {
                     new Chart(canvasDona, {
@@ -580,7 +592,7 @@
                     });
                 }
 
-                // 5. Dona de Valorización
+                // 6. Dona de Valorización
                 const canvasDonaVal = document.getElementById('chartDonaValorizacion');
                 var labelsDona = ["\ud83d\udc55 Textil", "\ud83e\udd64 Pl\u00e1stico", "\ud83c\udf76 Vidrio", "\ud83d\udcc4 Papel", "\u2615 Borra seca", "\u2615 Borra h\u00fameda", "\ud83d\udee2\ufe0f Aceite", "\ud83c\udf7d\ufe0f Desperdicio de alimentos"];
                 var dataDona = [324500.0, 8505.0, 13434.0, 5800.0, 600.0, 9000.0, 138600.0, 33300.0];
@@ -607,7 +619,7 @@
                     });
                 }
 
-                // 6. Línea de Valorización
+                // 7. Línea de Valorización
                 const canvasVal = document.getElementById('chartValorizacion');
                 var mesesVal = ["Jul 26", "Ago 26", "Oct 26", "sep 26"];
                 var datosVal = [67075.0, 89798.0, 188432.0, 188432.0];
@@ -704,7 +716,7 @@
             
 
     <div class="footer">
-        <p>Dashboard de Grupo Sierra Delta SRL | Actualizado: 08/12/2026 13:46</p>
+        <p>Dashboard de Grupo Sierra Delta SRL | Actualizado: 08/12/2026 14:26</p>
         <p>🌿 Impacta Verde</p>
     </div>
 </div>
