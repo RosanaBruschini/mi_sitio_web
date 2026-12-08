@@ -481,12 +481,12 @@
                 if(document.getElementById('chartCO2')) {
                     crearGrafico('chartCO2', 'CO₂e Evitado (kg)', [143.46, 139.69, 135.76, 131.98, 128.06, 124.29, 120.36, 116.58, 112.66, 108.88, 104.96, 101.19, 0.0, 86.13, 107.21, 143.21, 149.14, 832.16, 165.02, 172.52, 20.78, 157.44], '#1F7A3E', null, 'line');
                 }
-                
+
                 // 2. Gráfico de Puntaje
                 if(document.getElementById('chartPuntaje')) {
                     crearGrafico('chartPuntaje', 'Impacto (%)', [28.6, 28.5, 28.5, 28.4, 28.3, 28.2, 28.1, 28.0, 27.9, 27.8, 27.8, 27.7, 18.3, 26.7, 26.7, 29.1, 29.5, 45.3, 36.8, 17.5, 27.6, 34.3], '#3498db', 100, 'line');
                 }
-                
+
                 // 3. Gráfico de Agua
                 var tieneAgua = false;
                 if (tieneAgua && document.getElementById('chartAgua')) {
@@ -507,11 +507,11 @@
                                 borderColor: '#fff'
                             }]
                         },
-                        options: { 
-                            responsive: true, 
-                            maintainAspectRatio: false, 
-                            plugins: { legend: { position: 'bottom', labels: { font: { size: 13 }, padding: 20 } } }, 
-                            cutout: '65%' 
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { position: 'bottom', labels: { font: { size: 13 }, padding: 20 } } },
+                            cutout: '65%'
                         }
                     });
                 }
@@ -521,24 +521,24 @@
                 var labelsDona = ["\ud83d\udcc4 Papel", "\u2615 Borra seca"];
                 var dataDona = [3960.0, 93450.0];
                 var colorsDona = ["#9C27B0", "#795548"];
-                
+
                 if (canvasDonaVal && labelsDona.length > 0) {
                     new Chart(canvasDonaVal, {
                         type: 'doughnut',
                         data: {
                             labels: labelsDona,
-                            datasets: [{ 
-                                data: dataDona, 
-                                backgroundColor: colorsDona, 
-                                borderWidth: 2, 
-                                borderColor: '#fff' 
+                            datasets: [{
+                                data: dataDona,
+                                backgroundColor: colorsDona,
+                                borderWidth: 2,
+                                borderColor: '#fff'
                             }]
                         },
-                        options: { 
-                            responsive: true, 
-                            maintainAspectRatio: false, 
-                            plugins: { legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 10 } } }, 
-                            cutout: '60%' 
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 10 } } },
+                            cutout: '60%'
                         }
                     });
                 }
@@ -547,7 +547,7 @@
                 const canvasVal = document.getElementById('chartValorizacion');
                 var mesesVal = ["Ene 25", "Feb 25", "Mar 25", "Abr 25", "May 25", "Jun 25", "Jul 25", "Ago 25", "Sep 25", "Oct 25", "Nov 25", "Dic 25", "Feb 26", "Mar 26", "Abr 26", "May 26", "Jun 26", "Jul 26", "Ago 26", "Sep 26", "Oct 26", "Nov 26"];
                 var datosVal = [5550.0, 5510.0, 5450.0, 5410.0, 5350.0, 5310.0, 5250.0, 5210.0, 5150.0, 5110.0, 5050.0, 5010.0, 1500.0, 4050.0, 1500.0, 7500.0, 8250.0, 4050.0, 7200.0, 0.0, 0.0, 0.0];
-                
+
                 if (canvasVal && mesesVal.length > 0) {
                     new Chart(canvasVal, {
                         type: 'line',
@@ -564,15 +564,15 @@
                                 fill: true
                             }]
                         },
-                        options: { 
-                            responsive: true, 
-                            maintainAspectRatio: false, 
-                            plugins: { legend: { display: false } }, 
-                            scales: { 
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { display: false } },
+                            scales: {
                                 x: { ticks: { maxRotation: 45, minRotation: 30, autoSkip: true, maxTicksLimit: 20, font: { size: 10 } }, grid: { display: false } },
                                 y: { beginAtZero: true, ticks: { callback: function(value) { return 'ARS ' + value.toLocaleString('es-AR'); } }, grid: { color: 'rgba(0,0,0,0.05)' } }
-                            }, 
-                            interaction: { intersect: false, mode: 'index' } 
+                            },
+                            interaction: { intersect: false, mode: 'index' }
                         }
                     });
                 }
@@ -779,7 +779,7 @@
             
 
     <div class="footer">
-        <p>Dashboard de ETIMO | Actualizado: 07/12/2026 21:47</p>
+        <p>Dashboard de ETIMO | Actualizado: 08/12/2026 13:46</p>
         <p>🌿 Impacta Verde</p>
     </div>
 </div>
