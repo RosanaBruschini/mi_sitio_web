@@ -100,7 +100,7 @@
         .fila-doble { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
         .fila-triple { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
         .fila-cuadruple { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
-        
+
         .boton-enviar {
             background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-medio));
             color: white; border: none; padding: 18px 30px; border-radius: 10px;
@@ -109,20 +109,20 @@
         }
         .boton-enviar:hover { transform: translateY(-2px); box-shadow: 0 7px 14px rgba(31, 122, 62, 0.2); }
         .boton-enviar:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
-        
+
         .mensaje { padding: 16px; border-radius: 10px; margin-bottom: 25px; text-align: center; font-weight: 500; display: none; animation: fadeIn 0.5s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
         .mensaje-exito { background-color: var(--verde-claro); color: #155724; border: 2px solid #c3e6cb; }
         .mensaje-error { background-color: #f8d7da; color: #721c24; border: 2px solid #f5c6cb; }
         .mensaje-carga { background-color: #d1ecf1; color: #0c5460; border: 2px solid #bee5eb; }
-        
+
         .unidad { font-size: 12px; color: #6c757d; font-weight: normal; margin-left: 3px; }
         .checkbox-container { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
         .checkbox-container input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; }
         .seleccion-sectores { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 25px; padding: 20px; background: #f8f9fa; border-radius: 10px; border: 2px solid #e0e0e0; }
         .seleccion-sectores .checkbox-container { margin: 0; }
         .nota-campo { font-size: 12px; color: #666; font-style: italic; margin-top: 5px; display: block; }
-        
+
         @media (max-width: 768px) {
             .contenedor-principal { margin: 20px auto; border-radius: 15px; }
             .encabezado { padding: 30px 20px; }
@@ -186,7 +186,7 @@
                     </div>
                     <div class="grupo-formulario">
                         <label>Fecha de carga automática</label>
-                        <input type="text" id="fechaCargaVisible" value="07/12/2026" readonly style="background-color: #e9ecef; font-weight: bold;">
+                        <input type="text" id="fechaCargaVisible" value="08/12/2026" readonly style="background-color: #e9ecef; font-weight: bold;">
                     </div>
                 </div>
 
@@ -603,7 +603,7 @@
                 if (respuesta.ok) {
                     mostrarMensaje('Exito', '✅ ¡Datos enviados correctamente!');
                                         const camposReset = ['energia_kwh', 'combustible_estacionario_l', 'papel_kg', 'borra_humeda_kg', 'borra_seca_kg', 'tela_reutilizada_kg', 'tecnologia_recuperada_kg', 'plastico_reutilizado_kg', 'materiales_biodegradables_kg', 'cantidad_empleados_total', 'cantidad_empleados_locales', 'cantidad_mujeres', 'cantidad_personas_discapacitadas', 'capacitacion_horas', 'capacitacion_seguridad_horas', 'empleados_jovenes', 'empleados_mayores', 'procesos_optimizados', 'digitalizacion', 'residuo_organico_kg', 'residuo_reciclable_kg', 'residuo_no_reciclable_kg', 'comentarios', 'link_evidencia', 'agua_m3', 'politica_inclusion', 'vidrio_reciclado_kg', 'total_habitaciones', 'huespedes_totales', 'noches_vendidas', 'habitaciones_ocupadas', 'energia_fotovoltaica_kwh', 'toallas_reutilizadas', 'sabanas_reutilizadas', 'uniforme_circular', 'inversion_conservacion_usd', 'horas_voluntariado', 'participacion_reuso_personas', 'proveedores_locales_regenerativos', 'proveedores_locales_regenerativos_rest', 'satisfaccion_sostenibilidad', 'platos_servidos', 'desperdicio_alimentos_kg', 'aceite_usado_litros', 'combustible_transporte_l', 'envios_bicicleta_cantidad', 'km_bicicleta_total', 'envios_vehiculos_cantidad', 'km_vehiculo_total', 'nivel_ia', 'politica_ia', 'orujo_kg', 'sarmientos_kg', 'agroquimicos_kg', 'hectareas_implantadas', 'arboles_activos', 'tipo_cultivo', 'edad_monte']; // 🔥 AGREGADO 'edad_monte'
-                    
+
                     camposReset.forEach(campoId => {
                         const elemento = document.getElementById(campoId);
                         if (elemento) {
