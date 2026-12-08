@@ -11,124 +11,39 @@
             --verde-medio: #4CAF50;
             --verde-claro: #d4edda;
         }
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background: #f5f7fa;
-            padding: 20px;
-            min-height: 100vh;
-        }
-        .contenedor-principal {
-            max-width: 900px;
-            margin: 40px auto;
-            background: white;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-        .encabezado {
-            background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-medio));
-            color: white;
-            padding: 40px 30px;
-            text-align: center;
-            position: relative;
-        }
-        .logo-img {
-            height: 120px; width: auto; border-radius: 8px; background-color: white; padding: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border: 2px solid #f0f0f0;
-            margin-bottom: 20px;
-        }
-        .contenido-formulario {
-            padding: 40px;
-        }
-        .seccion {
-            margin-bottom: 40px;
-            padding-bottom: 30px;
-            border-bottom: 2px solid #e0e0e0;
-            transition: all 0.3s ease;
-        }
-        .seccion-oculta {
-            display: none;
-        }
-        .seccion:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-        .seccion-titulo {
-            font-size: 20px;
-            color: var(--verde-oscuro);
-            margin-bottom: 25px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid var(--verde-claro);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .grupo-formulario {
-            margin-bottom: 20px;
-        }
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: #2c3e50;
-            font-size: 14px;
-        }
-        .campo-obligatorio::after {
-            content: " *";
-            color: #dc3545;
-        }
-        input, select, textarea {
-            width: 100%;
-            padding: 14px 16px;
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
-            font-size: 15px;
-            transition: all 0.3s ease;
-            background: #f8f9fa;
-        }
-        input:focus, select:focus, textarea:focus {
-            border-color: var(--verde-medio);
-            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
-            outline: none;
-            background: white;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #f5f7fa; padding: 20px; min-height: 100vh; }
+        .contenedor-principal { max-width: 900px; margin: 40px auto; background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .encabezado { background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-medio)); color: white; padding: 40px 30px; text-align: center; position: relative; }
+        .logo-img { height: 120px; width: auto; border-radius: 8px; background-color: white; padding: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border: 2px solid #f0f0f0; margin-bottom: 20px; }
+        .contenido-formulario { padding: 40px; }
+        .seccion { margin-bottom: 40px; padding-bottom: 30px; border-bottom: 2px solid #e0e0e0; transition: all 0.3s ease; }
+        .seccion-oculta { display: none; }
+        .seccion:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .seccion-titulo { font-size: 20px; color: var(--verde-oscuro); margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid var(--verde-claro); display: flex; align-items: center; gap: 10px; }
+        .grupo-formulario { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #2c3e50; font-size: 14px; }
+        .campo-obligatorio::after { content: " *"; color: #dc3545; }
+        input, select, textarea { width: 100%; padding: 14px 16px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 15px; transition: all 0.3s ease; background: #f8f9fa; }
+        input:focus, select:focus, textarea:focus { border-color: var(--verde-medio); box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1); outline: none; background: white; }
         .fila-doble { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
         .fila-triple { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
         .fila-cuadruple { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
-
-        .boton-enviar {
-            background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-medio));
-            color: white; border: none; padding: 18px 30px; border-radius: 10px;
-            font-size: 16px; font-weight: 600; cursor: pointer; width: 100%;
-            margin-top: 40px; transition: all 0.3s ease;
-        }
+        .boton-enviar { background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-medio)); color: white; border: none; padding: 18px 30px; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 40px; transition: all 0.3s ease; }
         .boton-enviar:hover { transform: translateY(-2px); box-shadow: 0 7px 14px rgba(31, 122, 62, 0.2); }
         .boton-enviar:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
-
         .mensaje { padding: 16px; border-radius: 10px; margin-bottom: 25px; text-align: center; font-weight: 500; display: none; animation: fadeIn 0.5s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
         .mensaje-exito { background-color: var(--verde-claro); color: #155724; border: 2px solid #c3e6cb; }
         .mensaje-error { background-color: #f8d7da; color: #721c24; border: 2px solid #f5c6cb; }
         .mensaje-carga { background-color: #d1ecf1; color: #0c5460; border: 2px solid #bee5eb; }
-
         .unidad { font-size: 12px; color: #6c757d; font-weight: normal; margin-left: 3px; }
         .checkbox-container { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
         .checkbox-container input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; }
         .seleccion-sectores { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 25px; padding: 20px; background: #f8f9fa; border-radius: 10px; border: 2px solid #e0e0e0; }
         .seleccion-sectores .checkbox-container { margin: 0; }
         .nota-campo { font-size: 12px; color: #666; font-style: italic; margin-top: 5px; display: block; }
-
-        @media (max-width: 768px) {
-            .contenedor-principal { margin: 20px auto; border-radius: 15px; }
-            .encabezado { padding: 30px 20px; }
-            .contenido-formulario { padding: 25px; }
-            .fila-doble, .fila-triple, .fila-cuadruple, .seleccion-sectores { grid-template-columns: 1fr; gap: 15px; }
-        }
+        @media (max-width: 768px) { .contenedor-principal { margin: 20px auto; border-radius: 15px; } .encabezado { padding: 30px 20px; } .contenido-formulario { padding: 25px; } .fila-doble, .fila-triple, .fila-cuadruple, .seleccion-sectores { grid-template-columns: 1fr; gap: 15px; } }
     </style>
 </head>
 <body>
@@ -200,6 +115,7 @@
                         <div class="checkbox-container"><input type="checkbox" id="sectorRetail" name="sectorRetail"><label for="sectorRetail" style="margin: 0; font-weight: normal;">🛍️ Retail / Comercio</label></div>
                         <div class="checkbox-container"><input type="checkbox" id="sectorBodega" name="sectorBodega"><label for="sectorBodega" style="margin: 0; font-weight: normal;">🍷 Bodega / Viñedo</label></div>
                         <div class="checkbox-container"><input type="checkbox" id="sectorAgro" name="sectorAgro"><label for="sectorAgro" style="margin: 0; font-weight: normal;">🌾 Agro / Forestal</label></div>
+                        <div class="checkbox-container"><input type="checkbox" id="sectorConstruccion" name="sectorConstruccion"><label for="sectorConstruccion" style="margin: 0; font-weight: normal;">🏗️ Construcción / Inmobiliario</label></div>
                     </div>
                 </div>
 
@@ -245,7 +161,6 @@
                         <div class="grupo-formulario"><label for="horas_voluntariado">Horas de voluntariado <span class="unidad">(horas)</span></label><input type="number" id="horas_voluntariado" name="Horas_Voluntariado" step="0.5" min="0" value="0"></div>
                     </div>
 
-                    <!-- 🔥 NUEVA FILA PARA IA CON DESCRIPCIONES AMPLIADAS -->
                     <div class="fila-doble">
                         <div class="grupo-formulario">
                             <label for="nivel_ia">Nivel de Adopción de IA</label>
@@ -264,8 +179,8 @@
                         </div>
                     </div>
 
-                                        <!-- 🔥 NUEVA SECCIÓN: CAPTURA DE CARBONO (AGRO) -->
-                    <div class="fila-cuadruple" style="margin-top: 20px; padding: 15px; background: #f0fdf4; border: 2px solid #bbf7d0; border-radius: 10px;">
+                    <!-- 🔥 SECCIÓN AGRO COMPLETA -->
+                    <div style="margin-top: 20px; padding: 15px; background: #f0fdf4; border: 2px solid #bbf7d0; border-radius: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px;">
                         <div class="grupo-formulario">
                             <label for="hectareas_implantadas">Hectáreas Implantadas <span class="unidad">(ha)</span></label>
                             <input type="number" id="hectareas_implantadas" name="Hectareas_Implantadas" step="0.01" min="0" value="0">
@@ -273,6 +188,7 @@
                         <div class="grupo-formulario">
                             <label for="arboles_activos">Árboles Activos</label>
                             <input type="number" id="arboles_activos" name="Arboles_Activos" min="0" value="0">
+                            <span class="nota-campo">Si no sabés, dejalo en 0</span>
                         </div>
                         <div class="grupo-formulario">
                             <label for="tipo_cultivo">Tipo de Monte / Cultivo</label>
@@ -292,7 +208,25 @@
                                 <option value="Adulto">Adulto (+15 años)</option>
                             </select>
                         </div>
+                        <div class="grupo-formulario">
+                            <label for="tipo_riego">Tipo de Riego</label>
+                            <select id="tipo_riego" name="Tipo_de_Riego">
+                                <option value="Goteo">Goteo (Eficiente)</option>
+                                <option value="Aspersión">Aspersión</option>
+                                <option value="Inundación">Inundación / Gravedad</option>
+                                <option value="Secano">Secano (Sin riego)</option>
+                            </select>
+                        </div>
+                        <div class="grupo-formulario">
+                            <label for="produccion_total">Producción Total <span class="unidad">(kg)</span></label>
+                            <input type="number" id="produccion_total" name="Produccion_Total_kg" step="0.01" min="0" value="0">
+                        </div>
+                        <div class="grupo-formulario">
+                            <label for="agroquimicos_agro">Fertilizantes / Agroquímicos <span class="unidad">(kg)</span></label>
+                            <input type="number" id="agroquimicos_agro" name="Agroquimicos_Agro_kg" step="0.01" min="0" value="0">
+                        </div>
                     </div>
+                </div>
 
                 <!-- SECCIÓN 4: IMPACTO SOCIAL -->
                 <div class="seccion">
@@ -317,7 +251,7 @@
                     </div>
                 </div>
 
-                <!-- SECCIÓN 5: HOTEL -->
+                <!-- SECCIONES ESPECÍFICAS -->
                 <div class="seccion seccion-oculta" id="seccionHotel">
                     <div class="seccion-titulo"><span>🏨</span> Hotel / Hospedaje</div>
                     <div class="fila-cuadruple">
@@ -344,7 +278,6 @@
                     </div>
                 </div>
 
-                <!-- SECCIÓN 6: RESTAURANTE -->
                 <div class="seccion seccion-oculta" id="seccionRestaurante">
                     <div class="seccion-titulo"><span>🍽️</span> Restaurante / Gastronomía</div>
                     <div class="fila-cuadruple">
@@ -358,7 +291,6 @@
                     </div>
                 </div>
 
-                <!-- SECCIÓN 7: LOGÍSTICA -->
                 <div class="seccion seccion-oculta" id="seccionLogistica">
                     <div class="seccion-titulo"><span>🚚</span> Logística / Transporte</div>
                     <div class="fila-cuadruple">
@@ -370,7 +302,6 @@
                     <div class="grupo-formulario"><label for="km_vehiculo_total">Kilómetros vehículo</label><input type="number" id="km_vehiculo_total" name="Km_Vehiculo_Total" step="0.1" min="0" value="0"></div>
                 </div>
 
-                <!-- SECCIÓN 8: BODEGA -->
                 <div class="seccion seccion-oculta" id="seccionBodega">
                     <div class="seccion-titulo"><span>🍷</span> Bodega / Viñedo</div>
                     <div class="fila-triple">
@@ -380,7 +311,6 @@
                     </div>
                 </div>
 
-                <!-- SECCIÓN 9: INFORMACIÓN ADICIONAL -->
                 <div class="seccion">
                     <div class="seccion-titulo"><span>📝</span> Información Adicional</div>
                     <div class="grupo-formulario"><label for="comentarios">Comentarios</label><textarea id="comentarios" name="Comentarios" rows="3"></textarea></div>
@@ -455,6 +385,14 @@
             document.getElementById('sectorRetail').addEventListener('change', function() {
                 if (this.checked) { mostrarMensaje('Exito', '📝 Nota: Retail próximamente'); this.checked = false; }
             });
+            const chkConstruccion = document.getElementById('sectorConstruccion');
+            if (chkConstruccion) {
+                chkConstruccion.addEventListener('change', function() {
+                    if (this.checked) {
+                        mostrarMensaje('Exito', '📝 Nota: El sector Construcción utiliza las métricas generales de residuos y sociales.');
+                    }
+                });
+            }
         }
 
         function configurarCalculosAutomaticos() {
@@ -489,7 +427,7 @@
         }
 
         function detectarYPreseleccionarSector(rubro) {
-            ['Hotel', 'Restaurante', 'Logistica', 'Retail', 'Bodega'].forEach(sec => {
+            ['Hotel', 'Restaurante', 'Logistica', 'Retail', 'Bodega', 'Construccion', 'Agro'].forEach(sec => {
                 if(document.getElementById('sector' + sec)) {
                     document.getElementById('sector' + sec).checked = false;
                     if(document.getElementById('seccion' + sec)) document.getElementById('seccion' + sec).classList.add('seccion-oculta');
@@ -501,6 +439,8 @@
             if (r.includes('logística') || r.includes('logistica') || r.includes('transporte')) { document.getElementById('sectorLogistica').checked = true; document.getElementById('seccionLogistica').classList.remove('seccion-oculta'); }
             if (r.includes('retail') || r.includes('comercio')) { document.getElementById('sectorRetail').checked = true; }
             if (r.includes('bodega') || r.includes('vitivinicola') || r.includes('vino')) { document.getElementById('sectorBodega').checked = true; document.getElementById('seccionBodega').classList.remove('seccion-oculta'); }
+            if (r.includes('construccion') || r.includes('construcción') || r.includes('inmobiliario')) { if(document.getElementById('sectorConstruccion')) document.getElementById('sectorConstruccion').checked = true; }
+            if (r.includes('agro') || r.includes('forestal') || r.includes('campo')) { if(document.getElementById('sectorAgro')) document.getElementById('sectorAgro').checked = true; }
             if (rubro) mostrarMensaje('Exito', `✅ Sector: ${rubro}`);
         }
 
@@ -522,6 +462,11 @@
             mostrarMensaje('Carga', '⏳ Enviando...');
             const boton = document.getElementById('botonEnviar');
             boton.disabled = true;
+
+            // 🔥 CALCULAMOS LA SUMA DE AGROQUÍMICOS (BODEGA + AGRO)
+            const agroq_bodega = document.getElementById('seccionBodega').classList.contains('seccion-oculta') ? 0 : parseFloat(document.getElementById('agroquimicos_kg').value) || 0;
+            const agroq_agro = parseFloat(document.getElementById('agroquimicos_agro').value) || 0;
+            const total_agroquimicos = agroq_bodega + agroq_agro;
 
             const datosParaEnviar = {
                 'ID_Empresa': document.getElementById('idEmpresaHidden').value,
@@ -549,9 +494,14 @@
                 'Digitalizacion_%': parseFloat(document.getElementById('digitalizacion').value) || 0,
                 'Nivel_IA': parseInt(document.getElementById('nivel_ia').value) || 0,
                 'Politica_IA': document.getElementById('politica_ia').checked ? 'Sí' : 'No',
-                'Hectareas_Implantadas': parseFloat(document.getElementById('hectareas_implantadas').value) || 0, // 🔥 NUEVO
-                'Arboles_Activos': parseInt(document.getElementById('arboles_activos').value) || 0, // 🔥 NUEVO
-                'Tipo_de_Cultivo': document.getElementById('tipo_cultivo').value || 'No aplica', // 🔥 NUEVO
+                
+                'Hectareas_Implantadas': parseFloat(document.getElementById('hectareas_implantadas').value) || 0,
+                'Arboles_Activos': parseInt(document.getElementById('arboles_activos').value) || 0,
+                'Tipo_de_Cultivo': document.getElementById('tipo_cultivo').value || 'No aplica',
+                'Edad_Monte': document.getElementById('edad_monte').value || 'Joven',
+                'Tipo_de_Riego': document.getElementById('tipo_riego').value || 'Goteo',
+                'Produccion_Total_kg': parseFloat(document.getElementById('produccion_total').value) || 0,
+                
                 'Cantidad_Empleados_Total': parseInt(document.getElementById('cantidad_empleados_total').value) || 1,
                 'Cantidad_Empleados_Locales': parseInt(document.getElementById('cantidad_empleados_locales').value) || 0,
                 'Cantidad_Mujeres': parseInt(document.getElementById('cantidad_mujeres').value) || 0,
@@ -585,7 +535,9 @@
                 'Porcentaje_Envios_Sostenibles_%': document.getElementById('seccionLogistica').classList.contains('seccion-oculta') ? 0 : parseFloat(document.getElementById('porcentaje_envios_sostenibles_hidden').value) || 0,
                 'Orujo_kg': document.getElementById('seccionBodega').classList.contains('seccion-oculta') ? 0 : parseFloat(document.getElementById('orujo_kg').value) || 0,
                 'Sarmientos_kg': document.getElementById('seccionBodega').classList.contains('seccion-oculta') ? 0 : parseFloat(document.getElementById('sarmientos_kg').value) || 0,
-                'Agroquimicos_kg': document.getElementById('seccionBodega').classList.contains('seccion-oculta') ? 0 : parseFloat(document.getElementById('agroquimicos_kg').value) || 0,
+                
+                'Agroquimicos_kg': total_agroquimicos, // 🔥 AQUÍ SE SUMAN LOS DE BODEGA Y AGRO
+                
                 'Comentarios': document.getElementById('comentarios').value.trim() || '',
                 'Link_Evidencia': document.getElementById('link_evidencia').value.trim() || ''
             };
@@ -602,7 +554,7 @@
                 });
                 if (respuesta.ok) {
                     mostrarMensaje('Exito', '✅ ¡Datos enviados correctamente!');
-                                        const camposReset = ['energia_kwh', 'combustible_estacionario_l', 'papel_kg', 'borra_humeda_kg', 'borra_seca_kg', 'tela_reutilizada_kg', 'tecnologia_recuperada_kg', 'plastico_reutilizado_kg', 'materiales_biodegradables_kg', 'cantidad_empleados_total', 'cantidad_empleados_locales', 'cantidad_mujeres', 'cantidad_personas_discapacitadas', 'capacitacion_horas', 'capacitacion_seguridad_horas', 'empleados_jovenes', 'empleados_mayores', 'procesos_optimizados', 'digitalizacion', 'residuo_organico_kg', 'residuo_reciclable_kg', 'residuo_no_reciclable_kg', 'comentarios', 'link_evidencia', 'agua_m3', 'politica_inclusion', 'vidrio_reciclado_kg', 'total_habitaciones', 'huespedes_totales', 'noches_vendidas', 'habitaciones_ocupadas', 'energia_fotovoltaica_kwh', 'toallas_reutilizadas', 'sabanas_reutilizadas', 'uniforme_circular', 'inversion_conservacion_usd', 'horas_voluntariado', 'participacion_reuso_personas', 'proveedores_locales_regenerativos', 'proveedores_locales_regenerativos_rest', 'satisfaccion_sostenibilidad', 'platos_servidos', 'desperdicio_alimentos_kg', 'aceite_usado_litros', 'combustible_transporte_l', 'envios_bicicleta_cantidad', 'km_bicicleta_total', 'envios_vehiculos_cantidad', 'km_vehiculo_total', 'nivel_ia', 'politica_ia', 'orujo_kg', 'sarmientos_kg', 'agroquimicos_kg', 'hectareas_implantadas', 'arboles_activos', 'tipo_cultivo', 'edad_monte']; // 🔥 AGREGADO 'edad_monte'
+                    const camposReset = ['energia_kwh', 'combustible_estacionario_l', 'papel_kg', 'borra_humeda_kg', 'borra_seca_kg', 'tela_reutilizada_kg', 'tecnologia_recuperada_kg', 'plastico_reutilizado_kg', 'materiales_biodegradables_kg', 'cantidad_empleados_total', 'cantidad_empleados_locales', 'cantidad_mujeres', 'cantidad_personas_discapacitadas', 'capacitacion_horas', 'capacitacion_seguridad_horas', 'empleados_jovenes', 'empleados_mayores', 'procesos_optimizados', 'digitalizacion', 'residuo_organico_kg', 'residuo_reciclable_kg', 'residuo_no_reciclable_kg', 'comentarios', 'link_evidencia', 'agua_m3', 'politica_inclusion', 'vidrio_reciclado_kg', 'total_habitaciones', 'huespedes_totales', 'noches_vendidas', 'habitaciones_ocupadas', 'energia_fotovoltaica_kwh', 'toallas_reutilizadas', 'sabanas_reutilizadas', 'uniforme_circular', 'inversion_conservacion_usd', 'horas_voluntariado', 'participacion_reuso_personas', 'proveedores_locales_regenerativos', 'proveedores_locales_regenerativos_rest', 'satisfaccion_sostenibilidad', 'platos_servidos', 'desperdicio_alimentos_kg', 'aceite_usado_litros', 'combustible_transporte_l', 'envios_bicicleta_cantidad', 'km_bicicleta_total', 'envios_vehiculo_cantidad', 'km_vehiculo_total', 'nivel_ia', 'politica_ia', 'orujo_kg', 'sarmientos_kg', 'agroquimicos_kg', 'hectareas_implantadas', 'arboles_activos', 'tipo_cultivo', 'edad_monte', 'tipo_riego', 'produccion_total', 'agroquimicos_agro'];
 
                     camposReset.forEach(campoId => {
                         const elemento = document.getElementById(campoId);
@@ -615,7 +567,7 @@
                     document.getElementById('participacion_reuso_porcentaje_hidden').value = '0';
                     document.getElementById('desperdicio_por_plato_hidden').value = '0';
                     document.getElementById('porcentaje_envios_sostenibles_hidden').value = '0';
-                    ['Hotel', 'Restaurante', 'Logistica', 'Retail', 'Bodega', 'Agro'].forEach(sec => {
+                    ['Hotel', 'Restaurante', 'Logistica', 'Retail', 'Bodega', 'Agro', 'Construccion'].forEach(sec => {
                         if(document.getElementById('sector' + sec)) {
                             document.getElementById('sector' + sec).checked = false;
                             if(document.getElementById('seccion' + sec)) document.getElementById('seccion' + sec).classList.add('seccion-oculta');
