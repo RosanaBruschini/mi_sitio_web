@@ -446,12 +446,12 @@
                 if(document.getElementById('chartCO2')) {
                     crearGrafico('chartCO2', 'CO₂e Evitado (kg)', [281.0, 225.0, 346.4, 850.5, 997.0, 435.0], '#1F7A3E', null, 'line');
                 }
-                
+
                 // 2. Gráfico de Puntaje
                 if(document.getElementById('chartPuntaje')) {
                     crearGrafico('chartPuntaje', 'Impacto (%)', [12.8, 6.3, 10.0, 29.6, 28.8, 12.9], '#3498db', 100, 'line');
                 }
-                
+
                 // 3. Gráfico de Agua
                 var tieneAgua = false;
                 if (tieneAgua && document.getElementById('chartAgua')) {
@@ -472,11 +472,11 @@
                                 borderColor: '#fff'
                             }]
                         },
-                        options: { 
-                            responsive: true, 
-                            maintainAspectRatio: false, 
-                            plugins: { legend: { position: 'bottom', labels: { font: { size: 13 }, padding: 20 } } }, 
-                            cutout: '65%' 
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { position: 'bottom', labels: { font: { size: 13 }, padding: 20 } } },
+                            cutout: '65%'
                         }
                     });
                 }
@@ -486,24 +486,24 @@
                 var labelsDona = ["\ud83e\udd64 Pl\u00e1stico", "\ud83c\udf76 Vidrio"];
                 var dataDona = [81405.0, 1147.0];
                 var colorsDona = ["#4CAF50", "#00BCD4"];
-                
+
                 if (canvasDonaVal && labelsDona.length > 0) {
                     new Chart(canvasDonaVal, {
                         type: 'doughnut',
                         data: {
                             labels: labelsDona,
-                            datasets: [{ 
-                                data: dataDona, 
-                                backgroundColor: colorsDona, 
-                                borderWidth: 2, 
-                                borderColor: '#fff' 
+                            datasets: [{
+                                data: dataDona,
+                                backgroundColor: colorsDona,
+                                borderWidth: 2,
+                                borderColor: '#fff'
                             }]
                         },
-                        options: { 
-                            responsive: true, 
-                            maintainAspectRatio: false, 
-                            plugins: { legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 10 } } }, 
-                            cutout: '60%' 
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 10 } } },
+                            cutout: '60%'
                         }
                     });
                 }
@@ -512,7 +512,7 @@
                 const canvasVal = document.getElementById('chartValorizacion');
                 var mesesVal = ["Mar 26", "Abr 26", "Jun 26", "Jul 26", "Sep 26", "Oct 26"];
                 var datosVal = [2835.0, 0.0, 6210.0, 33412.0, 21870.0, 18225.0];
-                
+
                 if (canvasVal && mesesVal.length > 0) {
                     new Chart(canvasVal, {
                         type: 'line',
@@ -529,15 +529,15 @@
                                 fill: true
                             }]
                         },
-                        options: { 
-                            responsive: true, 
-                            maintainAspectRatio: false, 
-                            plugins: { legend: { display: false } }, 
-                            scales: { 
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { display: false } },
+                            scales: {
                                 x: { ticks: { maxRotation: 45, minRotation: 30, autoSkip: true, maxTicksLimit: 20, font: { size: 10 } }, grid: { display: false } },
                                 y: { beginAtZero: true, ticks: { callback: function(value) { return 'ARS ' + value.toLocaleString('es-AR'); } }, grid: { color: 'rgba(0,0,0,0.05)' } }
-                            }, 
-                            interaction: { intersect: false, mode: 'index' } 
+                            },
+                            interaction: { intersect: false, mode: 'index' }
                         }
                     });
                 }
@@ -619,7 +619,7 @@
             
 
     <div class="footer">
-        <p>Dashboard de Asociacion Civil La Guarida | Actualizado: 07/12/2026 21:47</p>
+        <p>Dashboard de Asociacion Civil La Guarida | Actualizado: 08/12/2026 13:46</p>
         <p>🌿 Impacta Verde</p>
     </div>
 </div>
