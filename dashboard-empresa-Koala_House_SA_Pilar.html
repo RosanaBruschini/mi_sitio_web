@@ -408,6 +408,12 @@
                     </div>
                 </div>
                 
+
+                <!-- 🔥 TERCERA FILA: AGRO (Insertalo acá) -->
+                
+            </div> <!-- ESTE ES EL DIV QUE CIERRA TODOS LOS GRÁFICOS -->
+
+            <script>
             </div>
 
             <script>
@@ -482,7 +488,13 @@
                     crearGrafico('chartAgua', 'Consumo de agua (m³)', [446.0, 148.0], '#2196F3', null, 'line');
                 }
 
-                // 4. Dona de Material Recuperado
+                // 🔥 4. Gráfico de Agro
+                var tieneAgro = false;
+                if (tieneAgro && document.getElementById('chartAgro')) {
+                    crearGrafico('chartAgro', 'Captura de CO₂ (Toneladas)', [0.0, 0.0], '#166534', null, 'line');
+                }
+
+                // 5. Dona de Material Recuperado
                 const canvasDona = document.getElementById('chartDonaMaterial');
                 if (canvasDona) {
                     new Chart(canvasDona, {
@@ -505,7 +517,7 @@
                     });
                 }
 
-                // 5. Dona de Valorización
+                // 6. Dona de Valorización
                 const canvasDonaVal = document.getElementById('chartDonaValorizacion');
                 var labelsDona = ["\u2615 Borra h\u00fameda", "\ud83c\udf7d\ufe0f Desperdicio de alimentos"];
                 var dataDona = [80.0, 855.0];
@@ -532,7 +544,7 @@
                     });
                 }
 
-                // 6. Línea de Valorización
+                // 7. Línea de Valorización
                 const canvasVal = document.getElementById('chartValorizacion');
                 var mesesVal = ["Sep 26", "Oct 26"];
                 var datosVal = [80.0, 855.0];
@@ -615,7 +627,7 @@
             
 
     <div class="footer">
-        <p>Dashboard de Koala House SA Pilar | Actualizado: 08/12/2026 13:46</p>
+        <p>Dashboard de Koala House SA Pilar | Actualizado: 08/12/2026 14:26</p>
         <p>🌿 Impacta Verde</p>
     </div>
 </div>
