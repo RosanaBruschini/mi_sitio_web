@@ -390,9 +390,7 @@
             </div> <!-- ESTE ES EL DIV QUE CIERRA TODOS LOS GRÁFICOS -->
 
             <script>
-            </div>
-
-            <script>
+            
                 function crearGrafico(id, label, data, color, maxY, tipo='line') {
                     const canvas = document.getElementById(id);
                     if (!canvas) return;
@@ -446,130 +444,90 @@
                     new Chart(ctx, config);
                 }
 
-                                        function initCharts() {
-            try {
-                // 1. Gráfico de CO2
-                if(document.getElementById('chartCO2')) {
-                    crearGrafico('chartCO2', 'CO₂e Evitado (kg)', [281.0, 225.0, 346.4, 850.5, 997.0, 435.0], '#1F7A3E', null, 'line');
-                }
-
-                // 2. Gráfico de Puntaje
-                if(document.getElementById('chartPuntaje')) {
-                    crearGrafico('chartPuntaje', 'Impacto (%)', [12.8, 6.3, 10.0, 29.6, 28.8, 12.9], '#3498db', 100, 'line');
-                }
-
-                // 3. Gráfico de Agua
-                var tieneAgua = false;
-                if (tieneAgua && document.getElementById('chartAgua')) {
-                    crearGrafico('chartAgua', 'Consumo de agua (m³)', [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], '#2196F3', null, 'line');
-                }
-
-                // 🔥 4. Gráfico de Agro
-                var tieneAgro = false;
-                if (tieneAgro && document.getElementById('chartAgro')) {
-                    crearGrafico('chartAgro', 'Captura de CO₂ (Toneladas)', [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], '#166534', null, 'line');
-                }
-
-                // 5. Dona de Material Recuperado
-                const canvasDona = document.getElementById('chartDonaMaterial');
-                if (canvasDona) {
-                    new Chart(canvasDona, {
-                        type: 'doughnut',
-                        data: {
-                            labels: ['Recuperado', 'Relleno'],
-                            datasets: [{
-                                data: [1117.0, 0],
-                                backgroundColor: ['#1F7A3E', '#E74C3C'],
-                                borderWidth: 3,
-                                borderColor: '#fff'
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            plugins: { legend: { position: 'bottom', labels: { font: { size: 13 }, padding: 20 } } },
-                            cutout: '65%'
+                                                        function initCharts() {
+                    try {
+                        // 1. Gráfico de CO2
+                        if(document.getElementById('chartCO2')) {
+                            crearGrafico('chartCO2', 'CO₂e Evitado (kg)', [281.0, 225.0, 346.4, 850.5, 997.0, 435.0], '#1F7A3E', null, 'line');
                         }
-                    });
-                }
 
-                // 6. Dona de Valorización
-                const canvasDonaVal = document.getElementById('chartDonaValorizacion');
-                var labelsDona = ["\ud83e\udd64 Pl\u00e1stico", "\ud83c\udf76 Vidrio"];
-                var dataDona = [81405.0, 1147.0];
-                var colorsDona = ["#4CAF50", "#00BCD4"];
-
-                if (canvasDonaVal && labelsDona.length > 0) {
-                    new Chart(canvasDonaVal, {
-                        type: 'doughnut',
-                        data: {
-                            labels: labelsDona,
-                            datasets: [{
-                                data: dataDona,
-                                backgroundColor: colorsDona,
-                                borderWidth: 2,
-                                borderColor: '#fff'
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            plugins: { legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 10 } } },
-                            cutout: '60%'
+                        // 2. Gráfico de Puntaje
+                        if(document.getElementById('chartPuntaje')) {
+                            crearGrafico('chartPuntaje', 'Impacto (%)', [12.8, 6.3, 10.0, 29.6, 28.8, 12.9], '#3498db', 100, 'line');
                         }
-                    });
-                }
 
-                // 7. Línea de Valorización
-                const canvasVal = document.getElementById('chartValorizacion');
-                var mesesVal = ["Mar 26", "Abr 26", "Jun 26", "Jul 26", "Sep 26", "Oct 26"];
-                var datosVal = [2835.0, 0.0, 6210.0, 33412.0, 21870.0, 18225.0];
-
-                if (canvasVal && mesesVal.length > 0) {
-                    new Chart(canvasVal, {
-                        type: 'line',
-                        data: {
-                            labels: mesesVal,
-                            datasets: [{
-                                label: 'Valorización',
-                                data: datosVal,
-                                borderColor: '#D35400',
-                                backgroundColor: 'rgba(211, 84, 0, 0.1)',
-                                borderWidth: 2,
-                                pointRadius: 3,
-                                tension: 0.4,
-                                fill: true
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            plugins: { legend: { display: false } },
-                            scales: {
-                                x: { ticks: { maxRotation: 45, minRotation: 30, autoSkip: true, maxTicksLimit: 20, font: { size: 10 } }, grid: { display: false } },
-                                y: { beginAtZero: true, ticks: { callback: function(value) { return 'ARS ' + value.toLocaleString('es-AR'); } }, grid: { color: 'rgba(0,0,0,0.05)' } }
-                            },
-                            interaction: { intersect: false, mode: 'index' }
+                        // 3. Gráfico de Agua
+                        var tieneAgua = false;
+                        if (tieneAgua && document.getElementById('chartAgua')) {
+                            crearGrafico('chartAgua', 'Consumo de agua (m³)', [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], '#2196F3', null, 'line');
                         }
-                    });
+
+                        // 🔥 4. Gráfico de Agro
+                        var tieneAgro = false;
+                        if (tieneAgro && document.getElementById('chartAgro')) {
+                            crearGrafico('chartAgro', 'Captura de CO₂ (Toneladas)', [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], '#166534', null, 'line');
+                        }
+
+                        // 5. Dona de Material Recuperado
+                        const canvasDona = document.getElementById('chartDonaMaterial');
+                        if (canvasDona) {
+                            new Chart(canvasDona, {
+                                type: 'doughnut',
+                                data: {
+                                    labels: ['Recuperado', 'Relleno'],
+                                    datasets: [{
+                                        data: [1117.0, 0.0],
+                                        backgroundColor: ['#1F7A3E', '#E74C3C'],
+                                        borderWidth: 3, borderColor: '#fff'
+                                    }]
+                                },
+                                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { font: { size: 13 }, padding: 20 } } }, cutout: '65%' }
+                            });
+                        }
+
+                        // 6. Dona de Valorización
+                        const canvasDonaVal = document.getElementById('chartDonaValorizacion');
+                        var labelsDona = ["\ud83e\udd64 Pl\u00e1stico", "\ud83c\udf76 Vidrio"];
+                        var dataDona = [81405.0, 1147.0];
+                        var colorsDona = ["#4CAF50", "#00BCD4"];
+                        
+                        if (canvasDonaVal && labelsDona.length > 0) {
+                            new Chart(canvasDonaVal, {
+                                type: 'doughnut',
+                                data: { labels: labelsDona, datasets: [{ data: dataDona, backgroundColor: colorsDona, borderWidth: 2, borderColor: '#fff' }] },
+                                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 10 } } }, cutout: '60%' }
+                            });
+                        }
+
+                        // 7. Línea de Valorización
+                        const canvasVal = document.getElementById('chartValorizacion');
+                        var mesesVal = ["Mar 26", "Abr 26", "Jun 26", "Jul 26", "Sep 26", "Oct 26"];
+                        var datosVal = [2835.0, 0.0, 6210.0, 33412.0, 21870.0, 18225.0];
+                        
+                        if (canvasVal && mesesVal.length > 0) {
+                            new Chart(canvasVal, {
+                                type: 'line',
+                                data: { labels: mesesVal, datasets: [{ label: 'Valorización', data: datosVal, borderColor: '#D35400', backgroundColor: 'rgba(211, 84, 0, 0.1)', borderWidth: 2, pointRadius: 3, tension: 0.4, fill: true }] },
+                                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { callback: function(value) { return 'ARS ' + value.toLocaleString('es-AR'); } } } } }
+                            });
+                        }
+                    } catch (error) {
+                        console.error("Error al dibujar los gráficos:", error);
+                    }
+
+                    // Scroll al final para mostrar los meses más recientes
+                    setTimeout(() => {
+                        document.querySelectorAll('[style*="overflow-x: auto"]').forEach(el => {
+                            el.scrollLeft = el.scrollWidth;
+                        });
+                    }, 200);
                 }
-            } catch (error) {
-                console.error("Error al dibujar los gráficos:", error);
-            }
 
-            // Scroll al final para mostrar los meses más recientes
-            setTimeout(() => {
-                document.querySelectorAll('[style*="overflow-x: auto"]').forEach(el => {
-                    el.scrollLeft = el.scrollWidth;
-                });
-            }, 200);
-        }
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initCharts);
-        } else {
-            initCharts();
-        }
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', initCharts);
+                } else {
+                    initCharts();
+                }
 
         </script>
         
@@ -631,7 +589,7 @@
             
 
     <div class="footer">
-        <p>Dashboard de Asociacion Civil La Guarida | Actualizado: 08/12/2026 15:48</p>
+        <p>Dashboard de Asociacion Civil La Guarida | Actualizado: 08/12/2026 16:51</p>
         <p>🌿 Impacta Verde</p>
     </div>
 </div>
