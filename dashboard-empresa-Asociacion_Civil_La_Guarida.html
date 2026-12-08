@@ -384,6 +384,12 @@
 
                 <!-- SEGUNDA FILA: AGUA (solo si hay datos) -->
                 
+
+                <!-- 🔥 TERCERA FILA: AGRO (Insertalo acá) -->
+                
+            </div> <!-- ESTE ES EL DIV QUE CIERRA TODOS LOS GRÁFICOS -->
+
+            <script>
             </div>
 
             <script>
@@ -458,7 +464,13 @@
                     crearGrafico('chartAgua', 'Consumo de agua (m³)', [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], '#2196F3', null, 'line');
                 }
 
-                // 4. Dona de Material Recuperado
+                // 🔥 4. Gráfico de Agro
+                var tieneAgro = false;
+                if (tieneAgro && document.getElementById('chartAgro')) {
+                    crearGrafico('chartAgro', 'Captura de CO₂ (Toneladas)', [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], '#166534', null, 'line');
+                }
+
+                // 5. Dona de Material Recuperado
                 const canvasDona = document.getElementById('chartDonaMaterial');
                 if (canvasDona) {
                     new Chart(canvasDona, {
@@ -481,7 +493,7 @@
                     });
                 }
 
-                // 5. Dona de Valorización
+                // 6. Dona de Valorización
                 const canvasDonaVal = document.getElementById('chartDonaValorizacion');
                 var labelsDona = ["\ud83e\udd64 Pl\u00e1stico", "\ud83c\udf76 Vidrio"];
                 var dataDona = [81405.0, 1147.0];
@@ -508,7 +520,7 @@
                     });
                 }
 
-                // 6. Línea de Valorización
+                // 7. Línea de Valorización
                 const canvasVal = document.getElementById('chartValorizacion');
                 var mesesVal = ["Mar 26", "Abr 26", "Jun 26", "Jul 26", "Sep 26", "Oct 26"];
                 var datosVal = [2835.0, 0.0, 6210.0, 33412.0, 21870.0, 18225.0];
@@ -619,7 +631,7 @@
             
 
     <div class="footer">
-        <p>Dashboard de Asociacion Civil La Guarida | Actualizado: 08/12/2026 13:46</p>
+        <p>Dashboard de Asociacion Civil La Guarida | Actualizado: 08/12/2026 14:26</p>
         <p>🌿 Impacta Verde</p>
     </div>
 </div>
