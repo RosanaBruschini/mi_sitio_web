@@ -385,7 +385,7 @@
                 <!-- SEGUNDA FILA: AGUA (solo si hay datos) -->
                 
 
-                <!-- 🔥 NUEVO GRÁFICO INTELIGENTE: HECTÁREAS, PRODUCCIÓN Y CO2 -->
+                <!-- 🔥 NUEVOS GRÁFICOS DIVIDIDOS: FÍSICO Y CLIMÁTICO -->
                 
             </div> <!-- ESTE ES EL DIV QUE CIERRA TODOS LOS GRÁFICOS -->
 
@@ -462,13 +462,12 @@
                             crearGrafico('chartAgua', 'Consumo de agua (m³)', [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], '#2196F3', null, 'line');
                         }
 
-                        // 🔥 4. Gráfico Inteligente de Agro (Hectáreas, CO2, Producción e Intensidad)
-                const canvasAgroEvo = document.getElementById('chartAgroEvolucion');
-                if (canvasAgroEvo) {
-                    const datasetsAgro = [];
+                        // 🔥 4a. Gráfico Físico (Hectáreas y Producción)
+                const canvasAgroFisico = document.getElementById('chartAgroFisico');
+                if (canvasAgroFisico) {
+                    const datasetsFisico = [];
                     
-                    // Eje Izquierdo: Hectáreas
-                    datasetsAgro.push({
+                    datasetsFisico.push({
                         label: 'Hectáreas (ha)',
                         data: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
                         borderColor: '#66BB6A',
@@ -480,27 +479,10 @@
                         yAxisID: 'y'
                     });
 
-                    // Eje Derecho: CO2 Capturado (si hay datos)
                     if (false) {
-                        datasetsAgro.push({
-                            label: 'CO2 Capturado (Ton)',
+                        datasetsFisico.push({
+                            label: 'Producción (Ton)',
                             data: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
-                            borderColor: '#166534',
-                            backgroundColor: 'rgba(22, 101, 52, 0.1)',
-                            borderWidth: 3,
-                            pointRadius: 4,
-                            tension: 0.4,
-                            fill: false,
-                            yAxisID: 'y1'
-                        });
-                    }
-
-                    // Eje Derecho: Producción Total (si hay datos)
-                    if (false) {
-                        datasetsAgro.push({
-                            label: 'Producción (Ton)', // 🔥 Antes decía (kg)
-                            data: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
-                            // ... el resto queda igual ...
                             borderColor: '#FF9800',
                             backgroundColor: 'rgba(255, 152, 0, 0.1)',
                             borderWidth: 3,
@@ -512,66 +494,65 @@
                         });
                     }
 
-                    // 🔥 Eje Izquierdo: Intensidad de Carbono (si hay datos)
+                    new Chart(canvasAgroFisico.getContext('2d'), {
+                        type: 'line',
+                        data: { labels: ["Mar 26", "Abr 26", "Jun 26", "Jul 26", "Sep 26", "Oct 26"], datasets: datasetsFisico },
+                        options: {
+                            responsive: true, maintainAspectRatio: false,
+                            interaction: { mode: 'index', intersect: false },
+                            plugins: { legend: { position: 'top', labels: { font: { size: 11 } } } },
+                            scales: {
+                                y: { type: 'linear', display: true, position: 'left', title: { display: true, text: 'Hectáreas', color: '#66BB6A' }, grid: { color: 'rgba(0,0,0,0.05)' }, beginAtZero: true },
+                                y1: { type: 'linear', display: true, position: 'right', title: { display: true, text: 'Producción (Ton)', color: '#FF9800' }, grid: { drawOnChartArea: false }, beginAtZero: true }
+                            }
+                        }
+                    });
+                }
+
+                // 🔥 4b. Gráfico Climático (CO2 e Intensidad)
+                const canvasAgroClimatico = document.getElementById('chartAgroClimatico');
+                if (canvasAgroClimatico) {
+                    const datasetsClimatico = [];
+                    
                     if (false) {
-                        datasetsAgro.push({
+                        datasetsClimatico.push({
+                            label: 'CO2 Capturado (Ton)',
+                            data: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+                            borderColor: '#166534',
+                            backgroundColor: 'rgba(22, 101, 52, 0.1)',
+                            borderWidth: 3,
+                            pointRadius: 4,
+                            tension: 0.4,
+                            fill: true,
+                            yAxisID: 'y'
+                        });
+                    }
+
+                    if (false) {
+                        datasetsClimatico.push({
                             label: 'Intensidad (a 1)',
                             data: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
                             borderColor: '#9C27B0',
                             backgroundColor: 'rgba(156, 39, 176, 0.1)',
-                            borderWidth: 2,
-                            pointRadius: 3,
+                            borderWidth: 3,
+                            pointRadius: 4,
                             tension: 0.4,
-                            borderDash: [2, 2],
+                            borderDash: [5, 5],
                             fill: false,
-                            yAxisID: 'y' 
+                            yAxisID: 'y1'
                         });
                     }
 
-                    new Chart(canvasAgroEvo.getContext('2d'), {
+                    new Chart(canvasAgroClimatico.getContext('2d'), {
                         type: 'line',
-                        data: {
-                            labels: ["Mar 26", "Abr 26", "Jun 26", "Jul 26", "Sep 26", "Oct 26"],
-                            datasets: datasetsAgro
-                        },
+                        data: { labels: ["Mar 26", "Abr 26", "Jun 26", "Jul 26", "Sep 26", "Oct 26"], datasets: datasetsClimatico },
                         options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            interaction: {
-                                mode: 'index',
-                                intersect: false,
-                            },
-                            plugins: {
-                                legend: {
-                                    position: 'top',
-                                    labels: { font: { size: 11 } }
-                                }
-                            },
+                            responsive: true, maintainAspectRatio: false,
+                            interaction: { mode: 'index', intersect: false },
+                            plugins: { legend: { position: 'top', labels: { font: { size: 11 } } } },
                             scales: {
-                                y: {
-                                    type: 'linear',
-                                    display: true,
-                                    position: 'left',
-                                    title: {
-                                        display: true,
-                                        text: 'Hectáreas / Intensidad (a 1)', // 🔥 Título actualizado
-                                        color: '#66BB6A'
-                                    },
-                                    grid: { color: 'rgba(0,0,0,0.05)' },
-                                    beginAtZero: true
-                                },
-                                y1: {
-                                    type: 'linear',
-                                    display: true,
-                                    position: 'right',
-                                    title: {
-                                        display: true,
-                                        text: 'CO2 / Producción (Ton)', // <--- CAMBIADO
-                                        color: '#166534'
-                                    },
-                                    grid: { drawOnChartArea: false },
-                                    beginAtZero: true
-                                }
+                                y: { type: 'linear', display: true, position: 'left', title: { display: true, text: 'CO2 Capturado (Ton)', color: '#166534' }, grid: { color: 'rgba(0,0,0,0.05)' }, beginAtZero: true },
+                                y1: { type: 'linear', display: true, position: 'right', title: { display: true, text: 'Intensidad (a 1)', color: '#9C27B0' }, grid: { drawOnChartArea: false }, beginAtZero: true }
                             }
                         }
                     });
@@ -697,7 +678,7 @@
             
 
     <div class="footer">
-        <p>Dashboard de Asociacion Civil La Guarida | Actualizado: 09/12/2026 17:11</p>
+        <p>Dashboard de Asociacion Civil La Guarida | Actualizado: 09/12/2026 17:41</p>
         <p>🌿 Impacta Verde</p>
     </div>
 </div>
