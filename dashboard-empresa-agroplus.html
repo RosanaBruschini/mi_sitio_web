@@ -448,14 +448,16 @@
                         </div>
                     </div>
 
-                    <!-- 🔥 Tarjeta 4: Producción Total -->
+                    <!-- 🔥 TARJETAS CONDICIONALES: Solo aparecen si hay producción -->
+                    
+                    <!-- Tarjeta 4: Producción Total -->
                     <div style="background: white; padding: 15px; border-radius: 10px; border: 2px solid #166534; text-align: center;">
                         <div style="font-size: 28px;">🥜</div>
                         <div style="font-size: 14px; color: #666; font-weight: 600;">Producción Total</div>
                         <div style="font-size: 20px; font-weight: bold; color: #166534;">15,000 kg</div>
                     </div>
 
-                    <!-- 🔥 Tarjeta 5: Intensidad de Carbono (DESTACADA) -->
+                    <!-- Tarjeta 5: Intensidad de Carbono -->
                     <div style="background: white; padding: 15px; border-radius: 10px; border: 2px solid #166534; text-align: center; display: flex; flex-direction: column; justify-content: center;">
                         <div style="font-size: 28px;">📊</div>
                         <div style="font-size: 14px; color: #666; font-weight: 600;">Intensidad de Carbono</div>
@@ -464,6 +466,7 @@
                             kg CO₂ capturado por kg producido
                         </div>
                     </div>
+                    
                     
                 </div>
             </div>
@@ -589,12 +592,12 @@
                             crearGrafico('chartAgua', 'Consumo de agua (m³)', [0.0, 0.0], '#2196F3', null, 'line');
                         }
 
-                        // 🔥 4. Gráfico Inteligente de Agro (Hectáreas, CO2 y Producción)
+                        // 🔥 4. Gráfico Inteligente de Agro (Hectáreas, CO2, Producción e Intensidad)
                 const canvasAgroEvo = document.getElementById('chartAgroEvolucion');
                 if (canvasAgroEvo) {
                     const datasetsAgro = [];
                     
-                    // Eje Izquierdo: Hectáreas (siempre va)
+                    // Eje Izquierdo: Hectáreas
                     datasetsAgro.push({
                         label: 'Hectáreas (ha)',
                         data: [10.0, 10.0],
@@ -608,10 +611,10 @@
                     });
 
                     // Eje Derecho: CO2 Capturado (si hay datos)
-                    if (false) {
+                    if (true) {
                         datasetsAgro.push({
                             label: 'CO2 Capturado (Ton)',
-                            data: [0.0, 0.0],
+                            data: [49.802, 49.84],
                             borderColor: '#166534',
                             backgroundColor: 'rgba(22, 101, 52, 0.1)',
                             borderWidth: 3,
@@ -635,6 +638,22 @@
                             borderDash: [5, 5],
                             fill: false,
                             yAxisID: 'y1'
+                        });
+                    }
+
+                    // 🔥 Eje Izquierdo: Intensidad de Carbono (si hay datos)
+                    if (true) {
+                        datasetsAgro.push({
+                            label: 'Intensidad (a 1)',
+                            data: [4.9802, 3.3226666666666667],
+                            borderColor: '#9C27B0',
+                            backgroundColor: 'rgba(156, 39, 176, 0.1)',
+                            borderWidth: 2,
+                            pointRadius: 3,
+                            tension: 0.4,
+                            borderDash: [2, 2],
+                            fill: false,
+                            yAxisID: 'y' 
                         });
                     }
 
@@ -664,7 +683,7 @@
                                     position: 'left',
                                     title: {
                                         display: true,
-                                        text: 'Hectáreas',
+                                        text: 'Hectáreas / Intensidad (a 1)', // 🔥 Título actualizado
                                         color: '#66BB6A'
                                     },
                                     grid: { color: 'rgba(0,0,0,0.05)' },
@@ -686,7 +705,6 @@
                         }
                     });
                 }
-
                         // 5. Dona de Material Recuperado
                         const canvasDona = document.getElementById('chartDonaMaterial');
                         if (canvasDona) {
@@ -780,7 +798,7 @@
             
 
     <div class="footer">
-        <p>Dashboard de agroplus | Actualizado: 09/12/2026 14:09</p>
+        <p>Dashboard de agroplus | Actualizado: 09/12/2026 15:57</p>
         <p>🌿 Impacta Verde</p>
     </div>
 </div>
