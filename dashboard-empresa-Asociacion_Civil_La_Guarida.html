@@ -462,12 +462,12 @@
                             crearGrafico('chartAgua', 'Consumo de agua (m³)', [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], '#2196F3', null, 'line');
                         }
 
-                        // 🔥 4. Gráfico Inteligente de Agro (Hectáreas, CO2 y Producción)
+                        // 🔥 4. Gráfico Inteligente de Agro (Hectáreas, CO2, Producción e Intensidad)
                 const canvasAgroEvo = document.getElementById('chartAgroEvolucion');
                 if (canvasAgroEvo) {
                     const datasetsAgro = [];
                     
-                    // Eje Izquierdo: Hectáreas (siempre va)
+                    // Eje Izquierdo: Hectáreas
                     datasetsAgro.push({
                         label: 'Hectáreas (ha)',
                         data: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
@@ -511,6 +511,22 @@
                         });
                     }
 
+                    // 🔥 Eje Izquierdo: Intensidad de Carbono (si hay datos)
+                    if (false) {
+                        datasetsAgro.push({
+                            label: 'Intensidad (a 1)',
+                            data: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+                            borderColor: '#9C27B0',
+                            backgroundColor: 'rgba(156, 39, 176, 0.1)',
+                            borderWidth: 2,
+                            pointRadius: 3,
+                            tension: 0.4,
+                            borderDash: [2, 2],
+                            fill: false,
+                            yAxisID: 'y' 
+                        });
+                    }
+
                     new Chart(canvasAgroEvo.getContext('2d'), {
                         type: 'line',
                         data: {
@@ -537,7 +553,7 @@
                                     position: 'left',
                                     title: {
                                         display: true,
-                                        text: 'Hectáreas',
+                                        text: 'Hectáreas / Intensidad (a 1)', // 🔥 Título actualizado
                                         color: '#66BB6A'
                                     },
                                     grid: { color: 'rgba(0,0,0,0.05)' },
@@ -559,7 +575,6 @@
                         }
                     });
                 }
-
                         // 5. Dona de Material Recuperado
                         const canvasDona = document.getElementById('chartDonaMaterial');
                         if (canvasDona) {
@@ -681,7 +696,7 @@
             
 
     <div class="footer">
-        <p>Dashboard de Asociacion Civil La Guarida | Actualizado: 09/12/2026 14:09</p>
+        <p>Dashboard de Asociacion Civil La Guarida | Actualizado: 09/12/2026 15:57</p>
         <p>🌿 Impacta Verde</p>
     </div>
 </div>
