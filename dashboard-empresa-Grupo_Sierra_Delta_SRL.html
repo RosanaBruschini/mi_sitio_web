@@ -597,8 +597,9 @@
                     // Eje Derecho: Producción Total (si hay datos)
                     if (false) {
                         datasetsAgro.push({
-                            label: 'Producción (kg)',
+                            label: 'Producción (Ton)', // 🔥 Antes decía (kg)
                             data: [0.0, 0.0, 0.0, 0.0],
+                            // ... el resto queda igual ...
                             borderColor: '#FF9800',
                             backgroundColor: 'rgba(255, 152, 0, 0.1)',
                             borderWidth: 3,
@@ -664,7 +665,7 @@
                                     position: 'right',
                                     title: {
                                         display: true,
-                                        text: 'CO2 (Ton) / Producción (kg)',
+                                        text: 'CO2 / Producción (Ton)', // <--- CAMBIADO
                                         color: '#166534'
                                     },
                                     grid: { drawOnChartArea: false },
@@ -781,7 +782,7 @@
             
 
     <div class="footer">
-        <p>Dashboard de Grupo Sierra Delta SRL | Actualizado: 09/12/2026 15:57</p>
+        <p>Dashboard de Grupo Sierra Delta SRL | Actualizado: 09/12/2026 17:11</p>
         <p>🌿 Impacta Verde</p>
     </div>
 </div>
