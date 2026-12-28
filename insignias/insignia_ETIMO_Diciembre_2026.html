@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insignia Mensual - ETIMO</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50,5 C60,20 80,30 85,50 C90,70 75,85 50,95 C25,85 10,70 15,50 C20,30 40,20 50,5Z' fill='%232e7d32'/></svg>">
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f7f4;
+            color: #1d1d1d;
+        }
+            .contenedor {
+            max-width: 600px; /* Antes era 700px */
+            margin: 15px auto; /* Antes era 30px */
+            background: #ffffff;
+            padding: 20px; /* Antes era 30px */
+            border-radius: 12px;
+            border: 4px solid #2E8B57;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.06);
+        }
+        .header { position: relative; height: 80px; margin-bottom: 10px; }
+        .logo { height: 80px; position: absolute; left: 5px; top: 0; }
+        .header-titulo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 18px; font-weight: 700; color: #287a48; text-align: center; width: 100%; }
+        .qr { position: absolute; top: 0; right: 5px; text-align: center; }
+        .qr img { width: 70px; height: 70px; }
+        .bloque { margin-top: 15px; padding: 15px; border-radius: 8px; border: 2px solid #D8EEDB; background: #F9FFF9; }
+        .bloque h2 { margin: 0 0 8px 0; color: #124d2d; font-size: 18px; text-transform: uppercase; font-weight: 700; }
+        .fila { display: flex; justify-content: space-between; padding: 5px 0; font-size: 14px; }
+        .etiqueta { font-weight: 600; color: #124d2d; }
+        .valor { font-weight: 500; color: #1a1a1a; }
+        .equivalencia { font-size: 14px; color: #2e7d32; margin: 10px 0; font-weight: 500; text-align: center; background: #f8fff8; padding: 10px; border-radius: 8px; border-left: 4px solid #2E8B57; }
+        .btn-descargar { margin: 15px auto 5px auto; display: block; background: #1F7A3E; color: white; border: none; padding: 10px 18px; font-size: 14px; border-radius: 6px; cursor: pointer; font-weight: 600; transition: 0.3s; }
+        .btn-descargar:hover { background: #155b2a; }
+        .metricas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+        .metrica { background: #f0f8f0; padding: 8px; border-radius: 6px; text-align: center; border: 1px solid #d0e8d0; }
+        .ods-box { margin-top: 10px; padding: 12px; border-radius: 8px; border: 1px solid #D8EEDB; background: #F3FFF3; }
+        .ods-box h3 { color: #0f5e30; margin: 0 0 8px 0; font-size: 14px; text-align: center; }
+        .ods-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; }
+        .ods-container span { display: inline-block; padding: 4px 10px; background: #1F7A3E; color: white; border-radius: 4px; font-size: 12px; font-weight: bold; cursor: help; transition: transform 0.2s; }
+        .ods-container span:hover { transform: scale(1.1); background: #155b2a; }
+        @media (max-width: 768px) {
+            .contenedor { margin: 10px; padding: 15px; }
+            .header { height: auto; position: relative; display: flex; flex-direction: column; align-items: center; }
+            .logo { position: static; height: 60px; margin-bottom: 10px; }
+            .header-titulo { position: static; transform: none; font-size: 16px; margin-bottom: 10px; }
+            .qr { position: static; margin: 10px auto; }
+            .metricas { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="contenedor">
+    <div class="header">
+        <img class="logo" src="https://res.cloudinary.com/ddubafael/image/upload/v1768315140/logo_institucional_final_tranp._impacta_verde_ec55yo.png" alt="Impacta Verde">
+        <div class="header-titulo">Insignia de Sostenibilidad Mensual</div>
+        <div class="qr">
+            <img src="data:image/png;base64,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" alt="Código QR">
+            <div style="font-size:12px; color:#444; margin-top:5px;">Verificación</div>
+        </div>
+    </div>
+    <div class="bloque">
+        <h2>🌿 Inicial</h2>
+        <div class="fila"><span class="etiqueta">Empresa:</span> <span class="valor">ETIMO</span></div>
+        <div class="fila"><span class="etiqueta">Período:</span> <span class="valor">Diciembre 2026</span></div>
+        
+            <div class="fila" style="background:#D4EDDA; padding: 10px; border-radius: 8px; margin: 10px 0; border-left: 5px solid #2E8B57;">
+                <span class="etiqueta">🏷️ Sector:</span>
+                <span class="valor" style="font-weight: 700; color: #2E8B57;">
+                    ♻️ Reciclaje
+                </span>
+            </div>
+        <div class="fila"><span class="etiqueta">Puntaje mensual:</span> <span class="valor" style="font-weight: bold; color: #1F7A3E; font-size: 18px;">35.4%</span></div>
+
+        <div class="equivalencia">
+            <strong>Impacto equivalente a:</strong><br>
+            <span style="font-size: 20px; font-weight: bold;">🌳 (Iniciando)</span>
+        </div>
+
+        <div class="metricas">
+            
+            <div class="metrica">
+                <div style="font-size:14px; color:#124d2d; font-weight:600;">CO₂e evitado</div>
+                <div style="font-size:16px; font-weight:bold; color:#1F7A3E;">207.92 kg</div>
+            </div>
+            <div class="metrica">
+                <div style="font-size:14px; color:#124d2d; font-weight:600;">Impacto social</div>
+                <div style="font-size:16px; font-weight:bold; color:#1F7A3E;">50.0 %</div>
+            </div>
+        </div>
+
+        
+        
+
+        <div class="ods-box">
+            <h3>🌍 Contribuye a los Objetivos de Desarrollo Sostenible (ODS)</h3>
+            <div class="ods-container">
+                <span title="Trabajo decente y crecimiento económico">8</span><span title="Industria, innovación e infraestructura">9</span><span title="Acción por el clima">13</span><span title="Alianzas para lograr los objetivos">17</span>
+            </div>
+            <p style="text-align:center; font-size:12px; color:#666; margin-top:8px; font-style:italic;">
+                Pasa el cursor sobre cada número para ver el ODS
+            </p>
+        </div>
+    </div>
+</div>
+<button id="descargar" class="btn-descargar">Descargar PNG de la Insignia</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+document.getElementById("descargar").addEventListener("click", function() {
+    const contenedor = document.querySelector(".contenedor");
+    const boton = this;
+    const textoOriginal = boton.textContent;
+    boton.textContent = "Generando imagen...";
+    boton.disabled = true;
+    setTimeout(() => {
+        html2canvas(contenedor, {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: "#ffffff"
+        }).then(canvas => {
+            const link = document.createElement("a");
+            link.download = "insignia-ETIMO-Diciembre-2026.png";
+            link.href = canvas.toDataURL("image/png");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }).finally(() => {
+            boton.textContent = textoOriginal;
+            boton.disabled = false;
+        });
+    }, 100);
+});
+</script>
+</body>
+</html>
