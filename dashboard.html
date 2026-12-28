@@ -19,16 +19,16 @@
         .kpi-card h3 { color: #124d2d; font-size: 14px; margin-bottom: 10px; text-transform: uppercase; }
         .kpi-value { font-size: 32px; font-weight: 800; color: #1F7A3E; }
         .kpi-unit { font-size: 12px; color: #666; }
-        
+
         .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px; margin-bottom: 40px; }
         .chart-box { background: white; padding: 25px; border-radius: 15px; border: 1px solid #e8f4e8; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
         .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
         .chart-header h3 { color: #124d2d; font-size: 18px; margin: 0; }
         .chart-wrapper { height: 250px; width: 100%; }
-        
+
         .progress-container { margin-bottom: 15px; background: #f0f0f0; border-radius: 6px; height: 8px; width: 100%; overflow: hidden; }
         .progress-bar { height: 100%; background: #1F7A3E; border-radius: 6px; }
-        
+
         .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 40px; }
         .stat-box { background: white; padding: 25px; border-radius: 15px; border: 1px solid #e8f4e8; }
         .stat-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #eee; }
@@ -48,15 +48,15 @@
                 </div>
             </div>
             <div style="text-align: right; background: #f8fff8; padding: 15px; border-radius: 10px; border-left: 5px solid #1F7A3E;">
-                <div style="font-size: 14px; color: #888;">⏰ Actualizado: 26/11/2026 18:13</div>
-                <div style="font-size: 18px; font-weight: bold; color: #1F7A3E;">6 Empresas</div>
+                <div style="font-size: 14px; color: #888;">⏰ Actualizado: 28/12/2026 22:37</div>
+                <div style="font-size: 18px; font-weight: bold; color: #1F7A3E;">106 Empresas</div>
             </div>
         </header>
 
         <div class="kpi-grid">
-            <div class="kpi-card"><div class="kpi-icon">🌍</div><h3>CO₂e Evitado</h3><div class="kpi-value">8.8</div><div class="kpi-unit">Toneladas</div></div>
-            <div class="kpi-card"><div class="kpi-icon">♻️</div><h3>Material Recuperado</h3><div class="kpi-value">2.1</div><div class="kpi-unit">Toneladas</div></div>
-            <div class="kpi-card" style="border-top-color: #D35400;"><div class="kpi-icon">💰</div><h3>Valorización Total</h3><div class="kpi-value">ARS 714,634</div><div class="kpi-unit">Residuos</div></div>
+            <div class="kpi-card"><div class="kpi-icon">🌍</div><h3>CO₂e Evitado</h3><div class="kpi-value">10.0</div><div class="kpi-unit">Toneladas</div></div>
+            <div class="kpi-card"><div class="kpi-icon">♻️</div><h3>Material Recuperado</h3><div class="kpi-value">2.3</div><div class="kpi-unit">Toneladas</div></div>
+            <div class="kpi-card" style="border-top-color: #D35400;"><div class="kpi-icon">💰</div><h3>Valorización Total</h3><div class="kpi-value">ARS 966,234</div><div class="kpi-unit">Residuos</div></div>
             <div class="kpi-card"><div class="kpi-icon">⭐</div><h3>Puntaje Promedio</h3><div class="kpi-value">39.3%</div><div class="kpi-unit">Sostenibilidad</div></div>
             <div class="kpi-card" style="border-top-color: #2874A6;"><div class="kpi-icon">🤖</div><h3>Nivel Promedio IA</h3><div class="kpi-value">0%</div><div class="kpi-unit">Uso Ético</div></div>
         </div>
@@ -65,9 +65,9 @@
         <div style="background: white; padding: 20px; border-radius: 15px; margin-bottom: 30px; border: 1px solid #e8f4e8;">
             <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
                 <span style="font-weight: 600; color: #124d2d;">Progreso del Año (Datos Globales)</span>
-                <span style="font-weight: bold; color: #1F7A3E;">10 / 12 meses medidos</span>
+                <span style="font-weight: bold; color: #1F7A3E;">11 / 12 meses medidos</span>
             </div>
-            <div class="progress-container"><div class="progress-bar" style="width: 83.33333333333334%;"></div></div>
+            <div class="progress-container"><div class="progress-bar" style="width: 91.66666666666666%;"></div></div>
         </div>
 
         <div class="charts-grid">
@@ -76,7 +76,7 @@
                 <div class="chart-header"><h3>📈 Evolución del Puntaje Promedio</h3></div>
                 <div class="chart-wrapper"><canvas id="chartPuntaje"></canvas></div>
             </div>
-            
+
             <!-- Gráfico: Sectores (Barras) -->
             <div class="chart-box">
                 <div class="chart-header"><h3>📊 Distribución de Empresas por Sector</h3></div>
@@ -87,33 +87,33 @@
             <div class="chart-box">
                 <div class="chart-header">
                     <h3>⚡ Consumo de Energía Global</h3>
-                    <span style="font-weight: bold; color: #1F7A3E;">↘️ +96.8% vs ant.</span>
+                    <span style="font-weight: bold; color: #E74C3C;">↗️ 16.1% vs ant.</span>
                 </div>
                 <div class="chart-wrapper"><canvas id="chartEnergia"></canvas></div>
             </div>
-            
+
             <!-- Gráfico: Agua -->
             <div class="chart-box">
                 <div class="chart-header">
                     <h3>💧 Consumo de Agua Global</h3>
-                    <span style="font-weight: bold; color: #1F7A3E;">↘️ +100.0% vs ant.</span>
+                    <span style="font-weight: bold; color: #1F7A3E;">↘️ +0.0% vs ant.</span>
                 </div>
                 <div class="chart-wrapper"><canvas id="chartAgua"></canvas></div>
             </div>
-            
+
             <!-- Gráfico: Combustible -->
             <div class="chart-box">
                 <div class="chart-header">
                     <h3>⛽ Consumo de Combustible Global</h3>
-                    <span style="font-weight: bold; color: #1F7A3E;">↘️ +100.0% vs ant.</span>
+                    <span style="font-weight: bold; color: #1F7A3E;">↘️ +0.0% vs ant.</span>
                 </div>
                 <div class="chart-wrapper"><canvas id="chartComb"></canvas></div>
             </div>
         </div>
 
         <div class="stats-grid">
-            <div class="stat-box"><h3>🏅 Top 5 Empresas (CO₂)</h3><div class="stat-item"><span class="stat-label">🏅 ETIMO</span><span class="stat-value">3.1 ton</span></div><div class="stat-item"><span class="stat-label">🏅 Asociacion Civil La Guarida</span><span class="stat-value">3.1 ton</span></div><div class="stat-item"><span class="stat-label">🏅 Grupo Sierra Delta SRL</span><span class="stat-value">2.6 ton</span></div><div class="stat-item"><span class="stat-label">🏅 Koala House SA Pilar</span><span class="stat-value">0.0 ton</span></div><div class="stat-item"><span class="stat-label">🏅 Carelli</span><span class="stat-value">0.0 ton</span></div></div>
-            <div class="stat-box"><h3>🏆 Top 5 Sectores (Impacto)</h3><div class="stat-item"><span class="stat-label">#1 🍷 Bodega / Viñedo (1 emp.)</span><span class="stat-value" style="color: #722F37">44.9%</span></div><div class="stat-item"><span class="stat-label">#2 ♻️ Reciclaje (2 emp.)</span><span class="stat-value" style="color: #2E8B57">39.3%</span></div><div class="stat-item"><span class="stat-label">#3 🍽️ Restaurante (3 emp.)</span><span class="stat-value" style="color: #CC5500">11.5%</span></div></div>
+            <div class="stat-box"><h3>🏅 Top 5 Empresas (CO₂)</h3><div class="stat-item"><span class="stat-label">🏅 ETIMO</span><span class="stat-value">3.5 ton</span></div><div class="stat-item"><span class="stat-label">🏅 Asociacion Civil La Guarida</span><span class="stat-value">3.1 ton</span></div><div class="stat-item"><span class="stat-label">🏅 Grupo Sierra Delta SRL</span><span class="stat-value">2.6 ton</span></div><div class="stat-item"><span class="stat-label">🏅 agroplus</span><span class="stat-value">0.8 ton</span></div><div class="stat-item"><span class="stat-label">🏅 Koala House SA Pilar</span><span class="stat-value">0.0 ton</span></div></div>
+            <div class="stat-box"><h3>🏆 Top 5 Sectores (Impacto)</h3><div class="stat-item"><span class="stat-label">#1 🌾 Agro / Forestal (1 emp.)</span><span class="stat-value" style="color: #166534">56.4%</span></div><div class="stat-item"><span class="stat-label">#2 🍷 Bodega / Viñedo (1 emp.)</span><span class="stat-value" style="color: #722F37">44.9%</span></div><div class="stat-item"><span class="stat-label">#3 ♻️ Reciclaje (2 emp.)</span><span class="stat-value" style="color: #2E8B57">39.3%</span></div><div class="stat-item"><span class="stat-label">#4 🍽️ Restaurante (3 emp.)</span><span class="stat-value" style="color: #CC5500">11.5%</span></div><div class="stat-item"><span class="stat-label">#5 🏢 General (1 emp.)</span><span class="stat-value" style="color: #1F7A3E">0%</span></div></div>
         </div>
 
         
@@ -181,7 +181,15 @@
                 <div style="font-size: 14px; font-weight: 600; color: #124d2d; margin-bottom: 5px;">Reciclaje</div>
                 <div style="font-size: 12px; color: #666; margin-bottom: 10px;">2 empresas</div>
                 <div style="font-size: 16px; font-weight: 700; color: #1F7A3E; margin-bottom: 5px;">39.3%</div>
-                <div style="font-size: 12px; color: #666;">↗️ +1.29</div>
+                <div style="font-size: 12px; color: #666;">↗️ +1.34</div>
+            </div>
+            
+            <div style="border: 2px solid #166534; border-radius: 10px; padding: 15px; background: linear-gradient(135deg, #F0FDF420, white); text-align: center;">
+                <div style="font-size: 24px; margin-bottom: 10px;">🌾</div>
+                <div style="font-size: 14px; font-weight: 600; color: #124d2d; margin-bottom: 5px;">Agro / Forestal</div>
+                <div style="font-size: 12px; color: #666; margin-bottom: 10px;">1 empresas</div>
+                <div style="font-size: 16px; font-weight: 700; color: #1F7A3E; margin-bottom: 5px;">56.4%</div>
+                <div style="font-size: 12px; color: #666;">➡️ 0.0</div>
             </div>
             
             <div style="border: 2px solid #722F37; border-radius: 10px; padding: 15px; background: linear-gradient(135deg, #F4E1E820, white); text-align: center;">
@@ -189,6 +197,14 @@
                 <div style="font-size: 14px; font-weight: 600; color: #124d2d; margin-bottom: 5px;">Bodega / Viñedo</div>
                 <div style="font-size: 12px; color: #666; margin-bottom: 10px;">1 empresas</div>
                 <div style="font-size: 16px; font-weight: 700; color: #1F7A3E; margin-bottom: 5px;">44.9%</div>
+                <div style="font-size: 12px; color: #666;">➡️ 0.0</div>
+            </div>
+            
+            <div style="border: 2px solid #1F7A3E; border-radius: 10px; padding: 15px; background: linear-gradient(135deg, #D4EDDA20, white); text-align: center;">
+                <div style="font-size: 24px; margin-bottom: 10px;">🏢</div>
+                <div style="font-size: 14px; font-weight: 600; color: #124d2d; margin-bottom: 5px;">General</div>
+                <div style="font-size: 12px; color: #666; margin-bottom: 10px;">1 empresas</div>
+                <div style="font-size: 16px; font-weight: 700; color: #1F7A3E; margin-bottom: 5px;">0%</div>
                 <div style="font-size: 12px; color: #666;">➡️ 0.0</div>
             </div>
             
@@ -226,8 +242,8 @@
     </div>
 
     <script>
-        const labelsEvo = ["Feb 26", "Mar 26", "Abr 26", "May 26", "Jun 26", "Jul 26", "Ago 26", "Sep 26", "Oct 26", "Nov 26"];
-        
+        const labelsEvo = ["Feb 26", "Mar 26", "Abr 26", "May 26", "Jun 26", "Jul 26", "Ago 26", "Sep 26", "Oct 26", "Nov 26", "Dic 26"];
+
         function crearGraficoLinea(id, label, data, color) {
             const ctx = document.getElementById(id);
             if(!ctx) return;
@@ -241,15 +257,15 @@
             });
         }
 
-        crearGraficoLinea('chartPuntaje', 'Puntaje (%)', [18.3, 19.8, 16.5, 29.1, 19.8, 29.4, 17.5, 15.5, 16.6, 44.9], '#1F7A3E');
-        crearGraficoLinea('chartEnergia', 'Energía (kWh)', [17.0, 425.0, 370.0, 370.0, 389.0, 615.0, 628.0, 786.8, 345.3, 11.0], '#FF9800');
-        crearGraficoLinea('chartAgua', 'Agua (m³)', [0.0, 0.0, 0.0, 0.0, 0.0, 60.0, 110.0, 446.0, 160.0, 0.0], '#2196F3');
-        crearGraficoLinea('chartComb', 'Combustible (L)', [0.0, 0.0, 0.0, 0.0, 0.0, 317.0, 60.0, 0.0, 80.0, 0.0], '#9C27B0');
+        crearGraficoLinea('chartPuntaje', 'Puntaje (%)', [18.3, 19.8, 16.5, 29.1, 19.8, 29.4, 17.5, 15.5, 16.6, 45.2, 45.9], '#1F7A3E');
+        crearGraficoLinea('chartEnergia', 'Energía (kWh)', [17.0, 425.0, 370.0, 370.0, 389.0, 615.0, 628.0, 786.8, 345.3, 1401.0, 1626.0], '#FF9800');
+        crearGraficoLinea('chartAgua', 'Agua (m³)', [0.0, 0.0, 0.0, 0.0, 0.0, 60.0, 110.0, 446.0, 160.0, 0.0, 0.0], '#2196F3');
+        crearGraficoLinea('chartComb', 'Combustible (L)', [0.0, 0.0, 0.0, 0.0, 0.0, 317.0, 60.0, 0.0, 80.0, 0.0, 0.0], '#9C27B0');
 
         // Gráfico de Sectores (Barras)
-        const sectorLabels = ["Reciclaje", "Restaurante", "Bodega / Vi\u00f1edo"];
-        const sectorEmpresas = [2, 3, 1];
-        const sectorColors = ["#2E8B57", "#CC5500", "#722F37"];
+        const sectorLabels = ["Reciclaje", "Restaurante", "Bodega / Vi\u00f1edo", "Agro / Forestal", "General"];
+        const sectorEmpresas = [2, 3, 1, 1, 1];
+        const sectorColors = ["#2E8B57", "#CC5500", "#722F37", "#166534", "#1F7A3E"];
 
         if (document.getElementById('chartSectores') && sectorLabels.length > 0) {
             new Chart(document.getElementById('chartSectores').getContext('2d'), {
