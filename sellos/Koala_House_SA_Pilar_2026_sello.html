@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sello Anual - Koala House SA Pilar</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50,5 C60,20 80,30 85,50 C90,70 75,85 50,95 C25,85 10,70 15,50 C20,30 40,20 50,5Z' fill='%232e7d32'/></svg>">
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f7f4;
+            color: #1d1d1d;
+        }
+        .contenedor {
+            max-width: 750px;
+            margin: 20px auto;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 14px;
+            border: 5px solid #CC5500;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+        .header {
+            position: relative;
+            height: 110px;
+        }
+        .logo {
+            height: 120px;
+            position: absolute;
+            left: 15px;
+            top: -5px;
+        }
+        .header-subtitulo {
+            position: absolute;
+            left: 50%;
+            top: 40px;
+            transform: translateX(-50%);
+            font-size: 24px;
+            font-weight: 700;
+            color: #287a48;
+            text-align: center;
+        }
+        .qr {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            text-align: center;
+        }
+        .qr img {
+            width: 120px;
+            height: 120px;
+        }
+        .bloque {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #D8EEDB;
+            background: #F9FFF9;
+        }
+        .bloque h2 {
+            margin: 0 0 15px 0;
+            color: #124d2d;
+            font-size: 22px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        .fila {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 17px;
+        }
+        .etiqueta {
+            font-weight: 600;
+            color: #124d2d;
+        }
+        .equivalencia {
+            font-size: 17px;
+            color: #2e7d32;
+            margin: 15px 0;
+            font-weight: 500;
+            text-align: center;
+            background: #f8fff8;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #CC5500;
+        }
+        .metricas {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .metrica {
+            background: #f0f8f0;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+            border: 1px solid #d0e8d0;
+        }
+        .ods-box {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #D8EEDB;
+            background: #F3FFF3;
+        }
+        .ods-box h3 {
+            margin-top: 0;
+            color: #0f5e30;
+            font-weight: 700;
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        .ods-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .ods-container span {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #1F7A3E;
+            color: white;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: help;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .ods-container span:hover {
+            transform: scale(1.1);
+            background: #155b2a;
+        }
+        .btn-descargar {
+            margin: 25px auto 10px auto;
+            display: block;
+            background: #1F7A3E;
+            color: white;
+            border: none;
+            padding: 14px 26px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-descargar:hover {
+            background: #155b2a;
+        }
+        @media (max-width: 768px) {
+            .contenedor {
+                margin: 20px;
+                padding: 25px;
+            }
+            .header {
+                height: auto;
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                margin-bottom: 25px;
+            }
+            .logo {
+                position: static;
+                height: 100px;
+                margin-bottom: 15px;
+            }
+            .header-subtitulo {
+                position: static;
+                transform: none;
+                font-size: 22px;
+                text-align: center;
+                margin-bottom: 15px;
+            }
+            .qr {
+                position: static;
+                margin: 15px auto;
+            }
+            .fila {
+                flex-direction: column;
+                align-items: flex-start;
+                margin-bottom: 10px;
+            }
+            .metricas {
+                grid-template-columns: 1fr;
+            }
+            .ods-container {
+                gap: 6px;
+            }
+            .ods-container span {
+                padding: 6px 12px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="contenedor">
+    <div class="header">
+        <img class="logo"
+             src="https://res.cloudinary.com/ddubafael/image/upload/v1768315140/logo_institucional_final_tranp._impacta_verde_ec55yo.png"
+             alt="Impacta Verde">
+        <div class="header-subtitulo">Sello Digital de Sostenibilidad</div>
+    </div>
+    <div class="qr">
+        <img src="data:image/png;base64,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" alt="Código QR">
+        <div style="font-size:14px; color:#444; margin-top:5px; font-weight:500;">Verificación</div>
+    </div>
+    <div class="bloque">
+        <h2>🌿 Inicial</h2>
+        <div style="background: #e8f5e8; padding: 8px; border-radius: 6px; margin: 10px 0; text-align: center; font-size: 14px; color: #2e7d32;">🔄 <strong>Ventana de Generación Activa</strong> (26-30 Dic)</div>
+        
+        <div class="fila"><span class="etiqueta">Empresa:</span> <span class="valor" >Koala House SA Pilar</span></div>
+        <div class="fila"><span class="etiqueta">Año medido:</span> <span class="valor" >2026</span></div>
+        <div class="fila"><span class="etiqueta">Puntaje anual:</span> <span class="valor" style="font-weight: bold; color: #1F7A3E; font-size: 20px;">0.2%</span></div>
+        <div class="fila"><span class="etiqueta">N° de Sello:</span> <span class="valor" >IV-5-2026</span></div>
+        <div class="fila"><span class="etiqueta">Emitido:</span> <span class="valor" >30/12/2026</span></div>
+        <div class="fila"><span class="etiqueta">Válido hasta:</span> <span class="valor" >30/12/2027</span></div>
+        <div class="fila" style="background: #FFD8B1; padding: 12px; border-radius: 10px; margin: 12px 0; border-left: 4px solid #CC5500;">
+            <span class="etiqueta">🏷️ Sector:</span>
+            <span class="valor" style="font-weight: 700; color: #CC5500;">
+                🍽️ Restaurante
+            </span>
+        </div>
+        
+
+        <div class="equivalencia">
+            <strong>Impacto anual equivalente a:</strong><br>
+            <span style="font-size: 24px; font-weight: bold;">🌳 (Iniciando)</span>
+        </div>
+
+        <div class="metricas">
+            
+            <div class="metrica">
+                <div style="font-size:14px; color:#124d2d; font-weight:600;">CO₂e evitado anual</div>
+                <div style="font-size:16px; font-weight:bold; color:#1F7A3E;">3.65 kg</div>
+            </div>
+            <div class="metrica">
+                <div style="font-size:14px; color:#124d2d; font-weight:600;">Material recuperado</div>
+                <div style="font-size:16px; font-weight:bold; color:#1F7A3E;">7.3 kg</div>
+            </div>
+            <div class="metrica">
+                <div style="font-size:14px; color:#124d2d; font-weight:600;">Residuos evitados</div>
+                <div style="font-size:16px; font-weight:bold; color:#1F7A3E;">2.48 kg</div>
+            </div>
+        </div>
+
+        
+        
+    </div>
+    <div class="ods-box">
+        <h3>🌍 Contribuye a los Objetivos de Desarrollo Sostenible (ODS)</h3>
+        <div class="ods-container">
+            <span title="Producción y consumo responsables">12</span><span title="Acción por el clima">13</span><span title="Alianzas para lograr los objetivos">17</span>
+        </div>
+        <p style="text-align:center; font-size:14px; color:#666; margin-top:12px; font-style:italic;">
+            Pasa el cursor sobre cada número para ver el objetivo completo
+        </p>
+    </div>
+</div>
+<button id="descargar" class="btn-descargar">Descargar PNG del Sello</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+document.getElementById("descargar").addEventListener("click", function() {
+    const contenedor = document.querySelector(".contenedor");
+    const boton = this;
+    const textoOriginal = boton.textContent;
+    boton.textContent = "Generando imagen...";
+    boton.disabled = true;
+    setTimeout(() => {
+        html2canvas(contenedor, {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: "#ffffff"
+        }).then(canvas => {
+            const link = document.createElement("a");
+            link.download = "sello-Koala_House_SA_Pilar-2026.png";
+            link.href = canvas.toDataURL("image/png");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }).finally(() => {
+            boton.textContent = textoOriginal;
+            boton.disabled = false;
+        });
+    }, 100);
+});
+</script>
+</body>
+</html>
