@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sello Anual - Koala House SA</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50,5 C60,20 80,30 85,50 C90,70 75,85 50,95 C25,85 10,70 15,50 C20,30 40,20 50,5Z' fill='%232e7d32'/></svg>">
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f7f4;
+            color: #1d1d1d;
+        }
+        .contenedor {
+            max-width: 750px;
+            margin: 20px auto;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 14px;
+            border: 5px solid #CC5500;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+        .header {
+            position: relative;
+            height: 110px;
+        }
+        .logo {
+            height: 120px;
+            position: absolute;
+            left: 15px;
+            top: -5px;
+        }
+        .header-subtitulo {
+            position: absolute;
+            left: 50%;
+            top: 40px;
+            transform: translateX(-50%);
+            font-size: 24px;
+            font-weight: 700;
+            color: #287a48;
+            text-align: center;
+        }
+        .qr {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            text-align: center;
+        }
+        .qr img {
+            width: 120px;
+            height: 120px;
+        }
+        .bloque {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #D8EEDB;
+            background: #F9FFF9;
+        }
+        .bloque h2 {
+            margin: 0 0 15px 0;
+            color: #124d2d;
+            font-size: 22px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        .fila {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 17px;
+        }
+        .etiqueta {
+            font-weight: 600;
+            color: #124d2d;
+        }
+        .equivalencia {
+            font-size: 17px;
+            color: #2e7d32;
+            margin: 15px 0;
+            font-weight: 500;
+            text-align: center;
+            background: #f8fff8;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #CC5500;
+        }
+        .metricas {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .metrica {
+            background: #f0f8f0;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+            border: 1px solid #d0e8d0;
+        }
+        .ods-box {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #D8EEDB;
+            background: #F3FFF3;
+        }
+        .ods-box h3 {
+            margin-top: 0;
+            color: #0f5e30;
+            font-weight: 700;
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        .ods-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .ods-container span {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #1F7A3E;
+            color: white;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: help;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .ods-container span:hover {
+            transform: scale(1.1);
+            background: #155b2a;
+        }
+        .btn-descargar {
+            margin: 25px auto 10px auto;
+            display: block;
+            background: #1F7A3E;
+            color: white;
+            border: none;
+            padding: 14px 26px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-descargar:hover {
+            background: #155b2a;
+        }
+        @media (max-width: 768px) {
+            .contenedor {
+                margin: 20px;
+                padding: 25px;
+            }
+            .header {
+                height: auto;
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                margin-bottom: 25px;
+            }
+            .logo {
+                position: static;
+                height: 100px;
+                margin-bottom: 15px;
+            }
+            .header-subtitulo {
+                position: static;
+                transform: none;
+                font-size: 22px;
+                text-align: center;
+                margin-bottom: 15px;
+            }
+            .qr {
+                position: static;
+                margin: 15px auto;
+            }
+            .fila {
+                flex-direction: column;
+                align-items: flex-start;
+                margin-bottom: 10px;
+            }
+            .metricas {
+                grid-template-columns: 1fr;
+            }
+            .ods-container {
+                gap: 6px;
+            }
+            .ods-container span {
+                padding: 6px 12px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="contenedor">
+    <div class="header">
+        <img class="logo"
+             src="https://res.cloudinary.com/ddubafael/image/upload/v1768315140/logo_institucional_final_tranp._impacta_verde_ec55yo.png"
+             alt="Impacta Verde">
+        <div class="header-subtitulo">Sello Digital de Sostenibilidad</div>
+    </div>
+    <div class="qr">
+        <img src="data:image/png;base64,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" alt="Código QR">
+        <div style="font-size:14px; color:#444; margin-top:5px; font-weight:500;">Verificación</div>
+    </div>
+    <div class="bloque">
+        <h2>🌿 Inicial</h2>
+        <div style="background: #e8f5e8; padding: 8px; border-radius: 6px; margin: 10px 0; text-align: center; font-size: 14px; color: #2e7d32;">🔄 <strong>Ventana de Generación Activa</strong> (26-30 Dic)</div>
+        
+        <div class="fila"><span class="etiqueta">Empresa:</span> <span class="valor" >Koala House SA</span></div>
+        <div class="fila"><span class="etiqueta">Año medido:</span> <span class="valor" >2026</span></div>
+        <div class="fila"><span class="etiqueta">Puntaje anual:</span> <span class="valor" style="font-weight: bold; color: #1F7A3E; font-size: 20px;">0.0%</span></div>
+        <div class="fila"><span class="etiqueta">N° de Sello:</span> <span class="valor" >IV-4-2026</span></div>
+        <div class="fila"><span class="etiqueta">Emitido:</span> <span class="valor" >30/12/2026</span></div>
+        <div class="fila"><span class="etiqueta">Válido hasta:</span> <span class="valor" >30/12/2027</span></div>
+        <div class="fila" style="background: #FFD8B1; padding: 12px; border-radius: 10px; margin: 12px 0; border-left: 4px solid #CC5500;">
+            <span class="etiqueta">🏷️ Sector:</span>
+            <span class="valor" style="font-weight: 700; color: #CC5500;">
+                🍽️ Restaurante
+            </span>
+        </div>
+        
+
+        <div class="equivalencia">
+            <strong>Impacto anual equivalente a:</strong><br>
+            <span style="font-size: 24px; font-weight: bold;">🌳 (Iniciando)</span>
+        </div>
+
+        <div class="metricas">
+            
+        </div>
+
+        
+        
+    </div>
+    <div class="ods-box">
+        <h3>🌍 Contribuye a los Objetivos de Desarrollo Sostenible (ODS)</h3>
+        <div class="ods-container">
+            <span title="Alianzas para lograr los objetivos">17</span>
+        </div>
+        <p style="text-align:center; font-size:14px; color:#666; margin-top:12px; font-style:italic;">
+            Pasa el cursor sobre cada número para ver el objetivo completo
+        </p>
+    </div>
+</div>
+<button id="descargar" class="btn-descargar">Descargar PNG del Sello</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+document.getElementById("descargar").addEventListener("click", function() {
+    const contenedor = document.querySelector(".contenedor");
+    const boton = this;
+    const textoOriginal = boton.textContent;
+    boton.textContent = "Generando imagen...";
+    boton.disabled = true;
+    setTimeout(() => {
+        html2canvas(contenedor, {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: "#ffffff"
+        }).then(canvas => {
+            const link = document.createElement("a");
+            link.download = "sello-Koala_House_SA-2026.png";
+            link.href = canvas.toDataURL("image/png");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }).finally(() => {
+            boton.textContent = textoOriginal;
+            boton.disabled = false;
+        });
+    }, 100);
+});
+</script>
+</body>
+</html>
