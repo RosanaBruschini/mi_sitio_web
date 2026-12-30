@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sello Anual - Grupo Sierra Delta SRL</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50,5 C60,20 80,30 85,50 C90,70 75,85 50,95 C25,85 10,70 15,50 C20,30 40,20 50,5Z' fill='%232e7d32'/></svg>">
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f7f4;
+            color: #1d1d1d;
+        }
+        .contenedor {
+            max-width: 750px;
+            margin: 20px auto;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 14px;
+            border: 5px solid #CC5500;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+        .header {
+            position: relative;
+            height: 110px;
+        }
+        .logo {
+            height: 120px;
+            position: absolute;
+            left: 15px;
+            top: -5px;
+        }
+        .header-subtitulo {
+            position: absolute;
+            left: 50%;
+            top: 40px;
+            transform: translateX(-50%);
+            font-size: 24px;
+            font-weight: 700;
+            color: #287a48;
+            text-align: center;
+        }
+        .qr {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            text-align: center;
+        }
+        .qr img {
+            width: 120px;
+            height: 120px;
+        }
+        .bloque {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #D8EEDB;
+            background: #F9FFF9;
+        }
+        .bloque h2 {
+            margin: 0 0 15px 0;
+            color: #124d2d;
+            font-size: 22px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        .fila {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 17px;
+        }
+        .etiqueta {
+            font-weight: 600;
+            color: #124d2d;
+        }
+        .equivalencia {
+            font-size: 17px;
+            color: #2e7d32;
+            margin: 15px 0;
+            font-weight: 500;
+            text-align: center;
+            background: #f8fff8;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #CC5500;
+        }
+        .metricas {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .metrica {
+            background: #f0f8f0;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+            border: 1px solid #d0e8d0;
+        }
+        .ods-box {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #D8EEDB;
+            background: #F3FFF3;
+        }
+        .ods-box h3 {
+            margin-top: 0;
+            color: #0f5e30;
+            font-weight: 700;
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        .ods-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .ods-container span {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #1F7A3E;
+            color: white;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: help;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .ods-container span:hover {
+            transform: scale(1.1);
+            background: #155b2a;
+        }
+        .btn-descargar {
+            margin: 25px auto 10px auto;
+            display: block;
+            background: #1F7A3E;
+            color: white;
+            border: none;
+            padding: 14px 26px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-descargar:hover {
+            background: #155b2a;
+        }
+        @media (max-width: 768px) {
+            .contenedor {
+                margin: 20px;
+                padding: 25px;
+            }
+            .header {
+                height: auto;
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                margin-bottom: 25px;
+            }
+            .logo {
+                position: static;
+                height: 100px;
+                margin-bottom: 15px;
+            }
+            .header-subtitulo {
+                position: static;
+                transform: none;
+                font-size: 22px;
+                text-align: center;
+                margin-bottom: 15px;
+            }
+            .qr {
+                position: static;
+                margin: 15px auto;
+            }
+            .fila {
+                flex-direction: column;
+                align-items: flex-start;
+                margin-bottom: 10px;
+            }
+            .metricas {
+                grid-template-columns: 1fr;
+            }
+            .ods-container {
+                gap: 6px;
+            }
+            .ods-container span {
+                padding: 6px 12px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="contenedor">
+    <div class="header">
+        <img class="logo"
+             src="https://res.cloudinary.com/ddubafael/image/upload/v1768315140/logo_institucional_final_tranp._impacta_verde_ec55yo.png"
+             alt="Impacta Verde">
+        <div class="header-subtitulo">Sello Digital de Sostenibilidad</div>
+    </div>
+    <div class="qr">
+        <img src="data:image/png;base64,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" alt="Código QR">
+        <div style="font-size:14px; color:#444; margin-top:5px; font-weight:500;">Verificación</div>
+    </div>
+    <div class="bloque">
+        <h2>🌿 Inicial</h2>
+        <div style="background: #e8f5e8; padding: 8px; border-radius: 6px; margin: 10px 0; text-align: center; font-size: 14px; color: #2e7d32;">🔄 <strong>Ventana de Generación Activa</strong> (26-30 Dic)</div>
+        
+        <div class="fila"><span class="etiqueta">Empresa:</span> <span class="valor" >Grupo Sierra Delta SRL</span></div>
+        <div class="fila"><span class="etiqueta">Año medido:</span> <span class="valor" >2026</span></div>
+        <div class="fila"><span class="etiqueta">Puntaje anual:</span> <span class="valor" style="font-weight: bold; color: #1F7A3E; font-size: 20px;">20.0%</span></div>
+        <div class="fila"><span class="etiqueta">N° de Sello:</span> <span class="valor" >IV-3-2026</span></div>
+        <div class="fila"><span class="etiqueta">Emitido:</span> <span class="valor" >30/12/2026</span></div>
+        <div class="fila"><span class="etiqueta">Válido hasta:</span> <span class="valor" >30/12/2027</span></div>
+        <div class="fila" style="background: #FFD8B1; padding: 12px; border-radius: 10px; margin: 12px 0; border-left: 4px solid #CC5500;">
+            <span class="etiqueta">🏷️ Sector:</span>
+            <span class="valor" style="font-weight: 700; color: #CC5500;">
+                🍽️ Restaurante
+            </span>
+        </div>
+        
+
+        <div class="equivalencia">
+            <strong>Impacto anual equivalente a:</strong><br>
+            <span style="font-size: 24px; font-weight: bold;">🌳 (Iniciando)</span>
+        </div>
+
+        <div class="metricas">
+            
+            <div class="metrica">
+                <div style="font-size:14px; color:#124d2d; font-weight:600;">CO₂e evitado anual</div>
+                <div style="font-size:16px; font-weight:bold; color:#1F7A3E;">2558.24 kg</div>
+            </div>
+            <div class="metrica">
+                <div style="font-size:14px; color:#124d2d; font-weight:600;">Material recuperado</div>
+                <div style="font-size:16px; font-weight:bold; color:#1F7A3E;">714.0 kg</div>
+            </div>
+            <div class="metrica">
+                <div style="font-size:14px; color:#124d2d; font-weight:600;">Residuos evitados</div>
+                <div style="font-size:16px; font-weight:bold; color:#1F7A3E;">392.7 kg</div>
+            </div>
+        </div>
+
+        
+        
+    </div>
+    <div class="ods-box">
+        <h3>🌍 Contribuye a los Objetivos de Desarrollo Sostenible (ODS)</h3>
+        <div class="ods-container">
+            <span title="Producción y consumo responsables">12</span><span title="Acción por el clima">13</span><span title="Alianzas para lograr los objetivos">17</span>
+        </div>
+        <p style="text-align:center; font-size:14px; color:#666; margin-top:12px; font-style:italic;">
+            Pasa el cursor sobre cada número para ver el objetivo completo
+        </p>
+    </div>
+</div>
+<button id="descargar" class="btn-descargar">Descargar PNG del Sello</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+document.getElementById("descargar").addEventListener("click", function() {
+    const contenedor = document.querySelector(".contenedor");
+    const boton = this;
+    const textoOriginal = boton.textContent;
+    boton.textContent = "Generando imagen...";
+    boton.disabled = true;
+    setTimeout(() => {
+        html2canvas(contenedor, {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: "#ffffff"
+        }).then(canvas => {
+            const link = document.createElement("a");
+            link.download = "sello-Grupo_Sierra_Delta_SRL-2026.png";
+            link.href = canvas.toDataURL("image/png");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }).finally(() => {
+            boton.textContent = textoOriginal;
+            boton.disabled = false;
+        });
+    }, 100);
+});
+</script>
+</body>
+</html>
