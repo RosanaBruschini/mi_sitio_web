@@ -88,6 +88,19 @@
             border-radius: 10px;
             border-left: 4px solid #2E8B57;
         }
+        .metricas {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .metrica {
+            background: #f0f8f0;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+            border: 1px solid #d0e8d0;
+        }
         .ods-box {
             margin-top: 20px;
             padding: 20px;
@@ -175,6 +188,9 @@
                 align-items: flex-start;
                 margin-bottom: 10px;
             }
+            .metricas {
+                grid-template-columns: 1fr;
+            }
             .ods-container {
                 gap: 6px;
             }
@@ -194,20 +210,19 @@
         <div class="header-subtitulo">Sello Digital de Sostenibilidad</div>
     </div>
     <div class="qr">
-        <img src="data:image/png;base64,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" alt="Código QR">
+        <img src="data:image/png;base64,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" alt="Código QR">
         <div style="font-size:14px; color:#444; margin-top:5px; font-weight:500;">Verificación</div>
     </div>
     <div class="bloque">
         <h2>🌿 Inicial</h2>
-        
+        <div style="background: #e8f5e8; padding: 8px; border-radius: 6px; margin: 10px 0; text-align: center; font-size: 14px; color: #2e7d32;">🔄 <strong>Ventana de Generación Activa</strong> (26-30 Dic)</div>
         
         <div class="fila"><span class="etiqueta">Empresa:</span> <span class="valor" >ETIMO</span></div>
         <div class="fila"><span class="etiqueta">Año medido:</span> <span class="valor" >2026</span></div>
-        <div class="fila"><span class="etiqueta">Puntaje anual:</span> <span class="valor" style="font-weight: bold; color: #1F7A3E; font-size: 20px;">38.9%</span></div>
-        <div class="fila"><span class="etiqueta">CO₂e evitado anual:</span> <span class="valor" >219.99 kg</span></div>
+        <div class="fila"><span class="etiqueta">Puntaje anual:</span> <span class="valor" style="font-weight: bold; color: #1F7A3E; font-size: 20px;">29.7%</span></div>
         <div class="fila"><span class="etiqueta">N° de Sello:</span> <span class="valor" >IV-1-2026</span></div>
-        <div class="fila"><span class="etiqueta">Emitido:</span> <span class="valor" >12/02/2026</span></div>
-        <div class="fila"><span class="etiqueta">Válido hasta:</span> <span class="valor" >12/02/2027</span></div>
+        <div class="fila"><span class="etiqueta">Emitido:</span> <span class="valor" >30/12/2026</span></div>
+        <div class="fila"><span class="etiqueta">Válido hasta:</span> <span class="valor" >30/12/2027</span></div>
         <div class="fila" style="background: #D4EDDA; padding: 12px; border-radius: 10px; margin: 12px 0; border-left: 4px solid #2E8B57;">
             <span class="etiqueta">🏷️ Sector:</span>
             <span class="valor" style="font-weight: 700; color: #2E8B57;">
@@ -220,11 +235,30 @@
             <strong>Impacto anual equivalente a:</strong><br>
             <span style="font-size: 24px; font-weight: bold;">🌳 (Iniciando)</span>
         </div>
+
+        <div class="metricas">
+            
+            <div class="metrica">
+                <div style="font-size:14px; color:#124d2d; font-weight:600;">CO₂e evitado anual</div>
+                <div style="font-size:16px; font-weight:bold; color:#1F7A3E;">2041.53 kg</div>
+            </div>
+            <div class="metrica">
+                <div style="font-size:14px; color:#124d2d; font-weight:600;">Material recuperado</div>
+                <div style="font-size:16px; font-weight:bold; color:#1F7A3E;">227.0 kg</div>
+            </div>
+            <div class="metrica">
+                <div style="font-size:14px; color:#124d2d; font-weight:600;">Impacto social</div>
+                <div style="font-size:16px; font-weight:bold; color:#1F7A3E;">37.6 %</div>
+            </div>
+        </div>
+
+        
+        
     </div>
     <div class="ods-box">
         <h3>🌍 Contribuye a los Objetivos de Desarrollo Sostenible (ODS)</h3>
         <div class="ods-container">
-            <span title="Fin de la pobreza">1</span><span title="Igualdad de género">5</span><span title="Energía asequible y no contaminante">7</span><span title="Trabajo decente y crecimiento económico">8</span><span title="Industria, innovación e infraestructura">9</span><span title="Reducción de las desigualdades">10</span><span title="Producción y consumo responsables">12</span><span title="Acción por el clima">13</span><span title="Vida de ecosistemas terrestres">15</span><span title="Alianzas para lograr los objetivos">17</span>
+            <span title="Trabajo decente y crecimiento económico">8</span><span title="Industria, innovación e infraestructura">9</span><span title="Producción y consumo responsables">12</span><span title="Acción por el clima">13</span><span title="Alianzas para lograr los objetivos">17</span>
         </div>
         <p style="text-align:center; font-size:14px; color:#666; margin-top:12px; font-style:italic;">
             Pasa el cursor sobre cada número para ver el objetivo completo
