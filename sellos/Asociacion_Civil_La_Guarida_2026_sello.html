@@ -88,6 +88,19 @@
             border-radius: 10px;
             border-left: 4px solid #2E8B57;
         }
+        .metricas {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .metrica {
+            background: #f0f8f0;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+            border: 1px solid #d0e8d0;
+        }
         .ods-box {
             margin-top: 20px;
             padding: 20px;
@@ -175,6 +188,9 @@
                 align-items: flex-start;
                 margin-bottom: 10px;
             }
+            .metricas {
+                grid-template-columns: 1fr;
+            }
             .ods-container {
                 gap: 6px;
             }
@@ -199,15 +215,14 @@
     </div>
     <div class="bloque">
         <h2>🌿 Inicial</h2>
-        
+        <div style="background: #e8f5e8; padding: 8px; border-radius: 6px; margin: 10px 0; text-align: center; font-size: 14px; color: #2e7d32;">🔄 <strong>Ventana de Generación Activa</strong> (26-30 Dic)</div>
         
         <div class="fila"><span class="etiqueta">Empresa:</span> <span class="valor" >Asociacion Civil La Guarida</span></div>
         <div class="fila"><span class="etiqueta">Año medido:</span> <span class="valor" >2026</span></div>
-        <div class="fila"><span class="etiqueta">Puntaje anual:</span> <span class="valor" style="font-weight: bold; color: #1F7A3E; font-size: 20px;">30.6%</span></div>
-        <div class="fila"><span class="etiqueta">CO₂e evitado anual:</span> <span class="valor" >1300.0 kg</span></div>
+        <div class="fila"><span class="etiqueta">Puntaje anual:</span> <span class="valor" style="font-weight: bold; color: #1F7A3E; font-size: 20px;">16.7%</span></div>
         <div class="fila"><span class="etiqueta">N° de Sello:</span> <span class="valor" >IV-2-2026</span></div>
-        <div class="fila"><span class="etiqueta">Emitido:</span> <span class="valor" >12/02/2026</span></div>
-        <div class="fila"><span class="etiqueta">Válido hasta:</span> <span class="valor" >12/02/2027</span></div>
+        <div class="fila"><span class="etiqueta">Emitido:</span> <span class="valor" >30/12/2026</span></div>
+        <div class="fila"><span class="etiqueta">Válido hasta:</span> <span class="valor" >30/12/2027</span></div>
         <div class="fila" style="background: #D4EDDA; padding: 12px; border-radius: 10px; margin: 12px 0; border-left: 4px solid #2E8B57;">
             <span class="etiqueta">🏷️ Sector:</span>
             <span class="valor" style="font-weight: 700; color: #2E8B57;">
@@ -220,11 +235,34 @@
             <strong>Impacto anual equivalente a:</strong><br>
             <span style="font-size: 24px; font-weight: bold;">🌳 (Iniciando)</span>
         </div>
+
+        <div class="metricas">
+            
+            <div class="metrica">
+                <div style="font-size:14px; color:#124d2d; font-weight:600;">CO₂e evitado anual</div>
+                <div style="font-size:16px; font-weight:bold; color:#1F7A3E;">3134.9 kg</div>
+            </div>
+            <div class="metrica">
+                <div style="font-size:14px; color:#124d2d; font-weight:600;">Material recuperado</div>
+                <div style="font-size:16px; font-weight:bold; color:#1F7A3E;">722.0 kg</div>
+            </div>
+            <div class="metrica">
+                <div style="font-size:14px; color:#124d2d; font-weight:600;">Residuos evitados</div>
+                <div style="font-size:16px; font-weight:bold; color:#1F7A3E;">355.5 kg</div>
+            </div>
+            <div class="metrica">
+                <div style="font-size:14px; color:#124d2d; font-weight:600;">Impacto social</div>
+                <div style="font-size:16px; font-weight:bold; color:#1F7A3E;">1.7 %</div>
+            </div>
+        </div>
+
+        
+        
     </div>
     <div class="ods-box">
         <h3>🌍 Contribuye a los Objetivos de Desarrollo Sostenible (ODS)</h3>
         <div class="ods-container">
-            <span title="Fin de la pobreza">1</span><span title="Igualdad de género">5</span><span title="Energía asequible y no contaminante">7</span><span title="Trabajo decente y crecimiento económico">8</span><span title="Reducción de las desigualdades">10</span><span title="Producción y consumo responsables">12</span><span title="Acción por el clima">13</span><span title="Vida de ecosistemas terrestres">15</span><span title="Alianzas para lograr los objetivos">17</span>
+            <span title="Trabajo decente y crecimiento económico">8</span><span title="Industria, innovación e infraestructura">9</span><span title="Producción y consumo responsables">12</span><span title="Acción por el clima">13</span><span title="Alianzas para lograr los objetivos">17</span>
         </div>
         <p style="text-align:center; font-size:14px; color:#666; margin-top:12px; font-style:italic;">
             Pasa el cursor sobre cada número para ver el objetivo completo
